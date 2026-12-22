@@ -461,7 +461,7 @@ var $=function(id){return document.getElementById(id)};
 function fmtWaktu(v){
   if(!v)return'belum diisi';
   var d=new Date(v);if(isNaN(d))return v;
-  return d.toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace('.',':')+' WIB';
+  return d.toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace('.',':')+' waktu setempat';
 }
 function localNow(){
   var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());

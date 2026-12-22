@@ -656,7 +656,7 @@ var $=function(id){return document.getElementById(id)};
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
 function esc(s){return String(s||'').replace(/[<>&"]/g,'')}
 var user=read('skd45-user',{});
-var accessExp=localStorage.getItem('skd45-access-expires');if(accessExp&&Date.now()>new Date(accessExp).getTime()){localStorage.setItem('skd45-access','skd45-access-expires','gratis');localStorage.removeItem('skd45-access-expires')}var access=localStorage.getItem('skd45-access')||'gratis';
+var accessExp=localStorage.getItem('skd45-access-expires');if(accessExp&&Date.now()>new Date(accessExp).getTime()){localStorage.setItem('skd45-access','gratis');localStorage.removeItem('skd45-access-expires')}var access=localStorage.getItem('skd45-access')||'gratis';
 var accessRank={gratis:0,dasar:1,lengkap:2};
 function pkgTier(p){return p===1?0:(p<=5?1:2)}
 function pkgUnlocked(p){return accessRank[access]>=pkgTier(p)}
@@ -817,7 +817,7 @@ if(answered>0)$('progress-note').textContent=done+' paket selesai, '+answered+' 
     var v=act.focus&&act.focus[sub]&&act.focus[sub].best;
     $('focus-'+sub.toLowerCase()).textContent=(v?Math.round(v):'-')+'/10';
   });
-  var trend=read('skd45-trend',[]).filter(function(v){return typeof v==='number'});
+  var trend=read('skd45-trend-v2',[]).filter(function(v){return typeof v==='number'});
   var series=scores.length?scores.map(function(s){return s.total}):trend;
   if(series.length){
     $('st-best').textContent=series[series.length-1];
@@ -887,7 +887,7 @@ if(answered>0)$('progress-note').textContent=done+' paket selesai, '+answered+' 
 })();
 
 /* cadangan progres */
-var BACKUP_KEYS=['skd45-user','skd45-access','skd45-pkg','skd45-trend','skd45-plan','skd45-harih','skd45-roadmap'];
+var BACKUP_KEYS=['skd45-user','skd45-access','skd45-access-expires','skd45-pkg','skd45-trend-v2','skd45-plan','skd45-harih','skd45-roadmap','skd45-konfirmasi'];
 for(var bp=1;bp<=10;bp++)BACKUP_KEYS.push('skd45-progress-'+bp);
 $('backup-export').onclick=function(){
   var data={app:'Cendekia.art',version:1,exportedAt:new Date().toISOString(),items:{}};

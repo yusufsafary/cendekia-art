@@ -114,7 +114,7 @@ function renderNav(){
   if(answers[n]!==undefined)b.classList.add('done');
   else if(flags.has(n))b.classList.add('ragu');
   if(n===cur)b.classList.add('now');
-  b.setAttribute('aria-label','Soal '+(n+1)+(answers[n]!==undefined?', terjawab':flags.has(n)?', ragu':', belum dijawab'));if(n===cur)b.setAttribute('aria-current','true');b.onclick=()=>{cur=n;save();renderQ()};
+  b.setAttribute('aria-label','Soal '+(n+1)+(answers[n]!==undefined?', terjawab':flags.has(n)?', ragu':', belum dijawab'));if(n===cur)b.setAttribute('aria-current','true');b.onclick=()=>{clearTimeout(advanceT);cur=n;save();renderQ()};
   g.appendChild(b);
  }
  const answered=Object.keys(answers).length;
@@ -127,11 +127,12 @@ function renderNav(){
 }
 $('#prev-btn').onclick=()=>{clearTimeout(advanceT);if(cur>0)cur--;save();renderQ()};
 $('#next-btn').onclick=()=>{clearTimeout(advanceT);if(cur<109){cur++;save();renderQ()}else if(!finished)$('#finish-btn').click()};
-$('#flag-btn').onclick=()=>{flags.has(cur)?flags.delete(cur):flags.add(cur);save();renderNav();
+$('#flag-btn').onclick=()=>{if(finished){toast('Mode pembahasan. Tanda ragu sudah dikunci.');return}flags.has(cur)?flags.delete(cur):flags.add(cur);save();renderNav();
  toast(flags.has(cur)?'Soal ditandai ragu. Kembali lagi di menit 85 sampai 100.':'Tanda ragu dilepas.')};
-$$('.tab').forEach(t=>t.onclick=()=>{let i=QS.findIndex((q,n)=>q.sub===t.dataset.tab&&answers[n]===undefined);if(i<0)i=QS.findIndex(q=>q.sub===t.dataset.tab);if(i>=0){cur=i;save();renderQ()}});
+$$('.tab').forEach(t=>t.onclick=()=>{clearTimeout(advanceT);let i=QS.findIndex((q,n)=>q.sub===t.dataset.tab&&answers[n]===undefined);if(i<0)i=QS.findIndex(q=>q.sub===t.dataset.tab);if(i>=0){cur=i;save();renderQ()}});
 document.addEventListener('keydown',e=>{
  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if(document.querySelector('.modal-bg.show'))return;
  const k=e.key.toUpperCase();
  if(!started)return;
  const keyIdx='ABCDE'.includes(k)&&k.length===1?'ABCDE'.indexOf(k):('12345'.includes(k)?+k-1:-1);
@@ -191,7 +192,7 @@ async function finish(auto){
 $('#finish-btn').onclick=()=>{const left=110-Object.keys(answers).length;
  if(left>0&&!finishArm){finishArm=true;toast('Masih '+left+' soal belum dijawab. Klik Selesai sekali lagi untuk tetap mengumpulkan.');return}
  finish(false)};
-$('#rank-btn').onclick=async()=>{if(rankSent)return;const name=($('#player-name')?.value||'').trim();
+$('#rank-btn').onclick=async()=>{if(rankSent)return;rankSent=true;$('#rank-btn').disabled=true;const name=($('#player-name')?.value||'').trim();
  if(!name){toast('Isi nama dulu, atau langsung lihat pembahasan.');return}
  if(!lastScore)return;
  try{const r=await fetch(API+'/leaderboard',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -229,41 +230,74 @@ function startExam(){if(lockedPkg(pkg)){location.href='/bayar?paket='+lockPlan(p
  renderQ();$('#simulasi').scrollIntoView({behavior:'auto',block:'start'});
  toast(finished?'Mode pembahasan. Klik nomor soal untuk review.':'Timer berjalan. Klik jawaban, otomatis lanjut.')}
 $('#start-btn').onclick=startExam;
-$('#hero-start').onclick=startExam;
-$('#nav-start').onclick=startExam;
+function startFree(){if(lockedPkg(pkg)){const sel=$('#pkg-select');if(sel){sel.value='1';sel.dispatchEvent(new Event('change'))}toast('Paket 01 gratis dimulai. Paket terkunci bisa dibuka dari bagian Paket.')}startExam()}
+$('#hero-start').onclick=startFree;
+$('#nav-start').onclick=startFree;
 $('#nav-toggle').onclick=()=>{const w=$('#nav-wrap'),open=w.style.display==='none';
  w.style.display=open?'block':'none';
  $('#nav-toggle').textContent=open?'Sembunyikan nomor soal ▴':'Lihat semua nomor soal ▾';$('#nav-toggle').setAttribute('aria-expanded',open)};
 showStart();renderQ();
 if(location.search.includes('mulai=1'))startExam();
-/* analisis dari hasil nyata + contoh awal */
-let trend=JSON.parse(localStorage.getItem('skd45-trend')||'[311,328,342,359,371,388,394,408]');
-function updateAnalysis(s){
- trend.push(s.total);trend=trend.slice(-8);localStorage.setItem('skd45-trend',JSON.stringify(trend));drawTrend();
+/* analisis dari hasil nyata + contoh awal berlabel jelas */
+const EXAMPLE_TREND=[311,328,342,359,371,388,394,408];
+function finishedPkgs(){
+ const out=[];
+ for(let n=1;n<=10;n++){
+  try{
+   const st=JSON.parse(localStorage.getItem('skd45-progress-'+n)||'null');
+   if(!st||!st.finished||!st.answers)continue;
+   const qs=buildPackage(n);let twk=0,tiu=0,tkp=0,answered=0;
+   qs.forEach((q,i)=>{const a=st.answers[i];if(a===undefined)return;answered++;
+    if(q.sub==='TKP')tkp+=q.scores[a]||0;
+    else if(a===q.answer){if(q.sub==='TWK')twk+=5;else tiu+=5}});
+   out.push({pkg:n,qs,answers:st.answers,twk,tiu,tkp,total:twk+tiu+tkp});
+  }catch(e){}
+ }
+ return out;
+}
+let realPkgs=finishedPkgs();
+let trend=realPkgs.length?realPkgs.map(x=>x.total).slice(-8):EXAMPLE_TREND.slice();
+function paintAnalysis(s){
  const el=$('#last-score');if(el)el.innerHTML=s.total+'<small> / 550</small>';
- const note=$('#last-score-note');if(note)note.textContent='Skor simulasi terakhirmu';
- const gain=$('#gain-big');if(gain&&trend.length>1){const d=trend[trend.length-1]-trend[trend.length-2];gain.textContent=(d>=0?'+':'')+d}
  const setBar=(id,v,max)=>{const e=$(id);if(e)e.style.width=(v/max*100)+'%'};
  setBar('#bar-twk',s.twk,150);setBar('#bar-tiu',s.tiu,175);setBar('#bar-tkp',s.tkp,225);
  const setLab=(id,t)=>{const e=$(id);if(e)e.textContent=t};
  setLab('#lab-twk',s.twk+' / 150');setLab('#lab-tiu',s.tiu+' / 175');setLab('#lab-tkp',s.tkp+' / 225');
+ const calcNow=$('#calc-now');if(calcNow){calcNow.value=Math.max(280,Math.min(500,s.total));try{calc()}catch(e){}}
+}
+function updateAnalysis(s){
+ realPkgs=finishedPkgs();
+ trend=realPkgs.length?realPkgs.map(x=>x.total).slice(-8):[s.total];
+ try{localStorage.setItem('skd45-trend-v2',JSON.stringify(trend))}catch(e){}
+ drawTrend();paintAnalysis(s);
+ const note=$('#last-score-note');if(note)note.textContent='Skor simulasi terakhirmu';
+ const gain=$('#gain-big');
+ if(gain)gain.textContent=trend.length>1?((trend[trend.length-1]-trend[trend.length-2]>=0?'+':'')+(trend[trend.length-1]-trend[trend.length-2])):'-';
+ const pill=$('#trend-pill');
+ if(pill)pill.textContent=trend.length>1?('SKOR ASLI · '+(trend[trend.length-1]-trend[0]>=0?'+':'')+(trend[trend.length-1]-trend[0])+' DARI SIMULASI PERTAMA'):'SKOR ASLI · 1 SIMULASI';
+ const tn=$('#trend-note');if(tn)tn.textContent='Grafik memakai skor paket selesai di HP ini. Arahkan kursor ke titik grafik.';
+ const cn=$('#analisis-contoh-note');if(cn)cn.textContent='Bar memakai skor simulasi terakhirmu. Garis hitam adalah ambang resmi.';
+ renderTopics(document.querySelector('#topic-chips .chip.active')?.dataset.f||'ALL');
+ paintFokusBesok();
 }
 function drawTrend(hover=-1){
  const cv=$('#trend');if(!cv)return;const ctx=cv.getContext('2d');
  const W=cv.width,H=cv.height,pad={l:44,r:16,t:18,b:30};
  ctx.clearRect(0,0,W,H);const min=260,max=560;
- const X=i=>pad.l+i*(W-pad.l-pad.r)/Math.max(1,trend.length-1);
+ const X=i=>trend.length===1?(pad.l+(W-pad.l-pad.r)/2):pad.l+i*(W-pad.l-pad.r)/Math.max(1,trend.length-1);
  const Y=v=>H-pad.b-(v-min)/(max-min)*(H-pad.t-pad.b);
  ctx.font='11px IBM Plex Mono';ctx.fillStyle='#6d6350';
  [300,400,500].forEach(v=>{ctx.strokeStyle='#ddd6c4';ctx.beginPath();ctx.moveTo(pad.l,Y(v));ctx.lineTo(W-pad.r,Y(v));ctx.stroke();ctx.fillText(v,10,Y(v)+4)});
  ctx.strokeStyle='#a61c14';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(pad.l,Y(311));ctx.lineTo(W-pad.r,Y(311));ctx.stroke();ctx.setLineDash([]);
  ctx.fillStyle='#a61c14';ctx.fillText('ambang total 311',W-128,Y(311)-7);
- const grad=ctx.createLinearGradient(0,pad.t,0,H-pad.b);
- grad.addColorStop(0,'rgba(166,28,20,.18)');grad.addColorStop(1,'rgba(166,28,20,0)');
- ctx.beginPath();trend.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
- ctx.lineTo(X(trend.length-1),H-pad.b);ctx.lineTo(X(0),H-pad.b);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
- ctx.beginPath();trend.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
- ctx.strokeStyle='#17130c';ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke();
+ if(trend.length>1){
+  const grad=ctx.createLinearGradient(0,pad.t,0,H-pad.b);
+  grad.addColorStop(0,'rgba(166,28,20,.18)');grad.addColorStop(1,'rgba(166,28,20,0)');
+  ctx.beginPath();trend.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
+  ctx.lineTo(X(trend.length-1),H-pad.b);ctx.lineTo(X(0),H-pad.b);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();trend.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
+  ctx.strokeStyle='#17130c';ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke();
+ }
  trend.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(i),Y(v),i===hover?7:4.5,0,7);
   ctx.fillStyle=i===hover?'#a61c14':'#fff';ctx.fill();ctx.strokeStyle='#17130c';ctx.lineWidth=2.5;ctx.stroke();
   ctx.fillStyle='#6d6350';ctx.fillText('S'+(i+1),X(i)-7,H-10);
@@ -272,18 +306,64 @@ function drawTrend(hover=-1){
 drawTrend();
 $('#trend')?.addEventListener('mousemove',e=>{const r=e.target.getBoundingClientRect();
  const x=(e.clientX-r.left)/r.width*760;let best=0,bd=1e9;
- trend.forEach((v,i)=>{const px=44+i*(760-60)/Math.max(1,trend.length-1);const d=Math.abs(px-x);if(d<bd){bd=d;best=i}});
+ trend.forEach((v,i)=>{const px=trend.length===1?380:44+i*(760-60)/Math.max(1,trend.length-1);const d=Math.abs(px-x);if(d<bd){bd=d;best=i}});
  drawTrend(best)});
 $('#trend')?.addEventListener('mouseleave',()=>drawTrend());
-/* topik */
-const TOPICS=[['TWK','Pancasila dan UUD 1945',82,'#17130c'],['TWK','Nasionalisme dan Bela Negara',74,'#17130c'],['TWK','Pilar Negara',68,'#17130c'],
- ['TIU','Verbal: Analogi dan Sinonim',77,'#a61c14'],['TIU','Numerik: Deret dan Perbandingan',48,'#a61c14'],['TIU','Logika dan Figural',63,'#a61c14'],
- ['TKP','Pelayanan Publik',88,'#1e6b45'],['TKP','Profesionalisme',81,'#1e6b45'],['TKP','TI dan Anti Radikalisme',79,'#1e6b45']];
-function renderTopics(f='ALL'){$('#topics').innerHTML=TOPICS.filter(t=>f==='ALL'||t[0]===f).map(t=>
+/* topik: contoh sebelum ada paket selesai, sesudah itu dari jawaban asli */
+const TOPIC_GROUPS=[
+ ['TWK','Pancasila dan UUD 1945',82,'#17130c',t=>t==='Pancasila'||t==='UUD 1945'],
+ ['TWK','NKRI dan Bela Negara',74,'#17130c',t=>t==='NKRI'||t==='Bela Negara'],
+ ['TWK','Bhinneka, Sejarah, Bahasa',68,'#17130c',t=>['Bhinneka Tunggal Ika','Sejarah','Bahasa Indonesia'].includes(t)],
+ ['TIU','Verbal: Analogi dan Sinonim',77,'#a61c14',t=>t.startsWith('Verbal')],
+ ['TIU','Numerik: Deret dan Perbandingan',48,'#a61c14',t=>t==='Numerik'],
+ ['TIU','Logika dan Figural',63,'#a61c14',t=>t.startsWith('Logika')||t.startsWith('Figural')],
+ ['TKP','Pelayanan Publik',88,'#1e6b45',t=>t==='Pelayanan Publik'],
+ ['TKP','Profesionalisme dan Jejaring',81,'#1e6b45',t=>t==='Profesionalisme'||t==='Jejaring Kerja'],
+ ['TKP','Sosial, TIK, Anti Radikalisme',79,'#1e6b45',t=>['Sosial Budaya','TIK','Anti Radikalisme'].includes(t)]];
+function topicStats(){
+ if(!realPkgs.length)return TOPIC_GROUPS.map(g=>[g[0],g[1],g[2],g[3]]);
+ return TOPIC_GROUPS.map(g=>{
+  let got=0,max=0;
+  realPkgs.forEach(pk=>pk.qs.forEach((q,i)=>{
+   if(q.sub!==g[0]||!g[4](q.topic))return;
+   max+=q.sub==='TKP'?5:1;
+   const a=pk.answers[i];if(a===undefined)return;
+   got+=q.sub==='TKP'?(q.scores[a]||0):(a===q.answer?1:0);
+  }));
+  return[g[0],g[1],max?Math.round(got/max*100):0,g[3]];
+ });
+}
+function renderTopics(f='ALL'){
+ const rows=topicStats();
+ $('#topics').innerHTML=rows.filter(t=>f==='ALL'||t[0]===f).map(t=>
  '<div class="topic"><div class="lab"><span>'+t[0]+' · '+t[1]+'</span><b style="color:'+t[3]+'">'+t[2]+'%</b></div>'+
- '<div class="mini-bar"><i style="width:'+t[2]+'%;background:'+t[3]+'"></i></div></div>').join('')}
+ '<div class="mini-bar"><i style="width:'+t[2]+'%;background:'+t[3]+'"></i></div></div>').join('');
+ const note=$('#topics-note');
+ if(note)note.textContent=realPkgs.length
+  ?'Dihitung dari '+realPkgs.length+' paket selesai di HP ini. Persen terendah adalah prioritas latihan berikutnya.'
+  :'Contoh awal. Selesaikan paket, penguasaan tiap topik dihitung dari jawabanmu.';
+}
+function paintFokusBesok(){
+ const title=$('#fokus-besok-title'),note=$('#fokus-besok-note');
+ if(!title||!note||!realPkgs.length)return;
+ const weak=topicStats().slice().sort((a,b)=>a[2]-b[2])[0];
+ title.textContent='⚠ Fokus besok: '+weak[0]+' '+weak[1];
+ note.textContent='Penguasaan topik ini '+weak[2]+'% dari paket selesai. Latihan fokus 10 soal subtes '+weak[0]+' menutup celah terbesar.';
+}
 renderTopics();
 $$('#topic-chips .chip').forEach(c=>c.onclick=()=>{$$('#topic-chips .chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');renderTopics(c.dataset.f)});
+if(realPkgs.length){
+ const latest=realPkgs[realPkgs.length-1];
+ paintAnalysis(latest);
+ const note=$('#last-score-note');if(note)note.textContent='Skor paket selesai terakhirmu';
+ const gain=$('#gain-big');
+ if(gain&&trend.length>1){const d=trend[trend.length-1]-trend[trend.length-2];gain.textContent=(d>=0?'+':'')+d}
+ const pill=$('#trend-pill');
+ if(pill)pill.textContent=trend.length>1?('SKOR ASLI · '+(trend[trend.length-1]-trend[0]>=0?'+':'')+(trend[trend.length-1]-trend[0])+' DARI SIMULASI PERTAMA'):'SKOR ASLI · 1 SIMULASI';
+ const tn=$('#trend-note');if(tn)tn.textContent='Grafik memakai skor paket selesai di HP ini. Arahkan kursor ke titik grafik.';
+ const cn=$('#analisis-contoh-note');if(cn)cn.textContent='Bar memakai skor paket selesai terakhirmu. Garis hitam adalah ambang resmi.';
+ paintFokusBesok();
+}
 /* kalkulator */
 let modeMul=1;
 function calc(){const t=+$('#calc-target').value,n=+$('#calc-now').value,h=+$('#calc-hours').value;
@@ -301,13 +381,14 @@ const planState=(()=>{try{return JSON.parse(localStorage.getItem('skd45-plan')||
 const planDone=new Set(planState.doneDays||[]);
 const planTotal=Math.max(1,Math.min(45,sisaHariSKD()));
 let selDay=Math.max(1,Math.min(planTotal,planState.selDay||1));
-function savePlan(){try{localStorage.setItem('skd45-plan',JSON.stringify({selDay,doneDays:[...planDone],tasks:taskDone}))}catch(e){}}
+function savePlan(){try{localStorage.setItem('skd45-plan',JSON.stringify({selDay,doneDays:[...planDone],tasks:taskDone,tasksByDay}))}catch(e){}}
 function missionFor(d){return ['TWK Pancasila','TIU Numerik','TKP Pelayanan','TIU Verbal','TWK Pilar Negara','TKP Profesionalisme','Simulasi CAT Penuh'][(d-1)%7]}
 for(let d=1;d<=planTotal;d++){const b=document.createElement('button');b.className='day';b.textContent=d;b.dataset.day=d;
  if(planDone.has(d))b.classList.add('done');if(d===selDay)b.classList.add('today','sel');if(d%7===0)b.classList.add('cat');
  b.setAttribute('aria-label','Hari '+d+', '+missionFor(d)+(planDone.has(d)?', selesai':''));
  b.onclick=()=>{selDay=d;$$('.day').forEach(x=>x.classList.toggle('sel',+x.dataset.day===d));
   $('#mission-title').textContent='Misi Hari '+d+' · '+missionFor(d);
+  taskDone=tasksForDay(d);renderTasks();
   savePlan();
   toast('Hari '+d+': '+missionFor(d)+(d%7===0?' · simulasi 110 soal 100 menit':' · materi, drill, dan review'))};
  plan.appendChild(b)}
@@ -317,17 +398,23 @@ const TASKS=[['Drill deret 20 soal','Target 16 benar, maksimal 18 menit',20],
  ['Materi perbandingan dan persen','Baca ringkasan, lalu 10 soal latihan',20],
  ['Speed drill TIU 60 detik','Kejar skor di atas 80',20],
  ['Review antrean spaced repetition','12 kartu soal lama yang jatuh tempo hari ini',20]];
-let taskDone=Array.isArray(planState.tasks)?planState.tasks.slice(0,5):[false,false,false,false,false];
-while(taskDone.length<5)taskDone.push(false);
+const tasksByDay=(planState.tasksByDay&&typeof planState.tasksByDay==='object')?planState.tasksByDay:{};
+if(!tasksByDay[selDay]&&Array.isArray(planState.tasks))tasksByDay[selDay]=planState.tasks.slice(0,5);
+function tasksForDay(d){
+ const t=Array.isArray(tasksByDay[d])?tasksByDay[d].slice(0,5):[false,false,false,false,false];
+ while(t.length<5)t.push(false);
+ tasksByDay[d]=t;return t;
+}
+let taskDone=tasksForDay(selDay);
 let xp=taskDone.filter(Boolean).length*20;
 function paintXp(){$('#xp-bar').style.width=xp+'%';$('#xp-pill').textContent='XP '+xp+' / 100'}
-function renderTasks(){$('#tasks').innerHTML='';
+function renderTasks(){xp=taskDone.filter(Boolean).length*20;$('#tasks').innerHTML='';
  TASKS.forEach((t,i)=>{const d=document.createElement('div');d.className='task'+(taskDone[i]?' done':'');
   d.setAttribute('role','checkbox');d.setAttribute('aria-checked',!!taskDone[i]);d.tabIndex=0;
   d.innerHTML='<span class="box">'+(taskDone[i]?'✓':'')+'</span><div><div class="t">'+t[0]+'</div><div class="d">'+t[1]+' · +'+t[2]+' XP</div></div>';
   const toggle=()=>{taskDone[i]=!taskDone[i];d.classList.toggle('done',taskDone[i]);d.setAttribute('aria-checked',taskDone[i]);
    d.querySelector('.box').textContent=taskDone[i]?'✓':'';
-   xp=taskDone.filter(Boolean).length*20;paintXp();savePlan();
+   xp=taskDone.filter(Boolean).length*20;paintXp();tasksByDay[selDay]=taskDone;savePlan();
    if(xp>=100){planDone.add(selDay);$$('.day').forEach(x=>{if(+x.dataset.day===selDay)x.classList.add('done')});savePlan();toast('Misi hari '+selDay+' tuntas dan tersimpan.')}};
   d.onclick=toggle;d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
   $('#tasks').appendChild(d)});paintXp()}
@@ -373,7 +460,7 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
 /* v5: soal harian, kilat 10, fokus, huruf besar, bagikan, sticky CTA */
 (function(){
  const day=Math.floor(Date.now()/864e5);
- const pool=[...(window.TWK||[]).map(x=>({...x,sub:'TWK'})),...(window.TKP||[]).map(x=>({...x,sub:'TKP',answer:x.scores.indexOf(5)}))];
+ const pool=[...(window.TWK||[]).map(x=>({...x,sub:'TWK'})),...window.makeTIU(day%10+1),...(window.TKP||[]).map(x=>({...x,sub:'TKP',answer:x.scores.indexOf(5)}))];
  let qi=day%pool.length,score=0,done=0,quick=false;
  function renderDaily(){
   const q=pool[qi]; if(!q)return;
@@ -588,11 +675,19 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
    +rows.map(r=>r.sub+' '+(r.d>=0?'lebih '+r.d+' poin dari ambang '+amb[r.sub].pass:'kurang '+Math.abs(r.d)+' poin dari ambang '+amb[r.sub].pass)).join(' · ')
    +'<br><span>Fokus berikutnya: <b>'+weakest+'</b>. Latihan fokus 10 soal tanpa timer sudah disiapkan di samping.</span>';
  }
- ['amb-twk','amb-tiu','amb-tkp'].forEach(id=>$('#'+id)?.addEventListener('input',cekAmbang));
+ ['amb-twk','amb-tiu','amb-tkp'].forEach(id=>{
+ const el=$('#'+id);if(!el)return;
+ el.addEventListener('input',cekAmbang);
+ el.addEventListener('change',()=>{
+  const max=+el.max;if(el.value!==''&&+el.value>max){el.value=max;toast('Skor maksimum subtes ini '+max+'. Nilai disesuaikan.')}
+  if(el.value!==''&&+el.value<0)el.value=0;
+  cekAmbang();
+ });
+});
  $('#ambang-focus').onclick=()=>{startFocus(weakest);go('fokus-card');toast('Latihan fokus '+weakest+' dimulai, 10 soal tanpa timer.')};
 
  /* checklist hari H tersimpan + pengingat kalender */
- const savedHariH=JSON.parse(localStorage.getItem('skd45-harih')||'{}');
+ let savedHariH={};try{savedHariH=JSON.parse(localStorage.getItem('skd45-harih')||'{}')||{}}catch(e){savedHariH={}}
  function renderHariH(){
   let done=0;
   $$('[data-harih]').forEach(c=>{
@@ -631,14 +726,13 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
  };
 })();
 
-if(accessParam==='dasar'||accessParam==='lengkap')setTimeout(()=>toast('Akses Paket '+(accessParam==='dasar'?'Dasar':'Lengkap')+' aktif di HP ini.'),400);
 
 /* v9 menu terbang HP: urutan halaman, status akurat, sheet menu, badge progres */
 (function(){
  const tabs=$$('.quickbar [data-nav]');
  const deskTabs=$$('.nav-primary [data-nav]');
  if(!tabs.length)return;
- const order=['simulasi','mulai','analisis','rencana','paket'];
+ const order=['simulasi','mulai','rencana','analisis','paket'];
  function setActive(id){
   tabs.forEach(a=>{
    const on=a.dataset.nav===id;
@@ -711,7 +805,7 @@ if(accessParam==='dasar'||accessParam==='lengkap')setTimeout(()=>toast('Akses Pa
    if(refocus)btn.focus();
   };
   const open=()=>{
-   const navEl=document.querySelector('nav:not(.quickbar)');
+   const navEl=document.querySelector('.site-nav');
    if(navEl)sheet.style.top=(navEl.getBoundingClientRect().bottom+8)+'px';
    document.body.classList.add('menu-open');
    btn.setAttribute('aria-expanded','true');
@@ -761,7 +855,7 @@ if(accessParam==='dasar'||accessParam==='lengkap')setTimeout(()=>toast('Akses Pa
    cur=next===undefined?list[0]:next;save();renderQ();paint();
    toast('Menampilkan soal '+(cur+1)+' dari '+list.length+' soal pada filter ini.');
   });
-  setInterval(()=>{const rb=$('#review-bg');if(!document.hidden&&rb&&rb.classList.contains('show'))paint()},700);paint();
+  setInterval(()=>{if(!document.hidden&&finished)paint()},700);paint();
  }
  if('serviceWorker' in navigator){
   window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
@@ -824,7 +918,7 @@ if(accessParam==='dasar'||accessParam==='lengkap')setTimeout(()=>toast('Akses Pa
   const doneDays=new Set((Array.isArray(plan.doneDays)?plan.doneDays:[]).filter(d=>Number.isInteger(d)&&d>=1&&d<=45));
   const sisa=sisaHariSKD();
   const sel=clamp(Math.round(plan.selDay||1)||1,1,Math.max(1,Math.min(45,sisa||1)));
-  const tasks=(Array.isArray(plan.tasks)?plan.tasks:[]).slice(0,5);
+  const tasks=((plan.tasksByDay&&Array.isArray(plan.tasksByDay[sel]))?plan.tasksByDay[sel]:(Array.isArray(plan.tasks)?plan.tasks:[])).slice(0,5);
   const tasksDone=tasks.filter(Boolean).length;
   const harih=readJSON('skd45-harih',{});
   const harihDone=['ktp','lokasi','rute','pakaian','tidur','strategi'].filter(k=>harih[k]).length;
@@ -859,7 +953,7 @@ if(accessParam==='dasar'||accessParam==='lengkap')setTimeout(()=>toast('Akses Pa
    {title:'Simulasi Berulang',desc:'Selesaikan lima paket CAT penuh. Pengulangan menaikkan skor dan melatih ritme 54 detik.',
     pct:clamp(finishedCount/5*100,0,100),
     metric:finishedCount+'/5 paket selesai · '+answeredTotal+' soal terjawab',
-    act:finishedCount>=5?'Lihat progres paket →':(lockedPkg(nextPkg)?('Buka Paket '+String(nextPkg).padStart(2,'0')+' · Rp29rb →'):('Lanjut Paket '+String(nextPkg).padStart(2,'0')+' →')),
+    act:finishedCount>=5?'Lihat progres paket →':(lockedPkg(nextPkg)?('Buka Paket '+String(nextPkg).padStart(2,'0')+' · '+(nextPkg<=5?'Rp29rb':'Rp49rb')+' →'):('Lanjut Paket '+String(nextPkg).padStart(2,'0')+' →')),
     run:()=>finishedCount>=5?goTo('paket'):openPackage(nextPkg),
     note:lockedPkg(nextPkg)&&finishedCount<5
       ?'Paket gratis selesai. Paket berikutnya terbuka mulai Rp29rb sekali bayar untuk latihan berulang.'
