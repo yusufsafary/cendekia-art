@@ -9,7 +9,40 @@
   "background_color": "#f3efe4",
   "theme_color": "#17130c",
   "icons": [
-    {"src": "/assets/icon-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "/assets/icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "/assets/icon-192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "/",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "dir": "ltr",
+  "shortcuts": [
+    {
+      "name": "Tryout SKD Gratis",
+      "short_name": "Tryout",
+      "url": "/#simulasi"
+    },
+    {
+      "name": "Ebook SKD 311 Halaman",
+      "short_name": "Ebook",
+      "url": "/ebook"
+    },
+    {
+      "name": "Panduan Tryout SKD",
+      "short_name": "Panduan",
+      "url": "/tryout-skd-cpns"
+    }
   ]
 }
