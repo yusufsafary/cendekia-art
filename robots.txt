@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cendekia.art/sitemap.xml
