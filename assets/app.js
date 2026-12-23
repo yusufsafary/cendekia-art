@@ -517,18 +517,18 @@ function tasksForDay(d){
  tasksByDay[d]=t;return t;
 }
 let taskDone=tasksForDay(selDay);
-let xp=taskDone.filter(Boolean).length*20;
-function paintXp(){$('#xp-bar').style.width=xp+'%';$('#xp-pill').textContent='XP '+xp+' / 100'}
-function renderTasks(){xp=taskDone.filter(Boolean).length*20;$('#tasks').innerHTML='';
+let missionDone=taskDone.filter(Boolean).length;
+function paintMission(){$('#mission-bar').style.width=(missionDone/5*100)+'%';$('#mission-pill').textContent=missionDone+' dari 5 tugas tuntas'}
+function renderTasks(){missionDone=taskDone.filter(Boolean).length;$('#tasks').innerHTML='';
  TASKS.forEach((t,i)=>{const d=document.createElement('div');d.className='task'+(taskDone[i]?' done':'');
   d.setAttribute('role','checkbox');d.setAttribute('aria-checked',!!taskDone[i]);d.tabIndex=0;
-  d.innerHTML='<span class="box">'+(taskDone[i]?'✓':'')+'</span><div><div class="t">'+t[0]+'</div><div class="d">'+t[1]+' · +'+t[2]+' XP</div></div>';
+  d.innerHTML='<span class="box">'+(taskDone[i]?'✓':'')+'</span><div><div class="t">'+t[0]+'</div><div class="d">'+t[1]+'</div></div>';
   const toggle=()=>{taskDone[i]=!taskDone[i];d.classList.toggle('done',taskDone[i]);d.setAttribute('aria-checked',taskDone[i]);
    d.querySelector('.box').textContent=taskDone[i]?'✓':'';
-   xp=taskDone.filter(Boolean).length*20;paintXp();tasksByDay[selDay]=taskDone;savePlan();
-   if(xp>=100){planDone.add(selDay);$$('.day').forEach(x=>{if(+x.dataset.day===selDay)x.classList.add('done')});savePlan();toast('Misi hari '+selDay+' tuntas dan tersimpan.')}};
+   missionDone=taskDone.filter(Boolean).length;paintMission();tasksByDay[selDay]=taskDone;savePlan();
+   if(missionDone>=5){planDone.add(selDay);$$('.day').forEach(x=>{if(+x.dataset.day===selDay)x.classList.add('done')});savePlan();toast('Misi hari '+selDay+' tuntas dan tersimpan.')}};
   d.onclick=toggle;d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
-  $('#tasks').appendChild(d)});paintXp()}
+  $('#tasks').appendChild(d)});paintMission()}
 renderTasks();
 /* drill */
 let drillOn=false,drillScore=0,drillStreak=0,drillTime=60,drillInt=null,drillAns=0;
@@ -1063,7 +1063,7 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
     pct:sisa===0?100:clamp((doneDays.size+(doneDays.has(sel)?0:tasksDone/5))/Math.max(1,doneDays.size+sisa)*100,0,100),
     metric:doneDays.size+' misi tuntas · tugas hari ini '+tasksDone+'/5',
     act:'Lihat misi hari ini →',run:()=>goTo('plan-grid'),
-    note:'Selesaikan lima tugas misi hari ini hingga XP 100. Peta memperbarui posisimu berdasarkan progres yang tercatat.'},
+    note:'Selesaikan lima tugas misi hari ini. Peta memperbarui posisimu berdasarkan progres yang tercatat.'},
    {title:'Kuasai Subtes',desc:'Latihan fokus 10 soal per subtes sampai TWK, TIU, dan TKP masing-masing benar minimal 7.',
     pct:focusDone?100:focusSum/30*100,
     metric:'TWK '+focusBest.TWK+'/10 · TIU '+focusBest.TIU+'/10 · TKP '+focusBest.TKP+'/10',
@@ -1282,7 +1282,7 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
 
  /* hitungan bank salah dan ragu dari review tersimpan */
  function bankCount(){
-  let salah=0,ragu=0,tkp=0;
+  let salah=0,ragu=0,tkp=0,due=0;let srs={};try{srs=JSON.parse(localStorage.getItem('skd45-srs')||'{}')}catch(e){}
   for(let n=1;n<=10;n++){
    try{
     const prog=JSON.parse(localStorage.getItem('skd45-progress-'+n)||'null');
@@ -1294,21 +1294,24 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
     rev.forEach((rv,i)=>{
      const a=prog.answers?prog.answers[i]:undefined;
      const sub=qs&&qs[i]?qs[i].sub:'';
-     if(flags.has(i))ragu++;
-     else if(sub==='TKP'&&a!==undefined&&rv&&rv.scores&&rv.scores[a]<=2)tkp++;
-     else if(a!==undefined&&sub!=='TKP'&&rv&&a!==rv.answer)salah++;
+     let isBank=false;
+     if(flags.has(i)){ragu++;isBank=true}
+     else if(sub==='TKP'&&a!==undefined&&rv&&rv.scores&&rv.scores[a]<=2){tkp++;isBank=true}
+     else if(a!==undefined&&sub!=='TKP'&&rv&&a!==rv.answer){salah++;isBank=true}
+     if(isBank){const st=srs[n+'-'+i];const dueAt=st&&st.due?new Date(st.due).getTime():(res&&res.at?new Date(res.at).getTime()+864e5:0);if(dueAt<=Date.now())due++}
     });
    }catch(e){}
   }
-  return{salah,ragu,tkp,total:salah+ragu+tkp};
+  return{salah,ragu,tkp,due,total:salah+ragu+tkp};
  }
  function paintBank(){
   const note=$('#bank-salah-note'),btn=$('#bank-salah-btn');
   if(!note)return;
   const c=bankCount();
   if(c.total>0){
-   note.textContent='Terkumpul '+c.total+' soal untuk diulang: '+c.salah+' salah, '+c.ragu+' ragu, '+c.tkp+' TKP skor rendah. Jadwal ulangan 1, 3, dan 7 hari ada di dashboard.';
-   if(btn)btn.textContent='Bank Salah dan Ragu ('+c.total+')';
+   const due=c.due||0;
+   note.textContent='Terkumpul '+c.total+' soal untuk diulang: '+c.salah+' salah, '+c.ragu+' ragu, '+c.tkp+' TKP skor rendah.'+(due>0?' '+due+' soal jatuh tempo ulangan hari ini.':' Jadwal ulangan berjarak 1, 3, dan 7 hari ada di dashboard.');
+   if(btn)btn.textContent=due>0?('Ulangan Hari Ini ('+due+')'):('Bank Salah dan Ragu ('+c.total+')');
   }
  }
  paintBank();
@@ -1331,3 +1334,70 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
 
 /* menu bawah Profil ramah tamu: label Akun sebelum masuk, Profil sesudah masuk */
 (function(){try{var a=document.querySelector('[data-nav="profil"]');if(!a)return;var span=a.querySelector('span');if(localStorage.getItem('skd45-session')){if(span)span.textContent='Profil';a.setAttribute('aria-label','Profil peserta')}else{if(span)span.textContent='Akun';a.setAttribute('aria-label','Buat akun gratis atau masuk')}}catch(e){}})();
+
+/* Jeda & Jawab: jeda berpikir 10 detik sebelum pilihan terbuka, 5 soal, tanpa poin */
+(function(){
+ const startBtn=$('#jeda-start'),skipBtn=$('#jeda-skip'),status=$('#jeda-status'),qEl=$('#jeda-q'),opts=$('#jeda-opts'),ex=$('#jeda-explain'),count=$('#jeda-count'),bar=$('#jeda-bar');
+ if(!startBtn||!status)return;
+ let qs=[],idx=0,right=0,timer=null,phase='idle';
+ function clearTimer(){if(timer){clearInterval(timer);timer=null}}
+ function setBar(p){if(bar)bar.style.width=p+'%'}
+ async function start(){
+  clearTimer();startBtn.disabled=true;status.textContent='Menyiapkan 5 soal dari pool server...';qEl.textContent='';opts.innerHTML='';ex.innerHTML='';
+  try{
+   const seed='jeda-'+Date.now()+'-'+Math.floor(Math.random()*1000000);
+   const{ok,d}=await apiFetch('/questions/pool?sub=ALL&seed='+encodeURIComponent(seed));
+   if(!ok||!d||!Array.isArray(d.questions)||!d.questions.length)throw new Error('pool');
+   qs=d.questions.slice().sort(()=>Math.random()-.5).slice(0,5);idx=0;right=0;
+   document.getElementById('jeda-card')?.scrollIntoView({behavior:'smooth',block:'start'});
+   renderThink();
+  }catch(e){status.textContent='Soal belum bisa dimuat dari server. Periksa koneksi lalu coba lagi.';startBtn.disabled=false;startBtn.textContent='Coba Lagi'}
+ }
+ function renderThink(){
+  const q=qs[idx];if(!q)return finish();
+  phase='think';ex.innerHTML='';opts.innerHTML='';
+  status.textContent='Soal '+(idx+1)+' / '+qs.length+' · benar '+right+' · '+q.sub+' · '+q.topic+' · pikirkan dulu, pilihan belum terbuka.';
+  qEl.textContent=q.q;
+  skipBtn.hidden=false;startBtn.hidden=true;
+  let left=10;count.textContent=left;setBar(0);
+  clearTimer();
+  timer=setInterval(()=>{left--;count.textContent=Math.max(0,left);setBar((10-left)/10*100);if(left<=0)openOpts()},1000);
+ }
+ function openOpts(){
+  if(phase!=='think')return;
+  clearTimer();phase='answer';count.textContent='?';setBar(100);skipBtn.hidden=true;
+  const q=qs[idx];
+  status.textContent='Soal '+(idx+1)+' / '+qs.length+' · benar '+right+' · sekarang jawab, satu pilihan saja.';
+  opts.innerHTML='';
+  q.options.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent='ABCDE'[i]+'. '+o;
+   b.onclick=()=>{
+    if(phase!=='answer')return;phase='review';
+    const isRight=i===q.answer;if(isRight)right++;
+    [...opts.children].forEach((c,j)=>{c.disabled=true;if(j===q.answer)c.classList.add('good')});
+    if(!isRight)b.classList.add('bad');
+    count.textContent=isRight?'✓':'✕';
+    status.textContent='Soal '+(idx+1)+' / '+qs.length+' · benar '+right+' / '+(idx+1);
+    ex.innerHTML='<b>'+(isRight?'Benar.':'Belum tepat.')+' Pembahasan:</b> '+q.explain;
+    const row=document.createElement('div');row.className='fx-row';
+    const next=document.createElement('button');next.className='fx-btn';next.type='button';
+    next.textContent=idx+1<qs.length?'Soal Berikutnya':'Lihat Hasil';
+    next.onclick=()=>{idx++;idx<qs.length?renderThink():finish()};
+    row.appendChild(next);ex.appendChild(row);
+   };opts.appendChild(b)});
+ }
+ function finish(){
+  clearTimer();phase='done';count.textContent=right+'/'+qs.length;setBar(100);skipBtn.hidden=true;
+  status.textContent='Selesai. Benar '+right+' dari '+qs.length+' soal.';
+  qEl.textContent=right>=4?'Ritme berpikirmu sudah tenang dan tepat. Naikkan ke simulasi penuh 110 soal.':right>=2?'Dasarnya ada. Soal yang salah paling cepat membaik lewat Bank Salah dan ulangan berjarak.':'Tidak apa-apa, ini diagnosis. Baca pembahasan, lalu ulangi dengan jeda yang sama.';
+  opts.innerHTML='';ex.innerHTML='';
+  const row=document.createElement('div');row.className='fx-row';
+  const again=document.createElement('button');again.className='fx-btn red';again.type='button';again.textContent='Main Lagi 5 Soal';again.onclick=start;
+  const bank=document.createElement('a');bank.className='fx-btn ghost';bank.href='/user#bank-salah';bank.textContent='Bank Salah dan Ragu';
+  row.appendChild(again);row.appendChild(bank);ex.appendChild(row);
+  startBtn.hidden=false;startBtn.disabled=false;startBtn.textContent='Mulai Jeda & Jawab';
+  try{const prev=JSON.parse(localStorage.getItem('skd45-jeda')||'{}');localStorage.setItem('skd45-jeda',JSON.stringify({sessions:(prev.sessions||0)+1,best:Math.max(prev.best||0,right),last:right,at:Date.now()}))}catch(e){}
+  if(typeof recordRoadmapActivity==='function')recordRoadmapActivity('jeda',{right});
+ }
+ startBtn.addEventListener('click',start);
+ skipBtn.addEventListener('click',openOpts);
+})();

@@ -199,8 +199,8 @@ canvas#trend{width:100%;height:230px;display:block}
 .task.done .t{text-decoration:line-through;color:var(--muted)}
 .task .t{font-weight:700;font-size:14.5px}
 .task .d{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.55}
-.xpbar{height:12px;background:#fff;border:1.5px solid var(--ink);overflow:hidden;margin-top:12px}
-.xpbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,#8a6508 8px 10px);transition:width .5s}
+.missionbar{height:12px;background:#fff;border:1.5px solid var(--ink);overflow:hidden;margin-top:12px}
+.missionbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,#8a6508 8px 10px);transition:width .5s}
 
 /* drill + ranking */
 .drill-q{font-family:'Fraunces',serif;font-size:46px;font-weight:900;text-align:center;margin:20px 0 6px;font-variant-numeric:tabular-nums}
@@ -865,7 +865,7 @@ button,a{touch-action:manipulation}
 .ticker-track{backface-visibility:hidden;will-change:transform}
 .ticker-track.paused{animation-play-state:paused}
 @keyframes tick{to{transform:translate3d(-50%,0,0)}}
-.progress i,.bar i,.mini-bar i,.xpbar i,.pace-track i,.rm-bar i,.rm-mini i{transition:width .45s cubic-bezier(.22,.61,.21,1)}
+.progress i,.bar i,.mini-bar i,.missionbar i,.pace-track i,.rm-bar i,.rm-mini i{transition:width .45s cubic-bezier(.22,.61,.21,1)}
 .quickbar{transform:translate3d(0,0,0);transition:transform .26s cubic-bezier(.22,.61,.21,1),opacity .26s ease}
 .menu-sheet{backface-visibility:hidden}
 .toast{transition:opacity .3s ease,transform .3s cubic-bezier(.22,.61,.21,1),visibility .3s}
@@ -992,7 +992,7 @@ html.dark .site-nav{background:rgba(23,19,12,.97)!important}
 html.dark .topbar{background:#0f0c07;color:#e8e0c8}
 html.dark .timer{background:#0f0c07;color:#f3d27a}
 html.dark .nav-util{color:var(--muted)}
-html.dark .field,html.dark .progress,html.dark .cbtn,html.dark .navgrid button,html.dark .bar,html.dark .chip,html.dark .mini-bar,html.dark .xpbar,html.dark .drill-opts button,html.dark .rank-no,html.dark .start-facts,html.dark .nav-toggle,html.dark .v5opts button,html.dark .pace-track,html.dark kbd,html.dark .review-grid,html.dark .modal-close,html.dark .focus-tabs button,html.dark .ambang-out,html.dark .peserta,html.dark .rm-bar,html.dark .rm-mini,html.dark .rm-node,html.dark .menu-close,html.dark .menu-cta .menu-cta-buy,html.dark .review-filter button,html.dark input,html.dark select,html.dark textarea{background:var(--card);color:var(--ink)}
+html.dark .field,html.dark .progress,html.dark .cbtn,html.dark .navgrid button,html.dark .bar,html.dark .chip,html.dark .mini-bar,html.dark .missionbar,html.dark .drill-opts button,html.dark .rank-no,html.dark .start-facts,html.dark .nav-toggle,html.dark .v5opts button,html.dark .pace-track,html.dark kbd,html.dark .review-grid,html.dark .modal-close,html.dark .focus-tabs button,html.dark .ambang-out,html.dark .peserta,html.dark .rm-bar,html.dark .rm-mini,html.dark .rm-node,html.dark .menu-close,html.dark .menu-cta .menu-cta-buy,html.dark .review-filter button,html.dark input,html.dark select,html.dark textarea{background:var(--card);color:var(--ink)}
 html.dark .opt.wrong,html.dark .v5opts button.bad{background:#3a1a16}
 html.dark .opt.correct,html.dark .v5opts button.good{background:#17301f}
 html.dark .pill.amber,html.dark .day.cat,html.dark .continue-banner{background:#33270e}
@@ -1258,6 +1258,22 @@ html.dark .lede,html.dark .sec-head p,html.dark .faq .a,html.dark .start-panel p
     <p id="random-explain" style="margin-top:14px;line-height:1.65"></p>
     <div class="fx-row"><button class="fx-btn" type="button" id="random-start">Mulai Mode Acak</button></div>
   </div>
+<div class="fx-card" id="jeda-card" style="margin-top:22px" aria-label="Jeda dan jawab interaktif">
+    <div class="fx-k">Jeda &amp; Jawab · Interaktif</div>
+    <h3 style="font-size:24px">Baca dulu. Pikirkan. Baru jawab.</h3>
+    <p class="fx-note">5 soal campuran. Tiap soal ada jeda berpikir 10 detik sebelum pilihan terbuka, persis melatih ritme CAT agar tidak asal klik. Pembahasan langsung setelah menjawab. Tanpa poin, yang dihitung ketepatanmu.</p>
+    <div style="display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap">
+      <div id="jeda-count" aria-live="polite" style="font-family:'Fraunces',serif;font-size:44px;line-height:1;min-width:64px;text-align:center;border:2px solid #17130c;padding:8px 6px;background:#fdf6e3;color:#17130c">10</div>
+      <div style="flex:1 1 220px;min-width:0">
+        <p class="fx-msg" id="jeda-status" role="status" style="margin-top:0">Klik Mulai Jeda &amp; Jawab untuk memulai.</p>
+        <div class="missionbar" aria-hidden="true"><i id="jeda-bar" style="width:0%"></i></div>
+      </div>
+    </div>
+    <p id="jeda-q" style="font-size:18px;line-height:1.55;margin-top:16px"></p>
+    <div class="fx-opts" id="jeda-opts"></div>
+    <p id="jeda-explain" style="margin-top:14px;line-height:1.65"></p>
+    <div class="fx-row"><button class="fx-btn red" type="button" id="jeda-start">Mulai Jeda &amp; Jawab</button><button class="fx-btn ghost" type="button" id="jeda-skip" hidden>Saya Siap, Tampilkan Pilihan</button></div>
+  </div>
 <div class="grid2 mt">
     <div class="card reveal" id="fokus-card">
       <h3>Latihan Fokus per Subtes</h3>
@@ -1341,9 +1357,9 @@ html.dark .lede,html.dark .sec-head p,html.dark .faq .a,html.dark .start-panel p
     <div class="card reveal" style="box-shadow:none">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <h3 id="mission-title">Misi Hari 1</h3>
-        <span class="pill amber" id="xp-pill">XP 0 / 100</span>
+        <span class="pill amber" id="mission-pill">0 dari 5 tugas tuntas</span>
       </div>
-      <div class="xpbar"><i id="xp-bar" style="width:0%"></i></div>
+      <div class="missionbar"><i id="mission-bar" style="width:0%"></i></div>
       <div id="tasks" style="margin-top:10px"></div>
       <div style="background:#f1ede2;border:1px solid #d8d0ba;border-radius:3px;padding:15px 17px;margin-top:18px">
         <b style="font-size:14px">Coach ritme CAT · 54 detik per soal</b>
@@ -1426,7 +1442,7 @@ html.dark .lede,html.dark .sec-head p,html.dark .faq .a,html.dark .start-panel p
         <p class="sub" style="margin-top:5px" id="fokus-besok-note">Contoh: penguasaan deret dan perbandingan 48%. Selesaikan satu paket, fokus besok dihitung dari jawabanmu.</p>
       </div>
       <p class="sub" style="margin-top:14px;font-size:12px" id="analisis-contoh-note">Angka di kartu ini contoh awal. Selesaikan paket untuk menggantinya dengan skormu.</p>
-      <div class="fx-row"><a class="fx-btn red" href="/user#bank-salah" id="bank-salah-btn">Bank Salah dan Ragu</a></div>
+      <div class="fx-row"><a class="fx-btn red" href="/user#bank-salah" id="bank-salah-btn">Bank Salah dan Ragu</a><a class="fx-btn ghost" href="/user#panel-scorecard">Buat Kartu Skor</a></div>
       <p class="fx-note" id="bank-salah-note" style="margin-top:10px">Soal salah, ragu, dan TKP skor rendah dari paket selesai terkumpul di dashboard untuk ulangan berjarak 1, 3, dan 7 hari.</p>
     </div>
   </div>
@@ -1611,7 +1627,7 @@ html.dark .lede,html.dark .sec-head p,html.dark .faq .a,html.dark .start-panel p
 <a href="/user" data-nav="profil" aria-label="Profil peserta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Profil</span></a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/app.js?v=34"></script>
+<script src="assets/app.js?v=35"></script>
 <script>/* watchdog MEMUAT + service worker selalu diperbarui dari beranda */
 (function(){
  if('serviceWorker' in navigator){

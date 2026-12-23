@@ -48,3 +48,4 @@ Tryout SKD CPNS 2026/2027 online dan platform simulasi CAT SKD CPNS 2026/2027 di
 - [Program Mitra Referral](https://cendekia.art/mitra): komisi referral 20 persen setelah pembayaran terverifikasi, pencairan manual berkala.
 - [Program Belajar](https://cendekia.art/program): SKD CPNS aktif, SKB PPPK dan sekolah kedinasan dalam penyiapan.
 - Pesanan QRIS memiliki ID pesanan, invoice, dan status verifikasi. Ebook Paket Lengkap diunduh dari dashboard akun setelah akses aktif.
+- Fitur interaktif tanpa poin: Jeda & Jawab (jeda berpikir 10 detik sebelum pilihan terbuka, 5 soal), Bank Salah dan Ragu, ulangan berjarak 1/3/7 hari, kartu skor gambar di dashboard.
