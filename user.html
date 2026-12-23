@@ -589,7 +589,7 @@ section[id]{scroll-margin-top:92px}
   <div class="menu-group">
     <h4>PAKET DAN EBOOK</h4>
     <a href="/#paket"><span class="menu-label"><span class="menu-num">05</span>Paket</span><span class="menu-meta"><small>Gratis · Rp29rb · Rp49rb</small><i>›</i></span></a>
-    <a href="/ebook"><span class="menu-label"><span class="menu-num">06</span>Ebook Lengkap</span><span class="menu-meta"><small>311 halaman · terkunci</small><i>›</i></span></a>
+    <a href="/ebook"><span class="menu-label"><span class="menu-num">06</span>Ebook Lengkap</span><span class="menu-meta"><small>361 halaman · terkunci</small><i>›</i></span></a>
     <a href="/bayar"><span class="menu-label"><span class="menu-num">07</span>Bayar QRIS</span><span class="menu-meta"><small>konfirmasi pembayaran</small><i>›</i></span></a>
   </div>
   <div class="menu-foot">
@@ -705,10 +705,10 @@ document.getElementById('acct-actions-user').style.display='flex';
 <p>Simulasi penuh 110 soal untuk melihat posisi awal dan subtes yang paling bocor. Gratis tanpa daftar.</p>
 <a class="btn ghost" href="/#simulasi">Mulai Simulasi</a></div>
 <div class="plan" id="plan-dasar"><b>Program SKD Dasar · Rp29rb</b><span class="badge" id="badge-dasar">BELUM AKTIF</span>
-<p>Lima simulasi, 475 soal unik, pembahasan dua lapis, analisis, dan Peta Belajar enam tahap untuk membangun ritme.</p>
+<p>Lima simulasi, 535 soal unik, pembahasan dua lapis, analisis, dan Peta Belajar enam tahap untuk membangun ritme.</p>
 <a class="btn ghost" href="/bayar?paket=dasar" id="cta-dasar">Bayar QRIS Dasar</a></div>
 <div class="plan" id="plan-lengkap"><b>Program SKD Lengkap · Rp49rb</b><span class="badge" id="badge-lengkap">BELUM AKTIF</span>
-<p>Sepuluh simulasi, 680 soal unik, analisis penuh, dan ebook 311 halaman untuk gladi penuh sampai hari H.</p>
+<p>Sepuluh simulasi, 800 soal unik, analisis penuh, dan ebook 361 halaman untuk gladi penuh sampai hari H.</p>
 <a class="btn" href="/bayar?paket=lengkap" id="cta-lengkap">Bayar QRIS Lengkap</a></div>
 <div class="msg" id="plan-msg" role="status"></div>
 <p class="note">Sekali bayar, bukan langganan, akses sampai 21 Februari 2027. Setelah pembayaran QRIS terverifikasi, akses aktif di akun ini.</p>
@@ -735,7 +735,7 @@ document.getElementById('acct-actions-user').style.display='flex';
 <div class="ebook">
 <img loading="lazy" decoding="async" src="/assets/ebook-cover.webp?v=5" width="640" height="905" alt="Sampul Ebook SKD Edisi Lengkap">
 <div><h2>Ebook lengkap</h2>
-<p>311 halaman, 680 soal berpembahasan, Peta Belajar SKD enam tahap.</p>
+<p>361 halaman, 800 soal berpembahasan, Peta Belajar SKD enam tahap.</p>
 <p><span class="badge lock" id="ebook-badge">AKSES TERKUNCI</span></p>
 <p id="ebook-note">Khusus peserta Paket Lengkap aktif, diunduh dari panel Ebook di dashboard ini. File tidak dibuka untuk unduhan bebas.</p>
 <a class="btn" href="/ebook">Lihat Ebook</a></div>
@@ -784,7 +784,7 @@ document.getElementById('acct-actions-user').style.display='flex';
 
 <section class="fx-card dark" id="panel-ebook" aria-label="Ebook dashboard">
 <div class="fx-k">Ebook Lengkap</div>
-<h2>311 halaman, unduh dari dashboard</h2>
+<h2>361 halaman, unduh dari dashboard</h2>
 <p class="fx-note" id="ebook-panel-note">Ebook khusus peserta Paket Lengkap aktif. Setelah Lengkap aktif, tombol unduh muncul di sini dan berkas PDF langsung turun ke perangkatmu.</p>
 <div class="fx-row">
 <button class="fx-btn red" type="button" id="ebook-download" style="display:none">Unduh Ebook PDF</button>
@@ -1052,7 +1052,7 @@ document.querySelectorAll('[data-pkg]').forEach(function(a){
 });
 $('st-done').textContent=done;
 $('st-answered').textContent=answered;
-if(answered>0)$('progress-note').textContent=done+' paket selesai, '+answered+' soal terjawab. Bank 680 soal unik lintas 10 paket, tiap paket 110 soal.';
+if(answered>0)$('progress-note').textContent=done+' paket selesai, '+answered+' soal terjawab. Bank 800 soal unik lintas 10 paket, tiap paket 110 soal.';
 (function(){
   var t=$('next-title'),n=$('next-note'),c=$('next-cta'),alt=$('next-alt');
   if(nextInProgress){
@@ -1066,7 +1066,7 @@ if(answered>0)$('progress-note').textContent=done+' paket selesai, '+answered+' 
   }else if(firstLocked!==null){
     var naik=pkgTier(firstLocked)===1;
     t.textContent=naik?'Naik ke Program SKD Dasar':'Naik ke Program SKD Lengkap';
-    n.textContent=naik?'Diagnosis selesai. Dasar Rp29rb memberi lima simulasi dan 475 soal unik untuk menutup bocor dan membangun ritme.':'Lima simulasi tuntas. Naik ke Lengkap untuk lima simulasi berikutnya, bank soal penuh, dan ebook 311 halaman.';
+    n.textContent=naik?'Diagnosis selesai. Dasar Rp29rb memberi lima simulasi dan 535 soal unik untuk menutup bocor dan membangun ritme.':'Lima simulasi tuntas. Naik ke Lengkap untuk lima simulasi berikutnya, bank soal penuh, dan ebook 361 halaman.';
     c.textContent=naik?'Bayar QRIS Rp29rb →':'Bayar QRIS Rp49rb →';
     c.href='/bayar?paket='+(naik?'dasar':'lengkap');
     alt.textContent='Lihat Peta Belajar';
@@ -1315,13 +1315,13 @@ function paintEbook(){
  if(level==='lengkap'){
   if(btn)btn.style.display='';
   if(cta)cta.style.display='none';
-  if(note)note.textContent='Akses Lengkap aktif. Ebook PDF 311 halaman siap diunduh dari dashboard ini untuk belajar pribadi.';
+  if(note)note.textContent='Akses Lengkap aktif. Ebook PDF 361 halaman siap diunduh dari dashboard ini untuk belajar pribadi.';
   if(oldNote)oldNote.textContent='Akses Lengkap aktif. Ebook diunduh dari panel Ebook di dashboard ini.';
  }else{
   if(btn)btn.style.display='none';
   if(cta){cta.style.display='';cta.href=level==='dasar'?'/bayar?paket=upgrade':'/bayar?paket=lengkap';cta.textContent=level==='dasar'?'Upgrade ke Lengkap Rp20rb':'Naik ke Paket Lengkap Rp49rb'}
   if(note)note.textContent=level==='dasar'
-   ?'Kamu peserta Paket Dasar. Upgrade Rp20.000 membuka Paket 06-10 dan ebook 311 halaman yang diunduh dari dashboard setelah Lengkap aktif.'
+   ?'Kamu peserta Paket Dasar. Upgrade Rp20.000 membuka Paket 06-10 dan ebook 361 halaman yang diunduh dari dashboard setelah Lengkap aktif.'
    :'Ebook khusus peserta Paket Lengkap aktif. Setelah Lengkap aktif, tombol unduh muncul di sini dan berkas PDF langsung turun ke perangkatmu.';
  }
 }
@@ -1340,7 +1340,7 @@ async function downloadEbook(btn,msgEl){
   if(!r.ok)throw new Error(r.status===403?'Ebook terkunci. Akses Paket Lengkap harus aktif dulu.':'Ebook belum bisa diunduh. Coba lagi sebentar.');
   var blob=await r.blob();
   var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='Cendekia-Ebook-Lengkap-311-Halaman.pdf';a.click();
+  a.href=URL.createObjectURL(blob);a.download='Cendekia-Ebook-Lengkap-361-Halaman.pdf';a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
   if(msgEl){msgEl.className='fx-msg ok';msgEl.textContent='Ebook PDF diunduh. Simpan untuk belajar pribadi, jangan dibagikan ulang.'}
  }catch(err){

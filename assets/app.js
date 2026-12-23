@@ -77,7 +77,7 @@ async function fetchPackageOnce(n){
   try{
    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),5000);
    try{
-    const r=await fetch('assets/paket-01.json?v=1',{signal:ctrl.signal});
+    const r=await fetch('assets/paket-01.json?v=2',{signal:ctrl.signal});
     if(r.ok){const d=await r.json();if(d&&Array.isArray(d.questions)&&d.questions.length===110)return{ok:true,status:200,d}}
    }finally{clearTimeout(timer)}
   }catch(e){}
@@ -1129,7 +1129,7 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
    buyNote.innerHTML='<b>Semua Paket 01–10 terbuka.</b> Peta Belajar SKD bergerak dari progres aslimu, ebook lengkap khusus peserta Paket Lengkap.';
    buyBtn.textContent='Lihat Ebook Lengkap';buyBtn.href='/ebook';
   }else if(accessLevel==='dasar'){
-   buyNote.innerHTML='<b>Paket Dasar aktif, Paket 01–05 terbuka.</b> Paket Lengkap Rp49rb membuka Paket 06–10 plus ebook 311 halaman.';
+   buyNote.innerHTML='<b>Paket Dasar aktif, Paket 01–05 terbuka.</b> Paket Lengkap Rp49rb membuka Paket 06–10 plus ebook 361 halaman.';
    buyBtn.textContent='Naik ke Lengkap Rp49rb';buyBtn.href='/bayar?paket=lengkap';
   }else{
    buyNote.innerHTML='<b>Paket 01 gratis untuk semua.</b> Tahap simulasi berulang terbuka mulai Paket Dasar Rp29rb sekali bayar, bukan langganan.';
@@ -1219,7 +1219,7 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
   ['Materi TKP CPNS','/materi-tkp-cpns','materi tkp aspek jawaban nilai lima'],
   ['Cara Menghitung Skor SKD','/cara-menghitung-skor-skd','menghitung skor total 550 ambang'],
   ['Jadwal CPNS 2026/2027','/jadwal-cpns-2026-2027','jadwal pendaftaran sscasn bkn tanggal'],
-  ['Ebook SKD Lengkap','/ebook','ebook 311 halaman pdf lengkap'],
+  ['Ebook SKD Lengkap','/ebook','ebook 361 halaman pdf lengkap'],
   ['Link Resmi CPNS','/link-resmi','link resmi sscasn bkn formasi helpdesk'],
   ['Pusat Bantuan','/bantuan','bantuan akun pembayaran ebook mentor']
  ];

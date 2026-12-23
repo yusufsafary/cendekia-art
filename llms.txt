@@ -1,15 +1,15 @@
 # Cendekia.art
 Tryout SKD CPNS 2026/2027 online dan platform simulasi CAT SKD CPNS 2026/2027 di cendekia.art. Kata kunci utama: tryout SKD CPNS 2026/2027, tryout SKD CPNS 2026, tryout SKD CPNS 2027, bank soal SKD, latihan soal TWK TIU TKP, simulasi CAT, ebook SKD.
 - Identitas visual Akademi Prima: gerbang akademi tinta dengan batu kunci emas, pilar beralur dan kapital emas, lengkung dalam merah materai, materai prestasi, tangga podium simetris Peta Belajar, dan buku berlapis di ambang gerbang. Berkas logo di /assets/logo.svg.
-- 10 paket CAT, tiap paket 110 soal TWK 30, TIU 35, TKP 45, timer 100 menit. Bank 680 soal unik redaksional akademis: TWK 180 skenario, TIU 350 verbal/logika/figural/numerik, TKP 150 dilema ASN. Paket Dasar 01-05 memuat 475 soal unik.
+- 10 paket CAT, tiap paket 110 soal TWK 30, TIU 35, TKP 45, timer 100 menit. Bank 800 soal unik redaksional akademis: TWK 240 skenario, TIU 350 verbal/logika/figural/numerik, TKP 210 dilema ASN. Paket Dasar 01-05 memuat 535 soal unik.
 - Skor per subtes terhadap ambang resmi 65, 80, 166, pembahasan dua lapis tiap soal: alasan kunci dan jebakan pengecoh.
 - Peta Belajar SKD enam tahap di beranda bagian Peta Belajar SKD: Baseline CAT, Konsistensi Belajar (misi harian terstruktur: penguatan materi, latihan terarah, telaah pembahasan, simulasi berkala), Kuasai Subtes, Simulasi Berulang, Ambang Aman 415, Siap Hari H. Posisi user dihitung dari progres nyata akun/perangkat: paket selesai, misi harian, latihan fokus per subtes, skor terbaik, checklist hari H. Speed drill TIU dan ranking simulasi nasional juga tersedia.
 - Pintu masuk ramah pengguna: pilih jalan sesuai waktu, latihan fokus 10 soal per subtes tanpa timer, cek ambang instan dari skor terakhir, checklist hari ujian tersimpan, pengingat kalender.
-- Ebook SKD CPNS 2026/2027 lengkap 311 halaman berisi materi, strategi, rencana belajar, dan 680 soal berpembahasan di /ebook. PDF diunduh dari dashboard peserta Paket Lengkap setelah akses aktif, memakai bank soal yang sama dengan paket web, tidak untuk unduhan bebas.
+- Ebook SKD CPNS 2026/2027 lengkap 361 halaman berisi materi, strategi, rencana belajar, dan 800 soal berpembahasan di /ebook. PDF diunduh dari dashboard peserta Paket Lengkap setelah akses aktif, memakai bank soal yang sama dengan paket web, tidak untuk unduhan bebas.
 - Dashboard peserta di /user: langkah berikutnya otomatis, status akses dan profil email saja tanpa nomor HP, peta belajar SKD mini, progres 10 paket dengan penanda terkunci, skor terbaik per subtes terhadap ambang 65/80/166, tren skor, checklist hari ujian, akses paket, ebook terkunci, cadangan progres.
 - Halaman kredensial: /login masuk, /daftar daftar akun gratis, /reset lupa kata sandi, /bantuan pusat bantuan dan formulir pesan. Akun server dengan kata sandi hash PBKDF2 dan kode pemulihan sekali tampil. Progres tersinkron antar perangkat setelah masuk. Bank soal paket berbayar terkunci di server, hanya dikirim ke akun atau kode akses berhak, jawaban dan pembahasan keluar setelah simulasi dikumpulkan dan dinilai server.
 - Pembayaran QRIS arthouse di /bayar, nominal persis per paket, konfirmasi memakai email aktif, pesanan ber-ID dan berstatus, akses aktif di akun setelah pembayaran cocok dengan riwayat transaksi, umumnya hari yang sama dan paling lambat 1x24 jam.
-- Pilihan paket: Paket 01 gratis untuk diagnosis awal. Program SKD Dasar Rp29.000 berisi lima simulasi Paket 01-05 dan 475 soal unik untuk membangun ritme dan menutup subtes yang bocor. Program SKD Lengkap Rp49.000 berisi sepuluh simulasi Paket 01-10, 680 soal unik, dan ebook 311 halaman untuk gladi penuh sampai hari H. Sekali bayar, bukan langganan, akses sampai 21 Februari 2027. Upgrade Dasar ke Lengkap Rp20.000.
+- Pilihan paket: Paket 01 gratis untuk diagnosis awal. Program SKD Dasar Rp29.000 berisi lima simulasi Paket 01-05 dan 535 soal unik untuk membangun ritme dan menutup subtes yang bocor. Program SKD Lengkap Rp49.000 berisi sepuluh simulasi Paket 01-10, 800 soal unik, dan ebook 361 halaman untuk gladi penuh sampai hari H. Sekali bayar, bukan langganan, akses sampai 21 Februari 2027. Upgrade Dasar ke Lengkap Rp20.000.
 - Bukan afiliasi BKN atau SSCASN, bukan bocoran soal.
 
 - PWA: dapat dipasang di layar utama, halaman inti dan bank soal tersedia offline setelah kunjungan pertama.
@@ -20,13 +20,13 @@ Tryout SKD CPNS 2026/2027 online dan platform simulasi CAT SKD CPNS 2026/2027 di
 
 ## Panduan SKD
 - [Tryout SKD CPNS 2026/2027 Gratis Online](https://cendekia.art/tryout-skd-cpns): Tryout SKD CPNS 2026/2027 gratis online: simulasi CAT 110 soal TWK, TIU, TKP, timer 100 menit, skor per subtes terhadap ambang 65, 80, 166, dan pembahasan tiap soal.
-- [Bank Soal SKD CPNS 680 Soal Unik](https://cendekia.art/bank-soal-skd): Bank soal SKD CPNS 2026/2027 berisi 680 soal unik: TWK 180, TIU 350, TKP 150, tersusun dalam 10 paket CAT 110 soal dengan pembahasan dua lapis tiap soal.
+- [Bank Soal SKD CPNS 800 Soal Unik](https://cendekia.art/bank-soal-skd): Bank soal SKD CPNS 2026/2027 berisi 800 soal unik: TWK 240, TIU 350, TKP 210, tersusun dalam 10 paket CAT 110 soal dengan pembahasan dua lapis tiap soal.
 - [Soal TWK CPNS: Materi dan Strategi](https://cendekia.art/soal-twk-cpns): Panduan soal TWK CPNS 2026/2027: 30 soal Tes Wawasan Kebangsaan, materi Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, ambang 65, dan strategi menjawab skenario aplikasi.
 - [Soal TIU CPNS: Pola dan Kecepatan](https://cendekia.art/soal-tiu-cpns): Panduan soal TIU CPNS 2026/2027: 35 soal Tes Intelegensia Umum verbal, silogisme, analitis, figural, numerik, ambang 80, dan strategi kecepatan 54 detik per soal.
 - [Soal TKP CPNS: Memilih Skor Tertinggi](https://cendekia.art/soal-tkp-cpns): Panduan soal TKP CPNS 2026/2027: 45 soal Tes Karakteristik Pribadi, enam aspek penilaian, ambang 166 dari 225, dan cara memilih opsi skor tertinggi dalam dilema ASN.
 - [Passing Grade SKD: Ambang 65, 80, 166](https://cendekia.art/passing-grade-skd): Passing grade atau nilai ambang batas SKD CPNS 2026/2027: TWK 65, TIU 80, TKP 166, skor maksimal 550, cara menghitung skor, dan target aman latihan 415.
 - [Materi SKD CPNS dan Rencana Belajar](https://cendekia.art/materi-skd-cpns): Materi SKD CPNS 2026/2027 lengkap: kisi-kisi TWK, TIU, TKP, format CAT 110 soal 100 menit, ambang 65 80 166, dan rencana belajar enam tahap Peta Belajar SKD.
-- [Ebook SKD](https://cendekia.art/ebook): ebook 311 halaman, 680 soal berpembahasan.
+- [Ebook SKD](https://cendekia.art/ebook): ebook 361 halaman, 800 soal berpembahasan.
 - [Link Resmi CPNS](https://cendekia.art/link-resmi): SSCASN, BKN, simulasi CAT BKN, KepmenPANRB 674/2026.
 
 ## Media sosial resmi
