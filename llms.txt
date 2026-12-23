@@ -1,6 +1,6 @@
 # Cendekia.art
 Tryout SKD CPNS 2026/2027 online dan platform simulasi CAT SKD CPNS 2026/2027 di cendekia.art. Kata kunci utama: tryout SKD CPNS 2026/2027, tryout SKD CPNS 2026, tryout SKD CPNS 2027, bank soal SKD, latihan soal TWK TIU TKP, simulasi CAT, ebook SKD.
-- Identitas visual Gerbang Pusat: gerbang ruang belajar, lengkung materai merah, tangga emas Peta Belajar, titik pusat merah. Berkas logo di /assets/logo.svg.
+- Identitas visual Pustaka Minimal: tiga punggung buku tebal navy, merah materai, dan hijau untuk TWK, TIU, TKP, bintang emas prestasi, papan rak tinta. Berkas logo di /assets/logo.svg.
 - 10 paket CAT, tiap paket 110 soal TWK 30, TIU 35, TKP 45, timer 100 menit. Bank 680 soal unik redaksional akademis: TWK 180 skenario, TIU 350 verbal/logika/figural/numerik, TKP 150 dilema ASN. Paket Dasar 01-05 memuat 475 soal unik.
 - Skor per subtes terhadap ambang resmi 65, 80, 166, pembahasan dua lapis tiap soal: alasan kunci dan jebakan pengecoh.
 - Peta Belajar SKD enam tahap di beranda bagian Peta Belajar SKD: Baseline CAT, Konsistensi Belajar (misi harian terstruktur: penguatan materi, latihan terarah, telaah pembahasan, simulasi berkala), Kuasai Subtes, Simulasi Berulang, Ambang Aman 415, Siap Hari H. Posisi user dihitung dari progres nyata di perangkat: paket selesai, misi harian, latihan fokus per subtes, skor terbaik, checklist hari H. Speed drill TIU dan ranking simulasi nasional juga tersedia.
