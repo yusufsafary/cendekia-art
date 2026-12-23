@@ -1324,3 +1324,6 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
   }catch(e){}
  };
 })();
+
+/* Akun email saja: status pintu akun di hero */
+(function(){try{var t=document.getElementById('hero-account-title'),n=document.getElementById('hero-account-note'),m=document.getElementById('hero-account-main'),l=document.getElementById('hero-account-login');if(!t||!localStorage.getItem('skd45-session'))return;var u={};try{u=JSON.parse(localStorage.getItem('skd45-user')||'{}')}catch(e){}t.textContent=u.name?('Halo, '+u.name):'Akunmu sudah masuk';n.textContent='Progres dan akses paket tersimpan di akun emailmu.';m.textContent='Buka Profil';m.href='/user';if(l)l.style.display='none'}catch(e){}})();
