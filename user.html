@@ -509,6 +509,50 @@ button,a{touch-action:manipulation}
 .recovery-box{margin-top:16px;padding:16px;border:2px solid #17130c;background:#fff}.recovery-box code{display:block;margin:8px 0;padding:12px;background:#17130c;color:#f3efe4;font-size:16px;font-weight:800;letter-spacing:.04em;overflow-wrap:anywhere}
 .quickbar a{flex:1 1 0!important}
 @media(max-width:380px){.quickbar a span:not(.qb-badge){font-size:10.5px!important}}
+
+/* dashboard v57: beda, rapih, ukuran wajar (bukan besar) */
+.wrap{max-width:1120px;padding:20px 20px 76px}
+.kicker{margin-top:20px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:6px 0}
+.lead{font-size:15px;line-height:1.6;max-width:560px}
+.dash-head{gap:18px}
+.card{padding:20px;box-shadow:5px 5px 0 rgba(23,19,12,.13)}
+.card h2{font-size:22px}
+.grid,.dash-grid{gap:18px}
+.stats{margin:18px 0}.stats div{padding:14px 16px}.stats b{font-size:26px}
+.rm-mini-card{padding:18px 20px;margin-bottom:18px;box-shadow:5px 5px 0 #a61c14}
+.rm-mini-top h2{font-size:24px}.rm-mini-pct{font-size:38px}
+.next-card{padding:18px 20px}
+.btn{padding:12px 18px;min-height:48px}
+.acct-bar{display:flex;align-items:center;gap:14px;border:2px solid #17130c;background:#17130c;color:#f3efe4;padding:12px 14px;margin:18px 0 0;box-shadow:5px 5px 0 #c9a227}
+.acct-ava{flex:none;width:44px;height:44px;border-radius:50%;background:#a61c14;color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:20px;border:2px solid #f3efe4}
+.acct-who{flex:1;min-width:0}
+.acct-who b{display:block;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-who span{display:block;font-size:12.5px;color:#d8cfb8;line-height:1.45;overflow-wrap:anywhere}
+.acct-badge{flex:none;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;border:1.5px solid #e8c87a;color:#e8c87a;padding:5px 8px}
+.acct-actions{flex:none;display:flex;gap:8px;align-items:center}
+.acct-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;font:inherit;font-weight:900;font-size:14px;cursor:pointer;text-decoration:none;border:2px solid #f3efe4;background:#f3efe4;color:#17130c}
+.acct-btn.out{background:#a61c14;border-color:#a61c14;color:#fff}
+.acct-btn.ghost2{background:transparent;color:#f3efe4}
+.acct-btn:disabled{opacity:.6;cursor:wait}
+.dash-jump{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.dash-jump a{padding:9px 13px;border:1.5px solid #17130c;background:#fbf8ef;font-size:13px;font-weight:800;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.dash-jump a:hover{background:#17130c;color:#f3efe4}
+section[id]{scroll-margin-top:92px}
+.logout-row{margin-top:18px;padding-top:16px;border-top:1.5px dashed #b9ae8f;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logout-row p{margin:0;font-size:13.5px;color:#6d6350;flex:1;min-width:180px}
+.btn-logout{background:#fff;color:#a61c14;border:2px solid #a61c14;padding:12px 18px;min-height:48px;font:inherit;font-weight:900;cursor:pointer}
+.btn-logout:hover{background:#a61c14;color:#fff}
+@media(max-width:640px){
+ .wrap{padding:16px 14px 72px}
+ .acct-bar{flex-wrap:wrap}
+ .acct-actions{width:100%}
+ .acct-actions .acct-btn{flex:1;padding:10px 8px;font-size:13.5px;white-space:nowrap}
+ .acct-badge{display:none}
+ .card{padding:17px}
+ .stats div{padding:12px}
+ .dash-jump a{flex:1 1 30%;justify-content:center;padding:9px 6px}
+}
 </style></head><body><header class="site-nav"><div class="site-nav-inner">
   <a class="site-logo" href="/" aria-label="Cendekia.art beranda"><span class="site-logo-mark"><svg viewBox="0 0 300 300" width="46" height="46" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M52 268V114A98 98 0 0 1 248 114V268ZM78 268V114A72 72 0 0 1 222 114V268Z" fill="#1d1710"/><path fill-rule="evenodd" d="M88 268V114A62 62 0 0 1 212 114V268ZM96 268V114A54 54 0 0 1 204 114V268Z" fill="#a51f16"/><path d="M63 128v116M71 128v116M229 128v116M237 128v116" stroke="#fffdf6" stroke-width="3.5"/><rect x="52" y="116" width="32" height="12" fill="#c2922e"/><rect x="216" y="116" width="32" height="12" fill="#c2922e"/><path d="M136 6h28l-7 44h-14Z" fill="#c2922e" stroke="#1d1710" stroke-width="4" stroke-linejoin="round"/><path class="logo-star" fill-rule="evenodd" d="M131 104a19 19 0 1 0 38 0a19 19 0 1 0-38 0M137 104a13 13 0 1 0 26 0a13 13 0 1 0-26 0" fill="#c2922e"/><circle cx="150" cy="104" r="8" fill="#a51f16"/><rect x="102" y="212" width="96" height="15" rx="2" fill="#c2922e"/><rect x="116" y="196" width="68" height="15" rx="2" fill="#c2922e"/><rect x="129" y="180" width="42" height="15" rx="2" fill="#a51f16"/><path d="M44 253Q99.1 231 150 255L150 287Q99.1 273 44 283ZM150 255Q200.9 231 256 253L256 283Q200.9 273 150 287Z" fill="#c2922e"/><path d="M44 248Q99.1 226 150 250L150 282Q99.1 268 44 278ZM150 250Q200.9 226 256 248L256 278Q200.9 268 150 282Z" fill="#a51f16"/><path d="M44 242Q99.1 220 150 244L150 276Q99.1 262 44 272Z" fill="#fffbf0" stroke="#1d1710" stroke-width="7" stroke-linejoin="round"/><path d="M150 244Q200.9 220 256 242L256 272Q200.9 262 150 276Z" fill="#fffbf0" stroke="#1d1710" stroke-width="7" stroke-linejoin="round"/><path d="M150 244v32" stroke="#1d1710" stroke-width="6"/><path d="M66 258Q112 248 130 258M66 270Q112 260 130 270M170 258Q188 248 234 258M170 270Q188 260 234 270" fill="none" stroke="#c2922e" stroke-width="4.5" stroke-linecap="round"/><rect x="25" y="288" width="250" height="11" rx="3" fill="#1d1710"/><rect x="25" y="288" width="250" height="4" fill="#c2922e"/></svg></span><span><span class="site-logo-text">Cen<em>dekia</em><span class="logo-tld">.art</span></span><span class="site-logo-sub">PROGRAM SKD CPNS 2026/2027</span></span></a>
   <nav class="nav-primary" aria-label="Navigasi utama">
@@ -575,9 +619,36 @@ button,a{touch-action:manipulation}
 </section>
 </div>
 
-<section id="guest-account-card" aria-label="Buat akun gratis" style="display:none;margin-top:26px;border:2px solid #17130c;background:#fffaf0;box-shadow:8px 8px 0 #a51f16;padding:24px">
+
+<section class="acct-bar" aria-label="Akun kamu">
+<div class="acct-ava" id="acct-ava" aria-hidden="true">?</div>
+<div class="acct-who"><b id="acct-name">Belum masuk</b><span id="acct-sub">Buat akun gratis agar progres dan akses paket aman di semua perangkat.</span></div>
+<span class="acct-badge" id="acct-badge">TAMU</span>
+<div class="acct-actions" id="acct-actions-guest">
+<a class="acct-btn" href="/daftar">Buat Akun Gratis</a>
+<a class="acct-btn ghost2" href="/login">Masuk</a>
+</div>
+<div class="acct-actions" id="acct-actions-user" style="display:none">
+<button type="button" class="acct-btn out js-logout">Keluar dari Akun</button>
+</div>
+</section>
+<nav class="dash-jump" aria-label="Lompat ke bagian dashboard">
+<a href="#ringkasan">Ringkasan</a><a href="#paket-saya">Paket Saya</a><a href="#skor-saya">Skor</a><a href="#profil-saya">Profil</a><a href="#panel-orders">Pesanan</a><a href="#panel-ebook">Ebook</a>
+</nav>
+<script>(function(){try{
+var t=localStorage.getItem('skd45-session');if(!t)return;
+var u={};try{u=JSON.parse(localStorage.getItem('skd45-user')||'{}')}catch(e){}
+var name=u.name||u.contact||'Peserta Cendekia';
+document.getElementById('acct-name').textContent=name;
+document.getElementById('acct-sub').textContent=(u.contact?u.contact+' · ':'')+'progres tersinkron ke akun server.';
+document.getElementById('acct-ava').textContent=(name.trim()[0]||'C').toUpperCase();
+document.getElementById('acct-badge').textContent='AKSES · '+String(u.level||localStorage.getItem('skd45-access')||'gratis').toUpperCase();
+document.getElementById('acct-actions-guest').style.display='none';
+document.getElementById('acct-actions-user').style.display='flex';
+}catch(e){}})();</script>
+<section id="guest-account-card" aria-label="Buat akun gratis" style="display:none;margin-top:18px;border:2px solid #17130c;background:#fffaf0;box-shadow:8px 8px 0 #a51f16;padding:24px">
 <div class="card-k">KAMU BELUM MASUK</div>
-<h2 style="font-family:'Fraunces',serif;font-size:clamp(28px,6vw,40px);line-height:1.08;margin:8px 0">Buat akun gratis, progresmu aman.</h2>
+<h2 style="font-family:'Fraunces',serif;font-size:clamp(24px,5vw,32px);line-height:1.08;margin:8px 0">Buat akun gratis, progresmu aman.</h2>
 <p style="font-size:17px;line-height:1.55;margin:0 0 18px">Cukup email dan kata sandi, jawab satu soal verifikasi manusia, akun langsung aktif. Tanpa nomor HP, tanpa kode OTP, tanpa tautan konfirmasi. Skor, Peta Belajar, dan akses paket mengikuti akunmu di perangkat mana pun.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap">
 <a class="btn" href="/daftar" style="flex:1 1 220px;text-align:center">Buat Akun Gratis →</a>
@@ -586,7 +657,7 @@ button,a{touch-action:manipulation}
 <p class="note" style="margin-top:14px">Belum mau daftar? Paket 01 tetap gratis tanpa akun. <a href="/#simulasi"><b>Mulai simulasi dulu →</b></a></p>
 </section>
 <script>(function(){try{if(!localStorage.getItem('skd45-session'))document.getElementById('guest-account-card').style.display='block'}catch(e){document.getElementById('guest-account-card').style.display='block'}})();</script>
-<section class="stats" aria-label="Ringkasan progres">
+<section class="stats" id="ringkasan" aria-label="Ringkasan progres">
 <div><b id="st-done">0</b><span>PAKET SELESAI</span></div>
 <div><b id="st-answered">0</b><span>SOAL TERJAWAB</span></div>
 <div><b id="st-best">-</b><span>SKOR TERAKHIR</span></div>
@@ -611,7 +682,7 @@ button,a{touch-action:manipulation}
 <div class="pkgs" id="pkgs"></div>
 </section>
 
-<section class="card" aria-label="Analisis skor per subtes">
+<section class="card" id="skor-saya" aria-label="Analisis skor per subtes">
 <div class="card-head"><div><div class="card-k">ANALISIS SKOR</div><h2>Skor terbaik per subtes</h2></div><span class="ambang-note">AMBANG 65 · 80 · 166</span></div>
 <p id="subtes-note">Selesaikan satu simulasi penuh, skor TWK, TIU, dan TKP terbaikmu tampil di sini terhadap ambang resmi.</p>
 <div id="subtes"></div>
@@ -628,7 +699,7 @@ button,a{touch-action:manipulation}
 </div>
 
 <aside class="dash-side">
-<section class="card" aria-label="Akses paket">
+<section class="card" id="paket-saya" aria-label="Akses paket">
 <div class="card-head"><div><div class="card-k">AKSES PAKET</div><h2>Paketmu</h2></div></div>
 <div class="plan" id="plan-gratis"><b>Paket 01 · Diagnosis</b><span class="badge on">AKTIF</span>
 <p>Simulasi penuh 110 soal untuk melihat posisi awal dan subtes yang paling bocor. Gratis tanpa daftar.</p>
@@ -643,7 +714,7 @@ button,a{touch-action:manipulation}
 <p class="note">Sekali bayar, bukan langganan, akses sampai 21 Februari 2027. Setelah pembayaran QRIS terverifikasi, akses aktif di akun ini.</p>
 </section>
 
-<section class="card" aria-label="Profil peserta">
+<section class="card" id="profil-saya" aria-label="Profil peserta">
 <div class="card-head"><div><div class="card-k">PROFIL</div><h2>Data peserta</h2></div></div>
 <p>Akunmu memakai email saja. Email ini untuk masuk, reset kata sandi, info pembayaran, dan link akses.</p>
 <label for="name">Nama</label>
@@ -652,6 +723,11 @@ button,a{touch-action:manipulation}
 <input id="contact" type="email" autocomplete="email" inputmode="email" placeholder="nama@email.com">
 <button class="btn" id="save-profile" style="margin-top:18px">Simpan Profil</button>
 <div class="msg" id="profile-msg" role="status"></div>
+<div class="logout-row" id="profile-logout-row" style="display:none">
+<p>Selesai belajar di perangkat ini? Keluar agar akunmu aman. Progres tetap tersimpan.</p>
+<button type="button" class="btn-logout js-logout">Keluar dari Akun</button>
+</div>
+<script>(function(){try{if(localStorage.getItem('skd45-session'))document.getElementById('profile-logout-row').style.display='flex'}catch(e){}})();</script>
 <p class="note"><a href="/login"><b>Masuk</b></a> · <a href="/daftar"><b>Buat akun</b></a> · <a href="/reset"><b>Lupa kata sandi</b></a></p>
 </section>
 
@@ -674,7 +750,7 @@ button,a{touch-action:manipulation}
 
 <section class="card" aria-label="Cadangan progres">
 <div class="card-head"><div><div class="card-k">PINDAH PERANGKAT</div><h2>Cadangan progres</h2></div></div>
-<p>Masuk akun yang sama di perangkat lain, progres dan akses paket mengikuti. Cadangan berkas tetap tersedia sebagai salinan pribadi, kata sandi tidak ikut.</p><p id="account-state" class="note">Memeriksa sesi akun server...</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="/daftar" id="account-register">Buat Akun Gratis</a><a class="btn ghost" href="/login" id="account-login">Masuk Akun</a><button class="btn ghost" id="account-logout" style="display:none">Keluar</button></div>
+<p>Masuk akun yang sama di perangkat lain, progres dan akses paket mengikuti. Cadangan berkas tetap tersedia sebagai salinan pribadi, kata sandi tidak ikut.</p><p id="account-state" class="note">Memeriksa sesi akun server...</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="/daftar" id="account-register">Buat Akun Gratis</a><a class="btn ghost" href="/login" id="account-login">Masuk Akun</a><button type="button" class="btn-logout js-logout" id="account-logout" style="display:none">Keluar dari Akun</button></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
 <button class="btn" id="backup-export">Unduh Cadangan</button>
 <label class="btn ghost" for="backup-file" style="cursor:pointer">Impor Cadangan</label>
@@ -1743,7 +1819,36 @@ if(del)del.onclick=async function(){
 setTimeout(function(){loadOrders();loadReferral();loadSessions();paintEbook();paintBank();drawScoreCard();paintTestimonialForm();paintReminder()},2500);
 })();
 </script>
-<script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=2" defer></script>
+<script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script>
+<script>
+/* logout v57: satu handler semua tombol Keluar, tampil berdasar sesi lokal, tidak menunggu server */
+(function(){
+function paint(){
+  var t=null;try{t=localStorage.getItem('skd45-session')}catch(e){}
+  document.querySelectorAll('.js-logout').forEach(function(b){if(b.id==='account-logout')b.style.display=t?'':'none'});
+  var row=document.getElementById('profile-logout-row');if(row)row.style.display=t?'flex':'none';
+  var gu=document.getElementById('acct-actions-guest'),us=document.getElementById('acct-actions-user');
+  if(gu&&us){gu.style.display=t?'none':'flex';us.style.display=t?'flex':'none'}
+  var gc=document.getElementById('guest-account-card');if(gc&&!t)gc.style.display='block';
+}
+paint();
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('.js-logout');if(!b||b.disabled)return;
+  var t=null;try{t=localStorage.getItem('skd45-session')}catch(e){}
+  document.querySelectorAll('.js-logout').forEach(function(x){x.disabled=true;x.textContent='Keluar...'});
+  function done(){
+    try{['skd45-session','skd45-user','skd45-access','skd45-access-code','skd45-access-expires'].forEach(function(k){localStorage.removeItem(k)});sessionStorage.removeItem('skd45-user-synced')}catch(e){}
+    location.href='/user';
+  }
+  if(!t){done();return}
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort()},4000);
+  fetch('https://api.cendekia.art/auth/logout',{method:'POST',headers:{'Authorization':'Bearer '+t},signal:ctrl?ctrl.signal:undefined})
+    .catch(function(){}).then(function(){clearTimeout(timer);done()});
+});
+})();
+</script>
+<script src="assets/traffic.js?v=2" defer></script>
 <script>/* tangkap kode mitra ?ref= sekali per sesi, simpan untuk daftar dan bayar */
 (function(){try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9_-]{3,40}$/.test(r)){localStorage.setItem('skd45-ref',r);localStorage.setItem('skd45-ref-at',new Date().toISOString());var k='skd45-ref-clicked-'+r;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');fetch('https://api.cendekia.art/referral/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:r}),keepalive:true}).catch(function(){})}}}catch(e){}})();
 </script></body></html>
