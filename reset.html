@@ -361,12 +361,13 @@ button,a{touch-action:manipulation}
 </div><div class="wrap">
 <main><div class="kicker">LUPA KATA SANDI</div>
 <h1>Reset akses.<br><em>Tanpa panik.</em></h1>
-<p class="lead">Karena akun saat ini tersimpan di perangkat, reset dilakukan dengan membuat kata sandi baru untuk kontak yang sama di perangkat ini. Progres simulasi tidak hilang.</p>
+<p class="lead">Reset memakai kode pemulihan yang ditampilkan sekali saat daftar. Progres dan akses paket di akun server tidak hilang.</p>
 <div class="grid">
 <section class="card" aria-label="Formulir reset"><h2>Buat kata sandi baru</h2>
 <form id="reset-form">
 <label for="contact">WhatsApp atau email terdaftar</label>
 <input id="contact" type="text" autocomplete="username" required placeholder="08xxxxxxxxxx atau email">
+<label>Kode pemulihan<input id="recovery" type="text" autocomplete="off" required placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label>
 <label for="password">Kata sandi baru</label>
 <input id="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Minimal 8 karakter">
 <label for="password2">Ulangi kata sandi baru</label>
@@ -377,7 +378,7 @@ button,a{touch-action:manipulation}
 <div class="links"><a href="/login">Kembali masuk</a><a href="/daftar">Daftar akun baru</a></div>
 </section>
 <aside class="card dark"><h2>Ganti perangkat?</h2>
-<p>Akun server dan pemulihan lewat email atau WhatsApp sedang disiapkan. Selama masa ini, progres tersimpan di perangkat yang dipakai belajar.</p>
+<p>Kode pemulihan hilang? Hubungi bantuan memakai kontak pembayaran atau kontak terdaftar, akses paket berbayar yang sudah dibayar tetap bisa dibantu.</p>
 <p>Untuk akses paket berbayar yang sudah dibayar, kirim pesan lewat halaman bantuan memakai kontak pembayaran.</p>
 <p><a class="btn ghost" style="color:#f3efe4;border-color:#f3efe4" href="/bantuan">Hubungi Bantuan</a></p>
 </aside></div></main>
@@ -433,18 +434,22 @@ async function hashPw(pw,salt){
 }
 function normContact(c){return c.trim().toLowerCase()}
 </script><script>
-var u=read('skd45-user',{});if(u.contact)$('contact').value=u.contact;
+var $=function(id){return document.getElementById(id)};
+var API='https://skd45-api.houseartbase.workers.dev';
+async function apiPost(path,body){var r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d:d}}
+function saveSession(d){localStorage.setItem('skd45-session',d.token);localStorage.setItem('skd45-user',JSON.stringify(d.user));localStorage.setItem('skd45-access',d.user.level||'gratis');if(d.user.expires)localStorage.setItem('skd45-access-expires',d.user.expires);localStorage.removeItem('skd45-cred')}
+try{var u=JSON.parse(localStorage.getItem('skd45-user')||'{}');if(u.contact)$('contact').value=u.contact}catch(e){}
 $('reset-form').onsubmit=async function(e){e.preventDefault();
- var contact=$('contact').value.trim(),pw=$('password').value,pw2=$('password2').value;
+ var contact=$('contact').value.trim(),recovery=$('recovery').value.trim(),pw=$('password').value,pw2=$('password2').value;
  if(pw.length<8){$('msg').textContent='Kata sandi minimal 8 karakter.';return}
  if(pw!==pw2){$('msg').textContent='Ulangi kata sandi belum sama.';return}
- var cred=read('skd45-cred',{name:u.name||'Peserta',contact:contact});
- if(cred.contact&&normContact(cred.contact)!==normContact(contact)){$('msg').textContent='Kontak tidak cocok dengan akun di perangkat ini. Pakai kontak terdaftar atau hubungi bantuan.';return}
- var salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
- cred.salt=salt;cred.hash=await hashPw(pw,salt);cred.contact=contact;cred.resetAt=new Date().toISOString();
- localStorage.setItem('skd45-cred',JSON.stringify(cred));
- $('msg').textContent='Kata sandi baru tersimpan. Silakan masuk.';
- setTimeout(function(){location.href='/login'},700);
+ $('msg').textContent='Memeriksa kode pemulihan...';
+ try{
+  var res=await apiPost('/auth/reset',{contact:contact,recovery:recovery,password:pw});
+  if(!res.ok){$('msg').textContent=(res.d&&res.d.error)||'Reset gagal. Coba lagi sebentar.';return}
+  localStorage.removeItem('skd45-session');
+  $('msg').innerHTML='Kata sandi baru tersimpan di server. <b>Kode pemulihan barumu: '+res.d.recovery+'</b><br>Simpan kode baru ini, kode lama tidak berlaku lagi. <a href="/login"><b>Sudah saya simpan, masuk →</b></a>';
+ }catch(err){$('msg').textContent='Koneksi ke server gagal. Periksa internet lalu coba lagi.'}
 };
 </script><script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=1" defer></script>
 </body></html>

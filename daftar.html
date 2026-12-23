@@ -361,7 +361,7 @@ button,a{touch-action:manipulation}
 </div><div class="wrap">
 <main><div class="kicker">DAFTAR PESERTA</div>
 <h1>Buat akun.<br><em>Mulai hari ini.</em></h1>
-<p class="lead">Gratis. Akun menyimpan profil, progres, dan permintaan akses paket di perangkat ini selama akun server disiapkan.</p>
+<p class="lead">Gratis. Akun server menyimpan profil, akses paket, dan progres belajarmu, jadi bisa lanjut di HP atau browser lain.</p>
 <div class="grid">
 <section class="card" aria-label="Formulir daftar"><h2>Daftar gratis</h2>
 <form id="reg-form">
@@ -380,7 +380,7 @@ button,a{touch-action:manipulation}
 <div class="links"><a href="/login">Sudah punya akun? Masuk</a><a href="/bantuan">Bantuan</a></div>
 </section>
 <aside class="card dark"><h2>Setelah daftar</h2>
-<ul><li>Simulasi CAT 110 soal langsung bisa dimulai.</li><li>Progres dan skor tersimpan di halaman akun.</li><li>Paket 01 gratis. Dasar Rp29rb membuka Paket 02–05, Lengkap Rp49rb membuka Paket 02–10, 680 soal unik, + ebook 311 halaman.</li><li>Ebook lengkap khusus Paket Lengkap, terkunci.</li></ul>
+<ul><li>Simulasi CAT 110 soal langsung bisa dimulai.</li><li>Progres dan skor tersimpan di akun server dan tersinkron antar perangkat.</li><li>Kode pemulihan ditampilkan sekali setelah daftar, simpan baik-baik untuk reset kata sandi.</li><li>Paket 01 gratis. Dasar Rp29rb membuka Paket 02–05, Lengkap Rp49rb membuka Paket 02–10, 680 soal unik, + ebook 311 halaman.</li><li>Ebook lengkap khusus Paket Lengkap, terkunci.</li></ul>
 <p class="note" style="color:#d8cfb8">Pembayaran memakai QRIS arthouse, akses dibuka manual setelah konfirmasi pembayaran terverifikasi.</p>
 </aside></div></main>
 <footer class="pb-foot">
@@ -435,19 +435,23 @@ async function hashPw(pw,salt){
 }
 function normContact(c){return c.trim().toLowerCase()}
 </script><script>
+var $=function(id){return document.getElementById(id)};
+var API='https://skd45-api.houseartbase.workers.dev';
+async function apiPost(path,body){var r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d:d}}
+function saveSession(d){localStorage.setItem('skd45-session',d.token);localStorage.setItem('skd45-user',JSON.stringify(d.user));localStorage.setItem('skd45-access',d.user.level||'gratis');if(d.user.expires)localStorage.setItem('skd45-access-expires',d.user.expires);localStorage.removeItem('skd45-cred')}
 $('reg-form').onsubmit=async function(e){e.preventDefault();
  var name=$('name').value.trim(),contact=$('contact').value.trim();
  var pw=$('password').value,pw2=$('password2').value;
  if(contact.length<5){$('msg').textContent='Isi WhatsApp atau email yang valid.';return}
  if(pw.length<8){$('msg').textContent='Kata sandi minimal 8 karakter.';return}
  if(pw!==pw2){$('msg').textContent='Ulangi kata sandi belum sama.';return}
- var salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
- var h=await hashPw(pw,salt);
- localStorage.setItem('skd45-cred',JSON.stringify({name:name,contact:contact,salt:salt,hash:h,createdAt:new Date().toISOString()}));
- var u=read('skd45-user',{});u.name=name;u.contact=contact;u.loggedInAt=new Date().toISOString();
- localStorage.setItem('skd45-user',JSON.stringify(u));
- $('msg').textContent='Akun dibuat. Membuka halaman akun...';
- setTimeout(function(){location.href='/user'},500);
+ $('msg').textContent='Membuat akun server...';
+ try{
+  var res=await apiPost('/auth/register',{name:name,contact:contact,password:pw});
+  if(!res.ok){$('msg').textContent=(res.d&&res.d.error)||'Daftar gagal. Coba lagi sebentar.';return}
+  saveSession(res.d);
+  $('msg').innerHTML='Akun server dibuat. <b>Kode pemulihanmu: '+res.d.recovery+'</b><br>Simpan kode ini di tempat aman, hanya ditampilkan sekali dan dipakai untuk reset kata sandi. <a href="/user"><b>Sudah saya simpan, buka halaman akun →</b></a>';
+ }catch(err){$('msg').textContent='Koneksi ke server gagal. Periksa internet lalu coba lagi.'}
 };
 </script><script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=1" defer></script>
 </body></html>

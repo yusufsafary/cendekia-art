@@ -361,7 +361,7 @@ button,a{touch-action:manipulation}
 </div><div class="wrap">
 <main><div class="kicker">KREDENSIAL PESERTA</div>
 <h1>Masuk lagi.<br><em>Lanjut belajar.</em></h1>
-<p class="lead">Masuk memakai WhatsApp atau email yang didaftarkan di perangkat ini. Simulasi gratis tetap bisa dipakai tanpa masuk.</p>
+<p class="lead">Masuk memakai WhatsApp atau email akun servermu. Progres dan akses paket mengikuti akun di perangkat mana pun. Simulasi gratis tetap bisa dipakai tanpa masuk.</p>
 <div class="grid">
 <section class="card" aria-label="Formulir masuk"><h2>Masuk akun</h2>
 <form id="login-form">
@@ -376,8 +376,8 @@ button,a{touch-action:manipulation}
 <div class="links"><a href="/daftar">Belum punya akun? Daftar</a><a href="/reset">Lupa kata sandi?</a></div>
 </section>
 <aside class="card dark"><h2>Aman dan jujur</h2>
-<p>Akun saat ini tersimpan di perangkat peserta selama akun server disiapkan. Kata sandi tidak disimpan sebagai teks biasa.</p>
-<ul><li>Jangan memakai kata sandi SSCASN.</li><li>Progres simulasi tersimpan di perangkat ini.</li><li>Akses paket berbayar dibuka setelah pembayaran terkonfirmasi.</li></ul>
+<p>Akun tersimpan di server Cendekia.art. Kata sandi disimpan sebagai hash PBKDF2, tidak pernah sebagai teks biasa.</p>
+<ul><li>Jangan memakai kata sandi SSCASN.</li><li>Progres simulasi tersinkron ke akun server.</li><li>Akun lama yang hanya ada di perangkat perlu daftar ulang gratis memakai kontak yang sama.</li><li>Akses paket berbayar dibuka setelah pembayaran terkonfirmasi.</li></ul>
 <p><a class="btn ghost" style="color:#f3efe4;border-color:#f3efe4" href="/bantuan">Butuh bantuan?</a></p>
 </aside></div></main>
 <footer class="pb-foot">
@@ -432,19 +432,25 @@ async function hashPw(pw,salt){
 }
 function normContact(c){return c.trim().toLowerCase()}
 </script><script>
+var $=function(id){return document.getElementById(id)};
+var API='https://skd45-api.houseartbase.workers.dev';
+async function apiPost(path,body){var r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d:d}}
+function saveSession(d){localStorage.setItem('skd45-session',d.token);localStorage.setItem('skd45-user',JSON.stringify(d.user));localStorage.setItem('skd45-access',d.user.level||'gratis');if(d.user.expires)localStorage.setItem('skd45-access-expires',d.user.expires);localStorage.removeItem('skd45-cred')}
 $('show').onchange=function(){$('password').type=this.checked?'text':'password'};
-var u=read('skd45-user',{});if(u.contact)$('contact').value=u.contact;
+try{var u=JSON.parse(localStorage.getItem('skd45-user')||'{}');if(u.contact)$('contact').value=u.contact}catch(e){}
 $('login-form').onsubmit=async function(e){e.preventDefault();
- var contact=normContact($('contact').value),pw=$('password').value;
- var cred=read('skd45-cred',null);
- if(!cred){$('msg').textContent='Akun belum terdaftar di perangkat ini. Daftar dulu, gratis.';return}
- if(normContact(cred.contact)!==contact){$('msg').textContent='Kontak tidak cocok dengan akun di perangkat ini.';return}
- var h=await hashPw(pw,cred.salt);
- if(h!==cred.hash){$('msg').textContent='Kata sandi salah. Coba lagi atau reset kata sandi.';return}
- u.name=cred.name;u.contact=cred.contact;u.loggedInAt=new Date().toISOString();
- localStorage.setItem('skd45-user',JSON.stringify(u));
- $('msg').textContent='Berhasil masuk. Membuka halaman akun...';
- setTimeout(function(){location.href='/user'},500);
+ var contact=$('contact').value.trim(),pw=$('password').value;
+ $('msg').textContent='Memeriksa akun server...';
+ try{
+  var res=await apiPost('/auth/login',{contact:contact,password:pw});
+  if(!res.ok){
+   $('msg').textContent=res.status===404?'Akun server belum terdaftar untuk kontak ini. Daftar dulu gratis, progres di perangkat ini tetap terbawa setelah masuk.':((res.d&&res.d.error)||'Masuk gagal. Coba lagi sebentar.');
+   return;
+  }
+  saveSession(res.d);
+  $('msg').textContent='Berhasil masuk. Membuka halaman akun...';
+  setTimeout(function(){location.href='/user'},500);
+ }catch(err){$('msg').textContent='Koneksi ke server gagal. Periksa internet lalu coba lagi.'}
 };
 </script><script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=1" defer></script>
 </body></html>

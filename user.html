@@ -487,7 +487,7 @@ button,a{touch-action:manipulation}
 <div>
 <div class="kicker">DASHBOARD PESERTA · PROGRAM SKD CPNS 2026/2027</div>
 <h1 id="hello">Ruang belajarmu.<br><em>Siap, bukan nekat.</em></h1>
-<p class="lead">Satu halaman untuk melihat posisi belajar, akses paket, skor per subtes, dan langkah berikutnya. Progres tersimpan otomatis di perangkat ini.</p>
+<p class="lead">Satu halaman untuk melihat posisi belajar, akses paket, skor per subtes, dan langkah berikutnya. Progres tersimpan otomatis dan tersinkron ke akun server bila kamu masuk.</p>
 <div class="dash-chips" aria-label="Status peserta">
 <span class="dchip" id="dash-access-chip">AKSES · GRATIS</span>
 <span class="dchip" id="dash-profile-chip">PROFIL · BELUM LENGKAP</span>
@@ -526,7 +526,7 @@ button,a{touch-action:manipulation}
 <div class="dash-main">
 <section class="card" aria-label="Progres simulasi">
 <div class="card-head"><div><div class="card-k">SIMULASI CAT</div><h2>Progres 10 paket</h2></div><a class="card-link" href="/#simulasi">Buka simulasi →</a></div>
-<p id="progress-note">Belum ada paket dimulai di perangkat ini. Paket 01 gratis untuk semua peserta.</p>
+<p id="progress-note">Belum ada paket dimulai. Paket 01 gratis untuk semua peserta.</p>
 <div class="pkgs" id="pkgs"></div>
 </section>
 
@@ -590,12 +590,12 @@ button,a{touch-action:manipulation}
 <section class="card" aria-label="Checklist hari ujian">
 <div class="card-head"><div><div class="card-k">SIAP HARI H</div><h2>Checklist ujian</h2></div><span class="ambang-note" id="harih-count">0/6 SIAP</span></div>
 <div class="harih-list" id="harih-list"></div>
-<p class="note">Centang tersimpan di perangkat ini dan terbaca Peta Belajar SKD tahap enam.</p>
+<p class="note">Centang tersimpan dan tersinkron ke akun, terbaca Peta Belajar SKD tahap enam.</p>
 </section>
 
 <section class="card" aria-label="Cadangan progres">
 <div class="card-head"><div><div class="card-k">PINDAH PERANGKAT</div><h2>Cadangan progres</h2></div></div>
-<p>Unduh cadangan, lalu impor di HP atau browser baru. Akses paket ikut terbawa, kata sandi tidak ikut.</p>
+<p>Masuk akun yang sama di perangkat lain, progres dan akses paket mengikuti. Cadangan berkas tetap tersedia sebagai salinan pribadi, kata sandi tidak ikut.</p><p id="account-state" class="note">Memeriksa sesi akun server...</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn ghost" href="/login" id="account-login">Masuk Akun</a><button class="btn ghost" id="account-logout" style="display:none">Keluar</button></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
 <button class="btn" id="backup-export">Unduh Cadangan</button>
 <label class="btn ghost" for="backup-file" style="cursor:pointer">Impor Cadangan</label>
@@ -650,7 +650,6 @@ button,a{touch-action:manipulation}
   </div>
 <nav aria-label="Panduan SKD" class="pb-foot-guides" style="position:static;z-index:auto;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-top:1px solid #3d3524;max-width:1120px;margin:22px auto 0;padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:2px 24px;box-sizing:border-box"><span style="grid-column:1/-1;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:#c9bfa3;margin-bottom:8px">PANDUAN SKD</span><a href="/tryout-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Tryout SKD CPNS</a><a href="/bank-soal-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Bank Soal SKD</a><a href="/soal-twk-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Soal TWK CPNS</a><a href="/soal-tiu-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Soal TIU CPNS</a><a href="/soal-tkp-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Soal TKP CPNS</a><a href="/passing-grade-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Passing Grade SKD</a><a href="/materi-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi SKD CPNS</a><a href="/latihan-soal-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Latihan Soal SKD</a><a href="/contoh-soal-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Contoh Soal SKD</a><a href="/cara-belajar-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Cara Belajar SKD</a><a href="/simulasi-cat-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Simulasi CAT SKD</a><a href="/ebook" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Ebook SKD</a><a href="/link-resmi" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Link Resmi CPNS</a><a href="/materi-twk-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi TWK CPNS</a><a href="/materi-tiu-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi TIU CPNS</a><a href="/materi-tkp-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi TKP CPNS</a><a href="/cara-menghitung-skor-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Cara Menghitung Skor SKD</a><a href="/jadwal-cpns-2026-2027" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Jadwal CPNS 2026/2027</a></nav></footer>
 </div>
-<script src="data/twk.js?v=3"></script><script src="data/tkp.js?v=3"></script><script src="data/tiu.js?v=3"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
@@ -679,9 +678,19 @@ $('save-profile').onclick=function(){
   var email=$('contact').value.trim(),wa=$('wa').value.trim();
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('profile-msg').textContent='Format email belum benar. Periksa lagi, misalnya nama@email.com.';$('contact').focus();return}
   if(wa&&!/^(\+62|62|0)8\d{7,13}$/.test(wa.replace(/[\s-]/g,''))){$('profile-msg').textContent='Nomor WhatsApp belum benar. Gunakan format 08xxxxxxxxxx.';$('wa').focus();return}
-  user.name=$('name').value.trim();user.email=email;user.wa=wa;user.contact=email||wa;
+  user.name=$('name').value.trim();user.email=email;user.wa=wa;user.contact=user.contact||email||wa;
   localStorage.setItem('skd45-user',JSON.stringify(user));
-  $('profile-msg').textContent='Profil tersimpan di perangkat ini.';
+  var token=localStorage.getItem('skd45-session');
+  if(token){
+    $('profile-msg').textContent='Menyimpan profil ke server...';
+    fetch('https://skd45-api.houseartbase.workers.dev/auth/profile',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({name:user.name,email:email,wa:wa})})
+      .then(function(r){return r.json()}).then(function(d){
+        if(d&&d.ok){localStorage.setItem('skd45-user',JSON.stringify(d.user));$('profile-msg').textContent='Profil tersimpan di akun server.'}
+        else $('profile-msg').textContent=(d&&d.error)||'Profil tersimpan di perangkat, server belum terhubung.';
+      }).catch(function(){$('profile-msg').textContent='Profil tersimpan di perangkat, server belum terhubung.'});
+  }else{
+    $('profile-msg').textContent='Profil tersimpan di perangkat ini. Masuk akun agar tersinkron ke server.';
+  }
   greet();profileState();
 };
 
@@ -700,7 +709,7 @@ function markBadges(){
     $('badge-lengkap').textContent='AKTIF';$('badge-lengkap').className='badge on';
     $('cta-lengkap').textContent='Paket 01–10 Terbuka';$('cta-lengkap').href='/#simulasi';
     $('ebook-badge').textContent='AKSES LENGKAP AKTIF';$('ebook-badge').className='badge on';
-    $('ebook-note').textContent='Akses Lengkap aktif di perangkat ini. Ebook dikirim manual ke kontak peserta, file tidak dibuka untuk unduhan bebas.';
+    $('ebook-note').textContent='Akses Lengkap aktif di akunmu. Ebook dikirim manual ke kontak peserta, file tidak dibuka untuk unduhan bebas.';
   }
   if(Object.keys(req).some(function(k){return k.indexOf('Dasar')===0})&&accessRank[access]<1){$('badge-dasar').textContent='MENUNGGU VERIFIKASI';$('badge-dasar').className='badge wait'}
   if(Object.keys(req).some(function(k){return k.indexOf('Lengkap')===0})&&access!=='lengkap'){$('badge-lengkap').textContent='MENUNGGU VERIFIKASI';$('badge-lengkap').className='badge wait'}
@@ -708,18 +717,6 @@ function markBadges(){
 markBadges();
 
 /* skor per paket dari bank soal, sama dengan hitungan simulasi */
-function rotate(arr,start,count){var out=[];for(var i=0;i<count;i++)out.push(arr[(start+i)%arr.length]);return out}
-function pick(bank,pkg,count){
-  var groups={},topics=[],alloc={},used=0,out=[];
-  bank.forEach(function(x){(groups[x.topic]=groups[x.topic]||[]).push(x)});
-  topics=Object.keys(groups);
-  topics.forEach(function(t){alloc[t]=Math.floor(count*groups[t].length/bank.length);used+=alloc[t]});
-  topics.slice().sort(function(a,b){return (count*groups[b].length/bank.length%1)-(count*groups[a].length/bank.length%1)})
-    .forEach(function(t){if(used<count){alloc[t]++;used++}});
-  topics.forEach(function(t){var g=groups[t],n=Math.min(alloc[t],g.length);out.push.apply(out,rotate(g,(pkg-1)*n,n))});
-  var i=0;while(out.length<count){var x=bank[(pkg*37+i*13)%bank.length];if(out.indexOf(x)<0)out.push(x);i++}
-  return out.slice(0,count);
-}
 function pkgState(p){
   var s=read('skd45-progress-'+p,null),n=0,fin=false;
   if(s&&s.answers){n=Array.isArray(s.answers)?s.answers.filter(function(a){return a!=null}).length:Object.keys(s.answers).length;fin=!!s.finished&&n>0}
@@ -727,16 +724,8 @@ function pkgState(p){
 }
 function pkgScore(p){
   var st=pkgState(p);if(!st.fin)return null;
-  try{
-    var qs=pick(window.TWK,p,30).map(function(x){return{sub:'TWK',answer:x.answer}})
-      .concat(window.makeTIU(p))
-      .concat(pick(window.TKP,p,45).map(function(x){return{sub:'TKP',scores:x.scores,answer:x.scores.indexOf(5)}}));
-    var twk=0,tiu=0,tkp=0;
-    qs.forEach(function(q,i){var a=st.s.answers[i];if(a===undefined||a===null)return;
-      if(q.sub==='TKP')tkp+=q.scores[a]||0;
-      else if(a===q.answer){if(q.sub==='TWK')twk+=5;else tiu+=5}});
-    return{twk:twk,tiu:tiu,tkp:tkp,total:twk+tiu+tkp};
-  }catch(e){return null}
+  var r=read('skd45-result-'+p,null);
+  return r?{twk:r.twk,tiu:r.tiu,tkp:r.tkp,total:r.total}:null;
 }
 
 /* progres 10 paket + langkah berikutnya */
@@ -786,7 +775,7 @@ if(answered>0)$('progress-note').textContent=done+' paket selesai, '+answered+' 
     alt.textContent='Lihat Peta Belajar';
   }else{
     t.textContent='Semua paket selesai';
-    n.textContent='Sepuluh paket tuntas di perangkat ini. Telaah pembahasan soal salah dan jaga checklist hari ujian.';
+    n.textContent='Sepuluh paket tuntas. Telaah pembahasan soal salah dan jaga checklist hari ujian.';
     c.textContent='Buka Peta Belajar →';c.href='/#rencana';
     alt.textContent='Lihat Ebook';alt.href='/ebook';
   }
@@ -887,8 +876,8 @@ if(answered>0)$('progress-note').textContent=done+' paket selesai, '+answered+' 
 })();
 
 /* cadangan progres */
-var BACKUP_KEYS=['skd45-user','skd45-access','skd45-access-expires','skd45-pkg','skd45-trend-v2','skd45-plan','skd45-harih','skd45-roadmap','skd45-konfirmasi'];
-for(var bp=1;bp<=10;bp++)BACKUP_KEYS.push('skd45-progress-'+bp);
+var BACKUP_KEYS=['skd45-user','skd45-access','skd45-access-expires','skd45-access-code','skd45-pkg','skd45-trend-v2','skd45-plan','skd45-harih','skd45-roadmap','skd45-konfirmasi'];
+for(var bp=1;bp<=10;bp++){BACKUP_KEYS.push('skd45-progress-'+bp);BACKUP_KEYS.push('skd45-result-'+bp)}
 $('backup-export').onclick=function(){
   var data={app:'Cendekia.art',version:1,exportedAt:new Date().toISOString(),items:{}};
   BACKUP_KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data.items[k]=v});
@@ -909,6 +898,53 @@ $('backup-file').onchange=function(){
     setTimeout(function(){location.reload()},700);
   }).catch(function(){$('backup-msg').textContent='Berkas cadangan tidak valid. Pilih cadangan Cendekia.art yang benar.'});
 };
+/* akun server: sesi, akses, tarik progres, keluar */
+(function(){
+  var API='https://skd45-api.houseartbase.workers.dev';
+  var token=localStorage.getItem('skd45-session');
+  var state=$('account-state'),loginBtn=$('account-login'),logoutBtn=$('account-logout');
+  if(!token){if(state)state.textContent='Belum masuk akun server. Progres di perangkat ini tetap aman, daftar atau masuk agar tersinkron antar perangkat.';return}
+  if(loginBtn)loginBtn.style.display='none';
+  if(logoutBtn){logoutBtn.style.display='';logoutBtn.onclick=function(){
+    fetch(API+'/auth/logout',{method:'POST',headers:{'Authorization':'Bearer '+token}}).catch(function(){});
+    localStorage.removeItem('skd45-session');
+    if(state)state.textContent='Sudah keluar. Progres di perangkat ini tetap ada, masuk lagi untuk sinkron.';
+    logoutBtn.style.display='none';if(loginBtn)loginBtn.style.display='';
+  }}
+  function headers(){var h={'Authorization':'Bearer '+token};var c=localStorage.getItem('skd45-access-code');if(c)h['X-Access-Code']=c;return h}
+  fetch(API+'/auth/me',{headers:headers()}).then(function(r){return r.json().then(function(d){return{status:r.status,d:d}})})
+  .then(function(res){
+    if(res.status===401){localStorage.removeItem('skd45-session');if(state)state.textContent='Sesi berakhir. Masuk lagi agar progres tersinkron.';if(loginBtn)loginBtn.style.display='';if(logoutBtn)logoutBtn.style.display='none';return}
+    if(!res.d||!res.d.user)return;
+    var u=res.d.user;
+    var changed=localStorage.getItem('skd45-access')!==u.level;
+    localStorage.setItem('skd45-user',JSON.stringify(u));
+    localStorage.setItem('skd45-access',u.level||'gratis');
+    if(u.expires)localStorage.setItem('skd45-access-expires',u.expires);
+    if(state)state.textContent='Masuk sebagai '+u.contact+' · akses '+(u.level||'gratis')+'. Progres tersinkron ke akun server.';
+    var code=localStorage.getItem('skd45-access-code');
+    var claim=code?fetch(API+'/access/claim',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},headers()),body:JSON.stringify({code:code})}).then(function(r){return r.json()}).catch(function(){return null}):Promise.resolve(null);
+    return claim.then(function(c){
+      if(c&&c.ok&&c.user&&c.user.level!==u.level){localStorage.setItem('skd45-access',c.user.level);changed=true}
+      return fetch(API+'/progress',{headers:headers()}).then(function(r){return r.json()}).then(function(d){
+        var remote=d&&d.progress&&d.progress.data;
+        if(remote){
+          Object.keys(remote).forEach(function(k){
+            if(!/^skd45-(progress|result)-([1-9]|10)$/.test(k)&&['skd45-plan','skd45-roadmap','skd45-harih','skd45-trend-v2'].indexOf(k)<0)return;
+            var localRaw=localStorage.getItem(k);
+            if(!localRaw){localStorage.setItem(k,JSON.stringify(remote[k]));changed=true;return}
+            if(k.indexOf('skd45-progress-')===0){
+              try{var local=JSON.parse(localRaw);var ra=Object.keys(remote[k].answers||{}).length,la=Object.keys(local.answers||{}).length;
+                if((remote[k].finished&&!local.finished)||ra>la){localStorage.setItem(k,JSON.stringify(remote[k]));changed=true}}catch(e){}
+            }else if(k.indexOf('skd45-result-')===0){localStorage.setItem(k,JSON.stringify(remote[k]));changed=true}
+          });
+        }
+        if(changed&&!sessionStorage.getItem('skd45-user-synced')){sessionStorage.setItem('skd45-user-synced','1');location.reload()}
+      });
+    });
+  }).catch(function(){if(state)state.textContent='Akun server belum terhubung. Progres di perangkat ini tetap aman.'});
+})();
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 </script>
 <script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=1" defer></script>

@@ -1,5 +1,48 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const API='https://skd45-api.houseartbase.workers.dev';
+/* akun server + kunci soal: sesi dan kode akses dikirim ke server, server yang memutuskan */
+const sessionToken=()=>localStorage.getItem('skd45-session')||'';
+const accessCode=()=>localStorage.getItem('skd45-access-code')||'';
+function authHeaders(extra={}){const h={...extra};const t=sessionToken();if(t)h.Authorization='Bearer '+t;const c=accessCode();if(c)h['X-Access-Code']=c;return h}
+async function apiFetch(path,opts={}){const r=await fetch(API+path,{...opts,headers:authHeaders(opts.headers||{})});let d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}
+let syncT=null,lastSyncHash='';
+function collectProgress(){
+ const out={};
+ for(let n=1;n<=10;n++){for(const k of['skd45-progress-'+n,'skd45-result-'+n]){const v=localStorage.getItem(k);if(v)try{out[k]=JSON.parse(v)}catch(e){}}}
+ for(const k of['skd45-plan','skd45-roadmap','skd45-harih','skd45-trend-v2']){const v=localStorage.getItem(k);if(v)try{out[k]=JSON.parse(v)}catch(e){}}
+ return out;
+}
+async function pushProgress(){
+ if(!sessionToken())return;
+ const data=collectProgress();const hash=JSON.stringify(data);
+ if(hash===lastSyncHash)return;lastSyncHash=hash;
+ try{await apiFetch('/progress',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({progress:data})})}catch(e){lastSyncHash=''}
+}
+function scheduleSync(){if(!sessionToken())return;clearTimeout(syncT);syncT=setTimeout(pushProgress,2500)}
+setInterval(()=>{if(sessionToken()&&!document.hidden)pushProgress()},30000);
+async function pullProgress(){
+ if(!sessionToken())return false;
+ try{
+  const{ok,d}=await apiFetch('/progress');
+  if(!ok||!d||!d.progress||!d.progress.data)return false;
+  const remote=d.progress.data;let changed=false;
+  for(const[k,v]of Object.entries(remote)){
+   if(!/^skd45-(progress|result)-([1-9]|10)$/.test(k)&&!['skd45-plan','skd45-roadmap','skd45-harih','skd45-trend-v2'].includes(k))continue;
+   const localRaw=localStorage.getItem(k);
+   if(!localRaw){localStorage.setItem(k,JSON.stringify(v));changed=true;continue}
+   if(k.startsWith('skd45-progress-')){
+    try{const local=JSON.parse(localRaw);
+     const ra=Object.keys(v.answers||{}).length,la=Object.keys(local.answers||{}).length;
+     if((v.finished&&!local.finished)||ra>la){localStorage.setItem(k,JSON.stringify(v));changed=true}
+    }catch(e){}
+   }else if(k.startsWith('skd45-result-')){
+    localStorage.setItem(k,JSON.stringify(v));changed=true;
+   }
+  }
+  lastSyncHash=JSON.stringify(collectProgress());
+  return changed;
+ }catch(e){return false}
+}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
 /* aktivitas roadmap: latihan fokus, kilat, drill tersimpan di perangkat */
 function recordRoadmapActivity(kind,data){
@@ -15,51 +58,65 @@ function recordRoadmapActivity(kind,data){
   }else if(kind==='drill'){
    cur.drillBest=Math.max(cur.drillBest||0,data.score||0);
   }
-  localStorage.setItem('skd45-roadmap',JSON.stringify(cur));
+  localStorage.setItem('skd45-roadmap',JSON.stringify(cur));scheduleSync();
  }catch(e){}
 }
 
 /* hitungan internal untuk progres peta, tanpa angka hari ditampilkan */
 const target=new Date('2027-02-02T00:00:00+07:00');
 const sisaHariSKD=()=>Math.max(0,Math.floor((target-Date.now())/864e5));
-/* ===== CAT engine 110 soal ===== */
-function rotate(arr,start,count){const out=[];for(let i=0;i<count;i++)out.push(arr[(start+i)%arr.length]);return out}
-/* Pilih soal seimbang per topik, subset bergeser tiap paket agar antar paket bervariasi */
-function pickBalanced(bank,pkg,count){
- const groups={};bank.forEach(x=>{(groups[x.topic]=groups[x.topic]||[]).push(x)});
- const topics=Object.keys(groups);
- const alloc={};let used=0;
- topics.forEach(t=>{alloc[t]=Math.floor(count*groups[t].length/bank.length);used+=alloc[t]});
- topics.slice().sort((a,b)=>(count*groups[b].length/bank.length%1)-(count*groups[a].length/bank.length%1))
-  .forEach(t=>{if(used<count){alloc[t]++;used++}});
- const out=[];
- topics.forEach(t=>{const g=groups[t],n=Math.min(alloc[t],g.length);
-  out.push(...rotate(g,(pkg-1)*n,n))});
- let i=0;while(out.length<count){const x=bank[(pkg*37+i*13)%bank.length];if(!out.includes(x))out.push(x);i++}
- return out.slice(0,count);
-}
-function buildPackage(pkg){
- const twk=pickBalanced(window.TWK,pkg,30).map(x=>({sub:'TWK',topic:x.topic,q:x.q,options:x.options,answer:x.answer,explain:x.explain}));
- const tiu=window.makeTIU(pkg);
- const tkp=pickBalanced(window.TKP,pkg,45).map(x=>({sub:'TKP',topic:x.topic,q:x.q,options:x.options,scores:x.scores,answer:x.scores.indexOf(5),explain:x.explain}));
- return [...twk,...tiu,...tkp];
+/* ===== CAT engine 110 soal: soal dari server, tanpa kunci jawaban ===== */
+let QS=[],REVIEW=null,pkgLoaded=false,pkgLoading=false;
+async function loadPackage(n){
+ if(lockedPkg(n)){QS=[];REVIEW=null;pkgLoaded=false;return false}
+ if(pkgLoading)return false;
+ pkgLoading=true;
+ try{
+  const{ok,status,d}=await apiFetch('/questions/package?n='+n);
+  if(ok&&d&&Array.isArray(d.questions)&&d.questions.length===110){
+   QS=d.questions;pkgLoaded=true;
+   try{localStorage.setItem('skd45-qs-'+n,JSON.stringify(QS))}catch(e){}
+  }else if(status===403){
+   QS=[];pkgLoaded=false;toast('Paket '+n+' terkunci di server. Bayar '+(n<=5?'Paket Dasar Rp29rb':'Paket Lengkap Rp49rb')+' untuk membuka.');
+  }else{throw new Error('server')}
+ }catch(e){
+  try{const cached=JSON.parse(localStorage.getItem('skd45-qs-'+n)||'null');
+   if(Array.isArray(cached)&&cached.length===110){QS=cached;pkgLoaded=true;toast('Koneksi bermasalah. Soal paket ini memakai salinan terakhir di perangkat.')}
+   else{pkgLoaded=false;toast('Soal belum bisa dimuat dari server. Periksa koneksi lalu coba lagi.')}
+  }catch(e2){pkgLoaded=false}
+ }
+ pkgLoading=false;
+ try{REVIEW=JSON.parse(localStorage.getItem('skd45-review-'+n)||'null')}catch(e){REVIEW=null}
+ return pkgLoaded;
 }
 const accessParam=new URLSearchParams(location.search).get('akses');
 try{const accessToast=sessionStorage.getItem('skd45-access-toast');if(accessToast){sessionStorage.removeItem('skd45-access-toast');setTimeout(()=>toast(accessToast),350)}}catch(e){}
-if(accessParam&&/^[a-f0-9]{24}$/i.test(accessParam)){
- fetch(API+'/access?code='+encodeURIComponent(accessParam.toLowerCase())).then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{
-  if(ok&&d.level){localStorage.setItem('skd45-access',d.level);localStorage.setItem('skd45-access-expires',d.expires||'');try{sessionStorage.setItem('skd45-access-toast','Akses Program SKD '+(d.level==='lengkap'?'Lengkap':'Dasar')+' aktif di perangkat ini sampai 21 Februari 2027.')}catch(e){}location.replace(location.pathname+location.hash)}
-  else{toast('Link akses tidak valid atau sudah berakhir. Hubungi bantuan Cendekia.art.');history.replaceState(null,'',location.pathname+location.hash)}
- }).catch(()=>{toast('Gagal memeriksa link akses. Periksa koneksi lalu klik link itu lagi.')});
-}else if(accessParam){history.replaceState(null,'',location.pathname+location.hash)}
+async function applyAccessParam(){
+ if(!accessParam)return;
+ if(!/^[a-f0-9]{24}$/i.test(accessParam)){history.replaceState(null,'',location.pathname+location.hash);return}
+ const code=accessParam.toLowerCase();
+ try{
+  const{ok,d}=await apiFetch('/access?code='+encodeURIComponent(code));
+  if(ok&&d.level){
+   localStorage.setItem('skd45-access-code',code);
+   localStorage.setItem('skd45-access',d.level);localStorage.setItem('skd45-access-expires',d.expires||'');
+   if(sessionToken()){
+    const claim=await apiFetch('/access/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+    if(claim.ok&&claim.d.user){localStorage.setItem('skd45-access',claim.d.user.level);localStorage.setItem('skd45-user',JSON.stringify(claim.d.user))}
+   }
+   try{sessionStorage.setItem('skd45-access-toast','Akses Program SKD '+(d.level==='lengkap'?'Lengkap':'Dasar')+' aktif sampai 21 Februari 2027'+(sessionToken()?' dan tertaut ke akunmu.':'. Daftar atau masuk agar akses tertaut ke akun dan bisa dipakai di perangkat lain.'))}catch(e){}
+   location.replace(location.pathname+location.hash);
+  }else{toast('Link akses tidak valid atau sudah berakhir. Hubungi bantuan Cendekia.art.');history.replaceState(null,'',location.pathname+location.hash)}
+ }catch(e){toast('Gagal memeriksa link akses. Periksa koneksi lalu klik link itu lagi.')}
+}
 const accessExpires=localStorage.getItem('skd45-access-expires');
 if(accessExpires&&Date.now()>new Date(accessExpires).getTime()){localStorage.setItem('skd45-access','gratis');localStorage.removeItem('skd45-access-expires')}
-const accessLevel=localStorage.getItem('skd45-access')||'gratis';
-const maxPkg=accessLevel==='lengkap'?10:accessLevel==='dasar'?5:1;
+let accessLevel=localStorage.getItem('skd45-access')||'gratis';
+let maxPkg=accessLevel==='lengkap'?10:accessLevel==='dasar'?5:1;
 const lockedPkg=n=>n>maxPkg;
 const lockPlan=n=>n<=5?'dasar':'lengkap';
 let pkg=Math.max(1,Math.min(10,Math.round(+(localStorage.getItem('skd45-pkg')||1))||1)),started=false,advanceT=null,finishArm=false,lastScore=null,deadline=0,rankSent=false;
-let QS=buildPackage(pkg),cur=0,answers={},flags=new Set(),secs=100*60,finished=false;
+let cur=0,answers={},flags=new Set(),secs=100*60,finished=false;
 function loadState(n){answers={};flags=new Set();secs=100*60;cur=0;finished=false;
  try{const saved=JSON.parse(localStorage.getItem('skd45-progress-'+n)||'null');
   if(saved&&typeof saved==='object'){
@@ -71,9 +128,10 @@ function loadState(n){answers={};flags=new Set();secs=100*60;cur=0;finished=fals
   }}catch(e){}}
 loadState(pkg);
 function syncSecs(){if(started&&!finished&&deadline)secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));return secs}
-function save(){syncSecs();try{localStorage.setItem('skd45-progress-'+pkg,JSON.stringify({answers,flags:[...flags],secs,cur,finished}))}catch(e){}}
+function save(){syncSecs();try{localStorage.setItem('skd45-progress-'+pkg,JSON.stringify({answers,flags:[...flags],secs,cur,finished}))}catch(e){}scheduleSync()}
 function renderQ(){
- const q=QS[cur];
+ if(!QS.length)return;
+ const q=QS[cur];const rv=REVIEW&&REVIEW[cur];
  $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===q.sub));
  $('#q-pos').textContent='SOAL '+(cur+1)+' / 110';
  $('#q-cat').textContent=q.sub+' · '+q.topic;
@@ -83,7 +141,7 @@ function renderQ(){
   const b=document.createElement('button');b.className='opt';
   b.innerHTML='<span class="key">'+'ABCDE'[i]+'</span>'+opt;
   if(answers[cur]!==undefined){
-   if(finished){if(i===q.answer)b.classList.add('correct');else if(i===answers[cur])b.classList.add('wrong')}
+   if(finished&&rv){if(i===rv.answer)b.classList.add('correct');else if(i===answers[cur])b.classList.add('wrong')}
    else if(i===answers[cur])b.classList.add('selected');
   }
   b.onclick=()=>{if(finished)return;answers[cur]=i;finishArm=false;save();renderQ();
@@ -94,8 +152,9 @@ function renderQ(){
  });
  const ex=$('#explain');
  if(finished){const a=answers[cur];
-  ex.innerHTML='<b>Pembahasan:</b> '+(a===undefined?'Soal ini belum dijawab. Jawaban terbaik '+'ABCDE'[q.answer]+'. ':'')
-   +(q.sub==='TKP'&&a!==undefined?'Pilihanmu bernilai '+q.scores[a]+' dari 5. ':'')+q.explain;
+  ex.innerHTML=rv?('<b>Pembahasan:</b> '+(a===undefined?'Soal ini belum dijawab. Jawaban terbaik '+'ABCDE'[rv.answer]+'. ':'')
+   +(q.sub==='TKP'&&a!==undefined&&rv.scores?'Pilihanmu bernilai '+rv.scores[a]+' dari 5. ':'')+rv.explain)
+   :'<b>Pembahasan</b> dibuka server setelah skor dihitung. Periksa koneksi, lalu klik Selesai lagi.';
   ex.classList.add('show')}
  else{ex.classList.remove('show');ex.innerHTML=''}
  const nb=$('#next-btn');if(nb)nb.textContent=finished?(cur>=109?'Soal Terakhir':'Berikutnya →'):(cur>=109?'Periksa & Kumpul →':(answers[cur]!==undefined?'Berikutnya →':'Lewati →'));
@@ -109,6 +168,7 @@ function renderQ(){
  renderNav();
 }
 function renderNav(){
+ if(!QS.length)return;
  const g=$('#navgrid');g.innerHTML='';
  for(let n=0;n<110;n++){
   const b=document.createElement('button');b.className='sample';b.textContent=n+1;b.title='Soal '+(n+1);
@@ -155,25 +215,40 @@ $('#timer').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(s
 const pkgSel=$('#pkg-select');
 if(pkgSel){[...pkgSel.options].forEach(o=>{const n=+o.value;o.textContent='Paket '+String(n).padStart(2,'0')+' · 110 soal'+(lockedPkg(n)?' · 🔒 '+(n<=5?'Dasar Rp29rb':'Lengkap Rp49rb'):' · terbuka')});
  pkgSel.value=String(pkg);
- pkgSel.onchange=()=>{save();pkg=+pkgSel.value;localStorage.setItem('skd45-pkg',pkg);
-  QS=buildPackage(pkg);loadState(pkg);deadline=0;rankSent=false;
+ pkgSel.onchange=async()=>{save();pkg=+pkgSel.value;localStorage.setItem('skd45-pkg',pkg);
+  QS=[];REVIEW=null;pkgLoaded=false;loadState(pkg);deadline=0;rankSent=false;
   $('#console-title').textContent='CAT SKD · PAKET '+String(pkg).padStart(2,'0');
   $('#timer').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
-  started=false;finishArm=false;showStart();renderQ();
+  started=false;finishArm=false;showStart();
+  if(!lockedPkg(pkg))await loadPackage(pkg);
+  showStart();renderQ();
   toast(lockedPkg(pkg)?'Paket '+pkg+' terkunci. Bayar '+(pkg<=5?'Paket Dasar Rp29rb':'Paket Lengkap Rp49rb')+' untuk membuka.':'Paket '+pkg+' dipilih. Klik Mulai saat siap.');};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 window.addEventListener('pagehide',save);
  $('#console-title').textContent='CAT SKD · PAKET '+String(pkg).padStart(2,'0');
 }
-function scoreAll(){
- let twk=0,tiu=0,tkp=0;
- QS.forEach((q,i)=>{const a=answers[i];if(a===undefined)return;
-  if(q.sub==='TKP')tkp+=q.scores[a];
-  else if(a===q.answer){if(q.sub==='TWK')twk+=5;else tiu+=5}});
- return{twk,tiu,tkp,total:twk+tiu+tkp};
-}
+function storedResult(n){try{return JSON.parse(localStorage.getItem('skd45-result-'+n)||'null')}catch(e){return null}}
+function scoreAll(){const r=storedResult(pkg);return r?{twk:r.twk,tiu:r.tiu,tkp:r.tkp,total:r.total}:{twk:0,tiu:0,tkp:0,total:0}}
+let submitting=false;
 async function finish(auto){
- if(finished)return;finished=true;deadline=0;rankSent=false;const rb2=$('#rank-btn');if(rb2)rb2.disabled=false;const rs2=$('#rank-save');if(rs2)rs2.style.display='';save();renderQ();
+ if(submitting)return;
+ if(finished&&REVIEW&&storedResult(pkg)){showResult(auto);return}
+ finished=true;deadline=0;rankSent=false;const rb2=$('#rank-btn');if(rb2)rb2.disabled=false;const rs2=$('#rank-save');if(rs2)rs2.style.display='';save();renderQ();
+ submitting=true;toast('Mengirim jawaban ke server untuk dinilai...');
+ try{
+  const{ok,d}=await apiFetch('/questions/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({package:pkg,answers})});
+  if(!ok||!d||!d.score)throw new Error((d&&d.error)||'server');
+  REVIEW=d.review;
+  try{localStorage.setItem('skd45-review-'+pkg,JSON.stringify(REVIEW));
+   localStorage.setItem('skd45-result-'+pkg,JSON.stringify({...d.score,topics:d.topics,answered:d.answered,at:new Date().toISOString()}))}catch(e){}
+  scheduleSync();
+  submitting=false;renderQ();showResult(auto);
+ }catch(e){
+  submitting=false;
+  toast('Skor belum bisa dihitung server. Jawabanmu tersimpan, periksa koneksi lalu klik Selesai lagi.');
+ }
+}
+function showResult(auto){
  const s=scoreAll();const answered=Object.keys(answers).length;
  const pass=s.twk>=65&&s.tiu>=80&&s.tkp>=166;
  $('#modal-kicker').textContent='HASIL PAKET '+String(pkg).padStart(2,'0')+(auto?' · WAKTU HABIS':'');
@@ -206,7 +281,7 @@ $('#modal-bg').onclick=e=>{if(e.target.id==='modal-bg')e.target.classList.remove
 const resetBtn=$('#reset-btn');
 let resetArm=false;
 if(resetBtn)resetBtn.onclick=()=>{if(!resetArm&&Object.keys(answers).length){resetArm=true;toast('Jawaban paket ini akan dihapus. Klik Ulang sekali lagi untuk memastikan.');return}
- resetArm=false;answers={};flags=new Set();secs=100*60;cur=0;finished=false;started=false;deadline=0;rankSent=false;finishArm=false;save();showStart();renderQ();
+ resetArm=false;answers={};flags=new Set();secs=100*60;cur=0;finished=false;started=false;deadline=0;rankSent=false;finishArm=false;REVIEW=null;try{localStorage.removeItem('skd45-review-'+pkg);localStorage.removeItem('skd45-result-'+pkg)}catch(e){}save();showStart();renderQ();
  toast('Paket diulang dari awal.')};
 function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function showStart(){const sp=$('#start-panel'),ex=$('#exam-ui');if(!sp||!ex)return;
@@ -215,6 +290,9 @@ function showStart(){const sp=$('#start-panel'),ex=$('#exam-ui');if(!sp||!ex)ret
  const rb2=$('#reset-btn');if(rb2)rb2.style.display=Object.keys(answers).length?'block':'none';
  const answered=Object.keys(answers).length;
  $('#timer').textContent=fmtTime(secs);
+ if(!lockedPkg(pkg)&&!pkgLoaded){$('#start-title').textContent='Memuat soal dari server...';
+  $('#start-desc').textContent='Soal paket ini diambil dari server Cendekia.art. Tunggu sebentar, atau periksa koneksi bila lama.';
+  $('#start-btn').textContent='Memuat...';return}
  if(lockedPkg(pkg)){$('#start-title').textContent='Paket '+String(pkg).padStart(2,'0')+' terkunci';
   $('#start-desc').textContent='Paket 01 gratis untuk semua. Paket ini terbuka setelah bayar '+(pkg<=5?'Program SKD Dasar Rp29.000':'Program SKD Lengkap Rp49.000')+' memakai QRIS, kirim konfirmasi, lalu klik link akses yang dikirim ke kontakmu.';
   $('#start-btn').textContent='Bayar '+(pkg<=5?'Paket Dasar':'Paket Lengkap')+' →';return}
@@ -227,7 +305,7 @@ function showStart(){const sp=$('#start-panel'),ex=$('#exam-ui');if(!sp||!ex)ret
  else{$('#start-title').textContent='Siap mulai?';
   $('#start-desc').textContent='Satu paket penuh seperti ujian asli. Tidak perlu daftar, tidak perlu isi nama. Timer baru berjalan setelah kamu klik mulai.';
   $('#start-btn').textContent='Mulai Sekarang →';}}
-function startExam(){if(lockedPkg(pkg)){location.href='/bayar?paket='+lockPlan(pkg);return}started=true;if(!finished)deadline=Date.now()+secs*1000;document.body.classList.add('exam-on');$('#start-panel').style.display='none';$('#exam-ui').style.display='block';
+async function startExam(){if(lockedPkg(pkg)){location.href='/bayar?paket='+lockPlan(pkg);return}if(!pkgLoaded){showStart();await loadPackage(pkg);showStart();if(!pkgLoaded)return}started=true;if(!finished)deadline=Date.now()+secs*1000;document.body.classList.add('exam-on');$('#start-panel').style.display='none';$('#exam-ui').style.display='block';
  renderQ();$('#simulasi').scrollIntoView({behavior:'auto',block:'start'});
  toast(finished?'Mode pembahasan. Klik nomor soal untuk review.':'Timer berjalan. Klik jawaban, otomatis lanjut.')}
 $('#start-btn').onclick=startExam;
@@ -237,8 +315,7 @@ $('#nav-start').onclick=startFree;
 $('#nav-toggle').onclick=()=>{const w=$('#nav-wrap'),open=w.style.display==='none';
  w.style.display=open?'block':'none';
  $('#nav-toggle').textContent=open?'Sembunyikan nomor soal ▴':'Lihat semua nomor soal ▾';$('#nav-toggle').setAttribute('aria-expanded',open)};
-showStart();renderQ();
-if(location.search.includes('mulai=1'))startExam();
+showStart();
 /* analisis dari hasil nyata + contoh awal berlabel jelas */
 const EXAMPLE_TREND=[311,328,342,359,371,388,394,408];
 function finishedPkgs(){
@@ -246,12 +323,9 @@ function finishedPkgs(){
  for(let n=1;n<=10;n++){
   try{
    const st=JSON.parse(localStorage.getItem('skd45-progress-'+n)||'null');
-   if(!st||!st.finished||!st.answers)continue;
-   const qs=buildPackage(n);let twk=0,tiu=0,tkp=0,answered=0;
-   qs.forEach((q,i)=>{const a=st.answers[i];if(a===undefined)return;answered++;
-    if(q.sub==='TKP')tkp+=q.scores[a]||0;
-    else if(a===q.answer){if(q.sub==='TWK')twk+=5;else tiu+=5}});
-   out.push({pkg:n,qs,answers:st.answers,twk,tiu,tkp,total:twk+tiu+tkp});
+   const r=storedResult(n);
+   if(!st||!st.finished||!r)continue;
+   out.push({pkg:n,answers:st.answers,topics:r.topics||[],twk:r.twk,tiu:r.tiu,tkp:r.tkp,total:r.total});
   }catch(e){}
  }
  return out;
@@ -276,7 +350,7 @@ function updateAnalysis(s){
  if(gain)gain.textContent=trend.length>1?((trend[trend.length-1]-trend[trend.length-2]>=0?'+':'')+(trend[trend.length-1]-trend[trend.length-2])):'-';
  const pill=$('#trend-pill');
  if(pill)pill.textContent=trend.length>1?('SKOR ASLI · '+(trend[trend.length-1]-trend[0]>=0?'+':'')+(trend[trend.length-1]-trend[0])+' DARI SIMULASI PERTAMA'):'SKOR ASLI · 1 SIMULASI';
- const tn=$('#trend-note');if(tn)tn.textContent='Grafik memakai skor paket selesai di HP ini. Arahkan kursor ke titik grafik.';
+ const tn=$('#trend-note');if(tn)tn.textContent='Grafik memakai skor paket selesai di akun/perangkat ini. Arahkan kursor ke titik grafik.';
  const cn=$('#analisis-contoh-note');if(cn)cn.textContent='Bar memakai skor simulasi terakhirmu. Garis hitam adalah ambang resmi.';
  renderTopics(document.querySelector('#topic-chips .chip.active')?.dataset.f||'ALL');
  paintFokusBesok();
@@ -325,11 +399,9 @@ function topicStats(){
  if(!realPkgs.length)return TOPIC_GROUPS.map(g=>[g[0],g[1],g[2],g[3]]);
  return TOPIC_GROUPS.map(g=>{
   let got=0,max=0;
-  realPkgs.forEach(pk=>pk.qs.forEach((q,i)=>{
-   if(q.sub!==g[0]||!g[4](q.topic))return;
-   max+=q.sub==='TKP'?5:1;
-   const a=pk.answers[i];if(a===undefined)return;
-   got+=q.sub==='TKP'?(q.scores[a]||0):(a===q.answer?1:0);
+  realPkgs.forEach(pk=>(pk.topics||[]).forEach(t=>{
+   if(t.sub!==g[0]||!g[4](t.topic))return;
+   got+=t.got||0;max+=t.max||0;
   }));
   return[g[0],g[1],max?Math.round(got/max*100):0,g[3]];
  });
@@ -341,7 +413,7 @@ function renderTopics(f='ALL'){
  '<div class="mini-bar"><i style="width:'+t[2]+'%;background:'+t[3]+'"></i></div></div>').join('');
  const note=$('#topics-note');
  if(note)note.textContent=realPkgs.length
-  ?'Dihitung dari '+realPkgs.length+' paket selesai di HP ini. Persen terendah adalah prioritas latihan berikutnya.'
+  ?'Dihitung dari '+realPkgs.length+' paket selesai di akun/perangkat ini. Persen terendah adalah prioritas latihan berikutnya.'
   :'Contoh awal. Selesaikan paket, penguasaan tiap topik dihitung dari jawabanmu.';
 }
 function paintFokusBesok(){
@@ -361,7 +433,7 @@ if(realPkgs.length){
  if(gain&&trend.length>1){const d=trend[trend.length-1]-trend[trend.length-2];gain.textContent=(d>=0?'+':'')+d}
  const pill=$('#trend-pill');
  if(pill)pill.textContent=trend.length>1?('SKOR ASLI · '+(trend[trend.length-1]-trend[0]>=0?'+':'')+(trend[trend.length-1]-trend[0])+' DARI SIMULASI PERTAMA'):'SKOR ASLI · 1 SIMULASI';
- const tn=$('#trend-note');if(tn)tn.textContent='Grafik memakai skor paket selesai di HP ini. Arahkan kursor ke titik grafik.';
+ const tn=$('#trend-note');if(tn)tn.textContent='Grafik memakai skor paket selesai di akun/perangkat ini. Arahkan kursor ke titik grafik.';
  const cn=$('#analisis-contoh-note');if(cn)cn.textContent='Bar memakai skor paket selesai terakhirmu. Garis hitam adalah ambang resmi.';
  paintFokusBesok();
 }
@@ -382,7 +454,7 @@ const planState=(()=>{try{return JSON.parse(localStorage.getItem('skd45-plan')||
 const planDone=new Set(planState.doneDays||[]);
 const planTotal=Math.max(1,Math.min(45,sisaHariSKD()));
 let selDay=Math.max(1,Math.min(planTotal,planState.selDay||1));
-function savePlan(){try{localStorage.setItem('skd45-plan',JSON.stringify({selDay,doneDays:[...planDone],tasks:taskDone,tasksByDay}))}catch(e){}}
+function savePlan(){try{localStorage.setItem('skd45-plan',JSON.stringify({selDay,doneDays:[...planDone],tasks:taskDone,tasksByDay}))}catch(e){}scheduleSync()}
 function missionFor(d){return ['TWK Pancasila','TIU Numerik','TKP Pelayanan','TIU Verbal','TWK Pilar Negara','TKP Profesionalisme','Simulasi CAT Penuh'][(d-1)%7]}
 for(let d=1;d<=planTotal;d++){const b=document.createElement('button');b.className='day';b.textContent=d;b.dataset.day=d;
  if(planDone.has(d))b.classList.add('done');if(d===selDay)b.classList.add('today','sel');if(d%7===0)b.classList.add('cat');
@@ -461,8 +533,13 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
 /* v5: soal harian, kilat 10, fokus, huruf besar, bagikan, sticky CTA */
 (function(){
  const day=Math.floor(Date.now()/864e5);
- const pool=[...(window.TWK||[]).map(x=>({...x,sub:'TWK'})),...window.makeTIU(day%10+1),...(window.TKP||[]).map(x=>({...x,sub:'TKP',answer:x.scores.indexOf(5)}))];
- let qi=day%pool.length,score=0,done=0,quick=false;
+ let pool=[],qi=0,score=0,done=0,quick=false;
+ async function loadPool(){
+  try{const{ok,d}=await apiFetch('/questions/pool?sub=ALL&seed=harian-'+day);
+   if(ok&&d&&d.questions&&d.questions.length){pool=d.questions;qi=day%pool.length;renderDaily();return}
+  }catch(e){}
+  const qEl=$('#daily-q');if(qEl)qEl.textContent='Soal harian belum bisa dimuat dari server. Periksa koneksi lalu muat ulang halaman.';
+ }
  function renderDaily(){
   const q=pool[qi]; if(!q)return;
   $('#daily-topic').textContent=q.sub+' · '+q.topic;
@@ -478,8 +555,8 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
     const f=$('#daily-full'); if(f)f.onclick=()=>{document.getElementById('simulasi').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#start-btn')?.focus(),650)};
    };box.appendChild(b)});
  }
- renderDaily();
- $('#quick10').onclick=()=>{quick=true;done=0;score=0;qi=(day*3)%pool.length;renderDaily();
+ loadPool();
+ $('#quick10').onclick=async()=>{quick=true;done=0;score=0;if(!pool.length)await loadPool();qi=pool.length?(day*3)%pool.length:0;renderDaily();
   $('#quick-status').textContent='Kilat dimulai: 10 soal, pembahasan langsung.';
   document.getElementById('kilat').scrollIntoView({behavior:'smooth'})};
  $('#focus-exit')?.addEventListener('click',()=>{document.body.classList.remove('focus');$('#focus-btn')?.classList.remove('on');toast('Mode fokus mati.')});
@@ -607,10 +684,12 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
 
  /* latihan fokus 10 soal per subtes */
  let focusSub='TWK',focusQs=[],focusIdx=0,focusRight=0,focusAnswered=false;
- function focusPool(sub){
-  if(sub==='TWK')return (window.TWK||[]).map(x=>({...x,sub}));
-  if(sub==='TKP')return (window.TKP||[]).map(x=>({...x,sub,answer:x.scores.indexOf(5)}));
-  return window.makeTIU(1+Math.floor(Math.random()*10));
+ async function focusPool(sub){
+  const seed='fokus-'+sub+'-'+Math.floor(Date.now()/864e5)+'-'+Math.floor(Math.random()*100000);
+  try{const{ok,d}=await apiFetch('/questions/pool?sub='+sub+'&seed='+encodeURIComponent(seed));
+   if(ok&&d&&d.questions)return d.questions;
+  }catch(e){}
+  return[];
  }
  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  function renderFocus(){
@@ -641,9 +720,11 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
    box.appendChild(b);
   });
  }
- function startFocus(sub){
+ async function startFocus(sub){
   focusSub=sub;focusIdx=0;focusRight=0;
-  focusQs=shuffle(focusPool(sub)).slice(0,10);
+  $('#focus-q').textContent='Memuat soal fokus dari server...';
+  focusQs=shuffle(await focusPool(sub)).slice(0,10);
+  if(!focusQs.length){$('#focus-q').textContent='Soal fokus belum bisa dimuat dari server. Periksa koneksi lalu coba lagi.';return}
   $$('[data-focus]').forEach(b=>b.classList.toggle('on',b.dataset.focus===sub));
   renderFocus();
  }
@@ -701,7 +782,7 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
  }
  $$('[data-harih]').forEach(c=>c.addEventListener('change',()=>{
   savedHariH[c.dataset.harih]=c.checked;
-  localStorage.setItem('skd45-harih',JSON.stringify(savedHariH));
+  localStorage.setItem('skd45-harih',JSON.stringify(savedHariH));scheduleSync();
   renderHariH();
   if(c.checked)toast('Siap. Tinggal '+(6-$$('[data-harih]').filter(x=>x.checked).length)+' persiapan lagi.');
  }));
@@ -830,16 +911,17 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
  const bar=$('#review-filter');
  function matches(n,f){
   const q=QS[n],a=answers[n];
-  if(f==='salah')return a!==undefined&&q.sub!=='TKP'&&a!==q.answer;
+  const rv=REVIEW&&REVIEW[n];if(!rv)return f==='kosong'?a===undefined:f==='ragu'?flags.has(n):true;
+  if(f==='salah')return a!==undefined&&q.sub!=='TKP'&&a!==rv.answer;
   if(f==='kosong')return a===undefined;
   if(f==='ragu')return flags.has(n);
-  if(f==='tkp-rendah')return q.sub==='TKP'&&a!==undefined&&q.scores[a]<=2;
+  if(f==='tkp-rendah')return q.sub==='TKP'&&a!==undefined&&rv.scores&&rv.scores[a]<=2;
   return true;
  }
  function paint(){
   if(!bar)return;
-  bar.style.display=finished?'flex':'none';
-  if(!finished)return;
+  bar.style.display=(finished&&REVIEW)?'flex':'none';
+  if(!finished||!REVIEW)return;
   const counts={semua:110,salah:0,kosong:0,ragu:flags.size,'tkp-rendah':0};
   for(let n=0;n<110;n++){if(matches(n,'salah'))counts.salah++;if(matches(n,'kosong'))counts.kosong++;if(matches(n,'tkp-rendah'))counts['tkp-rendah']++}
   bar.querySelectorAll('[data-rf]').forEach(b=>{
@@ -894,11 +976,9 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
   return{answered,finished:!!(s&&s.finished&&answered>0),answers};
  }
  function pkgScore(n,st){
-  const qs=buildPackage(n);let twk=0,tiu=0,tkp=0;
-  qs.forEach((q,i)=>{const a=st.answers[i];if(a===undefined)return;
-   if(q.sub==='TKP')tkp+=q.scores[a];
-   else if(a===q.answer){if(q.sub==='TWK')twk+=5;else tiu+=5}});
-  return{twk,tiu,tkp,total:twk+tiu+tkp,pass:twk>=65&&tiu>=80&&tkp>=166};
+  const r=storedResult(n);
+  if(r)return{twk:r.twk,tiu:r.tiu,tkp:r.tkp,total:r.total,pass:r.twk>=65&&r.tiu>=80&&r.tkp>=166};
+  return{twk:0,tiu:0,tkp:0,total:0,pass:false};
  }
  function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
  function openPackage(n){
@@ -1024,3 +1104,31 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
  window.addEventListener('focus',render);
 })();
 
+
+/* init server: akses, akun, sinkron progres, lalu muat paket */
+(async function initServer(){
+ await applyAccessParam();
+ if(sessionToken()){
+  try{
+   const{ok,status,d}=await apiFetch('/auth/me');
+   if(ok&&d.user){
+    accessLevel=d.user.level;maxPkg=accessLevel==='lengkap'?10:accessLevel==='dasar'?5:1;
+    localStorage.setItem('skd45-access',accessLevel);
+    if(d.user.expires)localStorage.setItem('skd45-access-expires',d.user.expires);
+    localStorage.setItem('skd45-user',JSON.stringify(d.user));
+    const code=accessCode();
+    if(code){const claim=await apiFetch('/access/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+     if(claim.ok&&claim.d.user){accessLevel=claim.d.user.level;maxPkg=accessLevel==='lengkap'?10:accessLevel==='dasar'?5:1;localStorage.setItem('skd45-access',accessLevel);localStorage.setItem('skd45-user',JSON.stringify(claim.d.user))}}
+   }else if(status===401){localStorage.removeItem('skd45-session')}
+  }catch(e){}
+  await pullProgress();
+  realPkgs=finishedPkgs();
+  if(realPkgs.length){trend=realPkgs.map(x=>x.total).slice(-8);drawTrend();paintAnalysis(realPkgs[realPkgs.length-1]);renderTopics();paintFokusBesok()}
+ }
+ if(pkgSel){[...pkgSel.options].forEach(o=>{const n=+o.value;o.textContent='Paket '+String(n).padStart(2,'0')+' · 110 soal'+(lockedPkg(n)?' · 🔒 '+(n<=5?'Dasar Rp29rb':'Lengkap Rp49rb'):' · terbuka')})}
+ loadState(pkg);
+ if(!lockedPkg(pkg))await loadPackage(pkg);
+ showStart();renderQ();
+ if(location.search.includes('mulai=1'))startExam();
+ if(finished&&!REVIEW&&Object.keys(answers).length)toast('Paket ini selesai tapi skor belum dihitung server. Klik Selesai untuk mengirim jawaban.');
+})();
