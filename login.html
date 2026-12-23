@@ -524,31 +524,6 @@ $('login-form').onsubmit=async function(e){e.preventDefault();
   setTimeout(function(){location.href='/user'},500);
  }catch(err){$('msg').textContent='Koneksi ke server gagal. Periksa internet lalu coba lagi.'}
 };
-/* verifikasi email bila kartu tersedia */
-function otpHeaders(){var h={'Content-Type':'application/json'};try{var t=localStorage.getItem('skd45-session');if(t)h.Authorization='Bearer '+t}catch(e){}return h}
-async function otpPost(path,body){var r=await apiTry(path,{method:'POST',headers:otpHeaders(),body:JSON.stringify(body)});var d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d:d}}
-if($('otp-request'))$('otp-request').onclick=async function(){
- var contact=$('otp-contact').value.trim(),msg=$('otp-msg');
- if(contact.indexOf('@')<0){msg.className='fx-msg err';msg.textContent='Isi email akun yang benar.';return}
- this.disabled=true;msg.className='fx-msg';msg.textContent='Mengirim kode OTP ke email...';
- try{
-  var res=await otpPost('/auth/otp/request',{contact:contact,email:contact});
-  if(!res.ok)throw new Error((res.d&&res.d.error)||'Kode OTP gagal dikirim. Coba lagi sebentar.');
-  msg.className='fx-msg ok';msg.textContent='Kode OTP terkirim ke '+contact+'. Periksa kotak masuk dan folder spam, lalu masukkan kodenya.';
- }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Kode OTP gagal dikirim.'}
- this.disabled=false;
-};
-if($('otp-verify'))$('otp-verify').onclick=async function(){
- var contact=$('otp-contact').value.trim(),code=$('otp-code').value.trim(),msg=$('otp-msg');
- if(contact.indexOf('@')<0||code.length<4){msg.className='fx-msg err';msg.textContent='Isi email terdaftar dan kode OTP dari email itu.';return}
- this.disabled=true;msg.className='fx-msg';msg.textContent='Memeriksa kode OTP...';
- try{
-  var res=await otpPost('/auth/otp/verify',{contact:contact,email:contact,code:code});
-  if(!res.ok)throw new Error((res.d&&res.d.error)||'Kode OTP tidak cocok atau sudah kedaluwarsa. Minta kode baru.');
-  msg.className='fx-msg ok';msg.innerHTML='Email terverifikasi. Akunmu aman, lanjut ke <a href="/user"><b>dashboard peserta</b></a>.';
- }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Verifikasi gagal.'}
- this.disabled=false;
-};
 </script><script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=2" defer></script>
 <script>/* tangkap kode mitra ?ref= sekali per sesi, simpan untuk daftar dan bayar */
 (function(){try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9_-]{3,40}$/.test(r)){localStorage.setItem('skd45-ref',r);localStorage.setItem('skd45-ref-at',new Date().toISOString());var k='skd45-ref-clicked-'+r;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');fetch('https://api.cendekia.art/referral/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:r}),keepalive:true}).catch(function(){})}}}catch(e){}})();

@@ -444,6 +444,16 @@ button,a{touch-action:manipulation}
 </select>
 <div id="email-code-wrap" style="display:none">
 <p class="fx-note" style="margin-top:8px">Kode 6 digit dikirim ke email akun dan berlaku 10 menit.</p>
+<div class="human-box" style="border:2px solid #17130c;background:#fffaf0;padding:14px 16px;margin:16px 0">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.14em">VERIFIKASI MANUSIA · ANTI-BOT</div>
+<p class="field-help" style="margin:8px 0">Jawab soal singkat ini sekali saja. Tidak ada kode OTP dan tidak ada tautan konfirmasi.</p>
+<label for="human-answer" id="human-question" style="margin-top:6px">Memuat soal...</label>
+<div style="display:flex;gap:10px;align-items:stretch">
+<input id="human-answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Jawaban" style="flex:1;min-width:0">
+<button type="button" id="human-refresh" style="flex:0 0 auto;padding:0 16px;border:2px solid #17130c;background:#fff;font-weight:700;cursor:pointer">Soal Baru</button>
+</div>
+<input id="human-website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+</div>
 <div class="fx-row"><button class="fx-btn ghost" type="button" id="reset-request">Kirim Kode ke Email</button></div>
 <label>Kode dari email<input id="email-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Kode dari email" maxlength="10"></label>
 <div class="fx-msg" id="reset-request-msg" role="status"></div>
@@ -529,13 +539,26 @@ function paintResetMode(){
  if(lab)lab.style.display=emailMode?'none':'';
 }
 if(resetModeEl){resetModeEl.onchange=paintResetMode;paintResetMode()}
+
+var humanId='';
+async function loadHuman(){
+ var q=$('human-question'),a=$('human-answer');if(!q)return;
+ q.textContent='Memuat soal...';if(a)a.value='';
+ try{
+  var r=await apiTry('/auth/human-challenge',{method:'GET'});var d=await r.json();
+  if(!r.ok||!d.id)throw new Error('gagal');
+  humanId=d.id;q.textContent=d.question;
+ }catch(e){humanId='';q.textContent='Soal verifikasi gagal dimuat. Klik Soal Baru.'}
+}
+if($('human-refresh'))$('human-refresh').onclick=loadHuman;
+loadHuman();
 if($('reset-request'))$('reset-request').onclick=async function(){
  var contact=$('contact').value.trim(),msg=$('reset-request-msg');
  if(contact.indexOf('@')<0){msg.className='fx-msg err';msg.textContent='Isi email akun yang benar.';$('contact').focus();return}
  this.disabled=true;msg.className='fx-msg';msg.textContent='Mengirim kode reset ke email...';
  try{
-  var res=await apiPost('/auth/reset/request',{contact:contact,email:contact});
-  if(!res.ok)throw new Error((res.d&&res.d.error)||'Kode reset gagal dikirim. Coba lagi sebentar.');
+  var res=await apiPost('/auth/reset/request',{contact:contact,email:contact,humanId:humanId,humanAnswer:($('human-answer')?$('human-answer').value.trim():''),website:($('human-website')?$('human-website').value:'')});
+  if(!res.ok){if(res.d&&res.d.human)loadHuman();throw new Error((res.d&&res.d.error)||'Kode reset gagal dikirim. Coba lagi sebentar.');}
   msg.className='fx-msg ok';msg.textContent='Bila email itu terdaftar, kode reset terkirim ke '+contact+'. Periksa kotak masuk dan folder spam.';
  }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Kode reset gagal dikirim.'}
  this.disabled=false;

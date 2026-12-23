@@ -431,7 +431,7 @@ button,a{touch-action:manipulation}
 </div><div class="wrap">
 <main><div class="kicker">DAFTAR PESERTA</div>
 <h1>Buat akun.<br><em>Mulai hari ini.</em></h1>
-<p class="lead">Gratis dan cukup pakai email. Tanpa nomor HP, tanpa OTP WhatsApp. Progres dan akses paket mengikuti akunmu di perangkat mana pun.</p>
+<p class="lead">Gratis dan cukup pakai email. Tanpa nomor HP, tanpa kode OTP, tanpa tautan konfirmasi. Akun langsung aktif sekali daftar, progres dan akses paket mengikuti akunmu di perangkat mana pun.</p>
 <div class="grid">
 <section class="card" aria-label="Formulir daftar"><h2>Buat akun gratis</h2><div class="auth-steps" aria-label="Langkah buat akun"><span><b>1</b>Isi email</span><span><b>2</b>Buat kata sandi</span><span><b>3</b>Mulai belajar</span></div>
 <form id="reg-form">
@@ -439,30 +439,28 @@ button,a{touch-action:manipulation}
 <input id="name" type="text" autocomplete="name" required placeholder="Nama kamu">
 <label for="contact">Email aktif</label>
 <input id="contact" type="email" autocomplete="email" inputmode="email" required placeholder="nama@email.com">
-<p class="field-help">Email ini dipakai untuk masuk, verifikasi, reset kata sandi, dan info akses paket.</p>
+<p class="field-help">Email ini dipakai untuk masuk, reset kata sandi, dan info akses paket. Tidak ada verifikasi email terpisah.</p>
 <label for="password">Buat kata sandi Cendekia.art</label>
 <div class="password-row"><input id="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Minimal 8 karakter"><button type="button" id="show-password" aria-pressed="false">Lihat</button></div>
 <p class="field-help">Jangan memakai kata sandi SSCASN.</p>
+<div class="human-box" style="border:2px solid #17130c;background:#fffaf0;padding:14px 16px;margin:16px 0">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.14em">VERIFIKASI MANUSIA · ANTI-BOT</div>
+<p class="field-help" style="margin:8px 0">Jawab soal singkat ini sekali saja. Tidak ada kode OTP dan tidak ada tautan konfirmasi.</p>
+<label for="human-answer" id="human-question" style="margin-top:6px">Memuat soal...</label>
+<div style="display:flex;gap:10px;align-items:stretch">
+<input id="human-answer" type="text" inputmode="numeric" autocomplete="off" required placeholder="Jawaban" style="flex:1;min-width:0">
+<button type="button" id="human-refresh" style="flex:0 0 auto;padding:0 16px;border:2px solid #17130c;background:#fff;font-weight:700;cursor:pointer">Soal Baru</button>
+</div>
+<input id="human-website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+</div>
 <label class="check"><input type="checkbox" id="agree" required> Saya setuju <a href="/terms" target="_blank" rel="noopener">syarat</a> dan <a href="/privacy" target="_blank" rel="noopener">privasi</a> Cendekia.art.</label>
 <button class="btn" type="submit">Buat Akun Gratis</button>
 <div class="msg" id="msg" role="status"></div>
 </form>
-<div class="fx-card" id="otp-card" style="display:none;margin-top:22px;box-shadow:none" aria-label="Verifikasi email">
-<div class="fx-k">Langkah Terakhir · Opsional</div>
-<h3>Verifikasi emailmu</h3>
-<p class="fx-note">Akunmu sudah aktif. Verifikasi email agar reset kata sandi dan pengingat belajar tetap sampai. Boleh dilewati dulu.</p>
-<label class="fx-label" for="otp-contact">Email akun</label>
-<input class="fx-input" id="otp-contact" type="email" autocomplete="email" readonly>
-<div class="fx-row"><button class="fx-btn ghost" type="button" id="otp-request">Kirim Kode OTP</button></div>
-<label class="fx-label" for="otp-code">Kode OTP dari email</label>
-<input class="fx-input" id="otp-code" inputmode="numeric" autocomplete="one-time-code" placeholder="6 digit kode" maxlength="10">
-<div class="fx-row"><button class="fx-btn" type="button" id="otp-verify">Verifikasi Email</button></div>
-<div class="fx-msg" id="otp-msg" role="status"></div>
-</div>
 <div class="auth-switch"><span>Sudah punya akun?</span><a href="/login">Masuk dengan email →</a></div>
 </section>
 <aside class="card dark"><h2>Kenapa buat akun?</h2>
-<ul><li>Simulasi CAT 110 soal langsung bisa dimulai.</li><li>Progres dan skor tersimpan di akun server dan tersinkron antar perangkat.</li><li>Kode pemulihan ditampilkan sekali setelah daftar, simpan baik-baik untuk reset kata sandi.</li><li>Paket 01 gratis. Dasar Rp29rb membuka Paket 02–05, Lengkap Rp49rb membuka Paket 02–10, 680 soal unik, + ebook 311 halaman.</li><li>Ebook lengkap khusus Paket Lengkap, diunduh dari dashboard setelah akses aktif.</li><li>Cukup email. Tidak perlu nomor HP dan tidak ada OTP WhatsApp.</li></ul>
+<ul><li>Simulasi CAT 110 soal langsung bisa dimulai.</li><li>Progres dan skor tersimpan di akun server dan tersinkron antar perangkat.</li><li>Kode pemulihan ditampilkan sekali setelah daftar, simpan baik-baik untuk reset kata sandi.</li><li>Paket 01 gratis. Dasar Rp29rb membuka Paket 02–05, Lengkap Rp49rb membuka Paket 02–10, 680 soal unik, + ebook 311 halaman.</li><li>Ebook lengkap khusus Paket Lengkap, diunduh dari dashboard setelah akses aktif.</li><li>Cukup email. Tidak perlu nomor HP, kode OTP, atau tautan konfirmasi. Akun langsung aktif.</li></ul>
 <p class="note" style="color:#d8cfb8">Pembayaran memakai QRIS arthouse, akses dibuka manual setelah konfirmasi pembayaran terverifikasi.</p>
 </aside></div></main>
 <footer class="pb-foot">
@@ -522,6 +520,19 @@ var API='https://api.cendekia.art';
 var API_BASES=[API,'https://skd45.pages.dev/api','https://skd45-api.houseartbase.workers.dev'];async function apiTry(path,init){var last=null;for(var i=0;i<API_BASES.length;i++){var ctrl=('AbortController' in window)?new AbortController():null;var timer=ctrl?setTimeout(function(){ctrl.abort()},9000):null;try{var o=Object.assign({},init);if(ctrl)o.signal=ctrl.signal;var r=await fetch(API_BASES[i]+path,o);if(timer)clearTimeout(timer);return r}catch(e){if(timer)clearTimeout(timer);last=e}}throw last||new Error('koneksi gagal')}
 async function apiPost(path,body){var r=await apiTry(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d:d}}
 function saveSession(d){localStorage.setItem('skd45-session',d.token);localStorage.setItem('skd45-user',JSON.stringify(d.user));localStorage.setItem('skd45-access',d.user.level||'gratis');if(d.user.expires)localStorage.setItem('skd45-access-expires',d.user.expires);localStorage.removeItem('skd45-cred')}
+
+var humanId='';
+async function loadHuman(){
+ var q=$('human-question'),a=$('human-answer');if(!q)return;
+ q.textContent='Memuat soal...';if(a)a.value='';
+ try{
+  var r=await apiTry('/auth/human-challenge',{method:'GET'});var d=await r.json();
+  if(!r.ok||!d.id)throw new Error('gagal');
+  humanId=d.id;q.textContent=d.question;
+ }catch(e){humanId='';q.textContent='Soal verifikasi gagal dimuat. Klik Soal Baru.'}
+}
+if($('human-refresh'))$('human-refresh').onclick=loadHuman;
+loadHuman();
 $('reg-form').onsubmit=async function(e){e.preventDefault();
  var name=$('name').value.trim(),contact=$('contact').value.trim();
  var pw=$('password').value;
@@ -530,39 +541,13 @@ $('reg-form').onsubmit=async function(e){e.preventDefault();
   var btn=document.querySelector('#reg-form .btn');btn.disabled=true;btn.textContent='Membuat akun...';$('msg').textContent='';
  try{
   var ref='';try{ref=localStorage.getItem('skd45-ref')||''}catch(e){}
-  var res=await apiPost('/auth/register',{name:name,contact:contact,password:pw,ref:ref||undefined});
-  if(!res.ok){btn.disabled=false;btn.textContent='Buat Akun Gratis';$('msg').innerHTML=((res.d&&res.d.error)||'Daftar gagal. Coba lagi sebentar.')+(/sudah terdaftar/.test((res.d&&res.d.error)||'')?' <a href="/login"><b>Masuk di sini →</b></a>':'');return}
+  var res=await apiPost('/auth/register',{name:name,contact:contact,password:pw,ref:ref||undefined,humanId:humanId,humanAnswer:($('human-answer')?$('human-answer').value.trim():''),website:($('human-website')?$('human-website').value:'')});
+  if(!res.ok){btn.disabled=false;btn.textContent='Buat Akun Gratis';if(res.d&&res.d.human)loadHuman();$('msg').innerHTML=((res.d&&res.d.error)||'Daftar gagal. Coba lagi sebentar.')+(/sudah terdaftar/.test((res.d&&res.d.error)||'')?' <a href="/login"><b>Masuk di sini →</b></a>':'');return}
   saveSession(res.d);
   btn.textContent='Akun Berhasil Dibuat';$('msg').innerHTML='<div class="recovery-box"><b>Akunmu aktif.</b><br>Simpan kode pemulihan ini di tempat aman. Kode hanya ditampilkan sekali.<code>'+res.d.recovery+'</code><a href="/user"><b>Sudah saya simpan, buka profil →</b></a></div>';
-  if(contact.indexOf('@')>-1){var oc=$('otp-card');if(oc){oc.style.display='block';$('otp-contact').value=contact;oc.scrollIntoView({behavior:'smooth',block:'center'})}}
  }catch(err){var btn=document.querySelector('#reg-form .btn');btn.disabled=false;btn.textContent='Buat Akun Gratis';$('msg').textContent='Koneksi ke server gagal. Periksa internet lalu coba lagi.'}
 };
 if($('show-password'))$('show-password').onclick=function(){var i=$('password'),show=i.type==='password';i.type=show?'text':'password';this.textContent=show?'Sembunyi':'Lihat';this.setAttribute('aria-pressed',show?'true':'false')};
-/* verifikasi email */
-function otpHeaders(){var h={'Content-Type':'application/json'};try{var t=localStorage.getItem('skd45-session');if(t)h.Authorization='Bearer '+t}catch(e){}return h}
-async function otpPost(path,body){var r=await apiTry(path,{method:'POST',headers:otpHeaders(),body:JSON.stringify(body)});var d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d:d}}
-if($('otp-request'))$('otp-request').onclick=async function(){
- var contact=$('otp-contact').value.trim(),msg=$('otp-msg');
- if(contact.indexOf('@')<0){msg.className='fx-msg err';msg.textContent='Isi email akun yang benar.';return}
- this.disabled=true;msg.className='fx-msg';msg.textContent='Mengirim kode OTP ke email...';
- try{
-  var res=await otpPost('/auth/otp/request',{contact:contact,email:contact});
-  if(!res.ok)throw new Error((res.d&&res.d.error)||'Kode OTP gagal dikirim. Coba lagi sebentar.');
-  msg.className='fx-msg ok';msg.textContent='Kode OTP terkirim ke '+contact+'. Periksa kotak masuk dan folder spam, lalu masukkan kodenya.';
- }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Kode OTP gagal dikirim.'}
- this.disabled=false;
-};
-if($('otp-verify'))$('otp-verify').onclick=async function(){
- var contact=$('otp-contact').value.trim(),code=$('otp-code').value.trim(),msg=$('otp-msg');
- if(contact.indexOf('@')<0||code.length<4){msg.className='fx-msg err';msg.textContent='Isi email terdaftar dan kode OTP dari email itu.';return}
- this.disabled=true;msg.className='fx-msg';msg.textContent='Memeriksa kode OTP...';
- try{
-  var res=await otpPost('/auth/otp/verify',{contact:contact,email:contact,code:code});
-  if(!res.ok)throw new Error((res.d&&res.d.error)||'Kode OTP tidak cocok atau sudah kedaluwarsa. Minta kode baru.');
-  msg.className='fx-msg ok';msg.innerHTML='Email terverifikasi. Lanjut ke <a href="/user"><b>profil peserta</b></a>.';
- }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Verifikasi gagal.'}
- this.disabled=false;
-};
 </script><script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=2" defer></script>
 <script>/* tangkap kode mitra ?ref= sekali per sesi, simpan untuk daftar dan bayar */
 (function(){try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9_-]{3,40}$/.test(r)){localStorage.setItem('skd45-ref',r);localStorage.setItem('skd45-ref-at',new Date().toISOString());var k='skd45-ref-clicked-'+r;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');fetch('https://api.cendekia.art/referral/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:r}),keepalive:true}).catch(function(){})}}}catch(e){}})();
