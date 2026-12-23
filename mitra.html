@@ -203,7 +203,7 @@ footer{border-top:3px double #b9ae8f;margin-top:60px;padding-top:22px;font-size:
 <script>
 (function(){
 'use strict';
-var API='https://skd45-api.houseartbase.workers.dev';
+var API='https://api.cendekia.art';
 function $(id){return document.getElementById(id)}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pick(o,names){if(!o||typeof o!=='object')return '';for(var i=0;i<names.length;i++){var v=o[names[i]];if(v!==undefined&&v!==null&&v!=='')return v}return ''}
@@ -252,5 +252,5 @@ $('copy-btn').addEventListener('click',function(){
 });
 })();
 </script>
-<script src="assets/traffic.js?v=1" defer></script>
+<script src="assets/traffic.js?v=2" defer></script>
 </body></html>

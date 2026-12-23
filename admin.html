@@ -168,7 +168,7 @@ footer{border-top:3px double #b9ae8f;margin-top:56px;padding-top:22px;font-size:
 <script>
 (function(){
 'use strict';
-var API='https://skd45-api.houseartbase.workers.dev';
+var API='https://api.cendekia.art';
 var KEY_NAME='cendekia-admin-key';
 function $(id){return document.getElementById(id)}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -383,5 +383,5 @@ $('logout-btn').addEventListener('click',function(){
 if(getKey())load();
 })();
 </script>
-<script src="assets/traffic.js?v=1" defer></script>
+<script src="assets/traffic.js?v=2" defer></script>
 </body></html>

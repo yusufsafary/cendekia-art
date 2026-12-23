@@ -1,10 +1,11 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const API='https://skd45-api.houseartbase.workers.dev';
+const API='https://api.cendekia.art';
 /* akun server + kunci soal: sesi dan kode akses dikirim ke server, server yang memutuskan */
 const sessionToken=()=>localStorage.getItem('skd45-session')||'';
 const accessCode=()=>localStorage.getItem('skd45-access-code')||'';
 function authHeaders(extra={}){const h={...extra};const t=sessionToken();if(t)h.Authorization='Bearer '+t;const c=accessCode();if(c)h['X-Access-Code']=c;return h}
-async function apiFetch(path,opts={}){const{timeout=12000,...rest}=opts;const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeout);try{const r=await fetch(API+path,{...rest,signal:ctrl.signal,headers:authHeaders(rest.headers||{})});let d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}finally{clearTimeout(timer)}}
+const API_BASES=[API,'https://skd45.pages.dev/api','https://skd45-api.houseartbase.workers.dev'];
+async function apiFetch(path,opts={}){const{timeout=9000,...rest}=opts;let last=null;for(const base of API_BASES){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeout);try{const r=await fetch(base+path,{...rest,signal:ctrl.signal,headers:authHeaders(rest.headers||{})});let d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}catch(e){last=e}finally{clearTimeout(timer)}}throw last||new Error('koneksi gagal')}
 let syncT=null,lastSyncHash='';
 function collectProgress(){
  const out={};
