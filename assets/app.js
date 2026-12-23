@@ -45,11 +45,12 @@ function buildPackage(pkg){
  return [...twk,...tiu,...tkp];
 }
 const accessParam=new URLSearchParams(location.search).get('akses');
+try{const accessToast=sessionStorage.getItem('skd45-access-toast');if(accessToast){sessionStorage.removeItem('skd45-access-toast');setTimeout(()=>toast(accessToast),350)}}catch(e){}
 if(accessParam&&/^[a-f0-9]{24}$/i.test(accessParam)){
  fetch(API+'/access?code='+encodeURIComponent(accessParam.toLowerCase())).then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{
-  if(ok&&d.level){localStorage.setItem('skd45-access',d.level);localStorage.setItem('skd45-access-expires',d.expires||'');alert('Akses Program SKD '+(d.level==='lengkap'?'Lengkap':'Dasar')+' aktif di perangkat ini sampai 21 Februari 2027.');location.replace(location.pathname+location.hash)}
-  else{alert('Link akses tidak valid atau sudah berakhir. Hubungi bantuan Cendekia.art.');history.replaceState(null,'',location.pathname+location.hash)}
- }).catch(()=>{alert('Gagal memeriksa link akses. Periksa koneksi lalu klik link itu lagi.')});
+  if(ok&&d.level){localStorage.setItem('skd45-access',d.level);localStorage.setItem('skd45-access-expires',d.expires||'');try{sessionStorage.setItem('skd45-access-toast','Akses Program SKD '+(d.level==='lengkap'?'Lengkap':'Dasar')+' aktif di perangkat ini sampai 21 Februari 2027.')}catch(e){}location.replace(location.pathname+location.hash)}
+  else{toast('Link akses tidak valid atau sudah berakhir. Hubungi bantuan Cendekia.art.');history.replaceState(null,'',location.pathname+location.hash)}
+ }).catch(()=>{toast('Gagal memeriksa link akses. Periksa koneksi lalu klik link itu lagi.')});
 }else if(accessParam){history.replaceState(null,'',location.pathname+location.hash)}
 const accessExpires=localStorage.getItem('skd45-access-expires');
 if(accessExpires&&Date.now()>new Date(accessExpires).getTime()){localStorage.setItem('skd45-access','gratis');localStorage.removeItem('skd45-access-expires')}
