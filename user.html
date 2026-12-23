@@ -575,6 +575,17 @@ button,a{touch-action:manipulation}
 </section>
 </div>
 
+<section id="guest-account-card" aria-label="Buat akun gratis" style="display:none;margin-top:26px;border:2px solid #17130c;background:#fffaf0;box-shadow:8px 8px 0 #a51f16;padding:24px">
+<div class="card-k">KAMU BELUM MASUK</div>
+<h2 style="font-family:'Fraunces',serif;font-size:clamp(28px,6vw,40px);line-height:1.08;margin:8px 0">Buat akun gratis, progresmu aman.</h2>
+<p style="font-size:17px;line-height:1.55;margin:0 0 18px">Cukup email dan kata sandi, jawab satu soal verifikasi manusia, akun langsung aktif. Tanpa nomor HP, tanpa kode OTP, tanpa tautan konfirmasi. Skor, Peta Belajar, dan akses paket mengikuti akunmu di perangkat mana pun.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn" href="/daftar" style="flex:1 1 220px;text-align:center">Buat Akun Gratis →</a>
+<a class="btn ghost" href="/login" style="flex:1 1 180px;text-align:center">Sudah Punya Akun, Masuk</a>
+</div>
+<p class="note" style="margin-top:14px">Belum mau daftar? Paket 01 tetap gratis tanpa akun. <a href="/#simulasi"><b>Mulai simulasi dulu →</b></a></p>
+</section>
+<script>(function(){try{if(!localStorage.getItem('skd45-session'))document.getElementById('guest-account-card').style.display='block'}catch(e){document.getElementById('guest-account-card').style.display='block'}})();</script>
 <section class="stats" aria-label="Ringkasan progres">
 <div><b id="st-done">0</b><span>PAKET SELESAI</span></div>
 <div><b id="st-answered">0</b><span>SOAL TERJAWAB</span></div>
@@ -663,7 +674,7 @@ button,a{touch-action:manipulation}
 
 <section class="card" aria-label="Cadangan progres">
 <div class="card-head"><div><div class="card-k">PINDAH PERANGKAT</div><h2>Cadangan progres</h2></div></div>
-<p>Masuk akun yang sama di perangkat lain, progres dan akses paket mengikuti. Cadangan berkas tetap tersedia sebagai salinan pribadi, kata sandi tidak ikut.</p><p id="account-state" class="note">Memeriksa sesi akun server...</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn ghost" href="/login" id="account-login">Masuk Akun</a><button class="btn ghost" id="account-logout" style="display:none">Keluar</button></div>
+<p>Masuk akun yang sama di perangkat lain, progres dan akses paket mengikuti. Cadangan berkas tetap tersedia sebagai salinan pribadi, kata sandi tidak ikut.</p><p id="account-state" class="note">Memeriksa sesi akun server...</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="/daftar" id="account-register">Buat Akun Gratis</a><a class="btn ghost" href="/login" id="account-login">Masuk Akun</a><button class="btn ghost" id="account-logout" style="display:none">Keluar</button></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
 <button class="btn" id="backup-export">Unduh Cadangan</button>
 <label class="btn ghost" for="backup-file" style="cursor:pointer">Impor Cadangan</label>
@@ -1114,17 +1125,17 @@ $('backup-file').onchange=function(){
   var token=localStorage.getItem('skd45-session');
   var state=$('account-state'),loginBtn=$('account-login'),logoutBtn=$('account-logout');
   if(!token){if(state)state.textContent='Belum masuk akun server. Progres di perangkat ini tetap aman, daftar atau masuk agar tersinkron antar perangkat.';return}
-  if(loginBtn)loginBtn.style.display='none';
+  if(loginBtn)loginBtn.style.display='none';var rb0=document.getElementById('account-register');if(rb0)rb0.style.display='none';
   if(logoutBtn){logoutBtn.style.display='';logoutBtn.onclick=function(){
     fetch(API+'/auth/logout',{method:'POST',headers:{'Authorization':'Bearer '+token}}).catch(function(){});
     localStorage.removeItem('skd45-session');
     if(state)state.textContent='Sudah keluar. Progres di perangkat ini tetap ada, masuk lagi untuk sinkron.';
-    logoutBtn.style.display='none';if(loginBtn)loginBtn.style.display='';
+    logoutBtn.style.display='none';if(loginBtn)loginBtn.style.display='';var rb1=document.getElementById('account-register');if(rb1)rb1.style.display='';var gc=document.getElementById('guest-account-card');if(gc)gc.style.display='block';
   }}
   function headers(){var h={'Authorization':'Bearer '+token};var c=localStorage.getItem('skd45-access-code');if(c)h['X-Access-Code']=c;return h}
   fetch(API+'/auth/me',{headers:headers()}).then(function(r){return r.json().then(function(d){return{status:r.status,d:d}})})
   .then(function(res){
-    if(res.status===401){localStorage.removeItem('skd45-session');if(state)state.textContent='Sesi berakhir. Masuk lagi agar progres tersinkron.';if(loginBtn)loginBtn.style.display='';if(logoutBtn)logoutBtn.style.display='none';return}
+    if(res.status===401){localStorage.removeItem('skd45-session');var gc2=document.getElementById('guest-account-card');if(gc2)gc2.style.display='block';if(state)state.textContent='Sesi berakhir. Masuk lagi agar progres tersinkron.';if(loginBtn)loginBtn.style.display='';var rb=document.getElementById('account-register');if(rb)rb.style.display='';if(logoutBtn)logoutBtn.style.display='none';return}
     if(!res.d||!res.d.user)return;
     var u=res.d.user;
     var changed=localStorage.getItem('skd45-access')!==u.level;
