@@ -314,7 +314,54 @@ button,a{touch-action:manipulation}
  .pb-foot-sources i{display:none}
 }
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EducationalOrganization", "@id": "https://cendekia.art/#organisasi", "name": "Cendekia.art", "url": "https://cendekia.art/", "logo": "https://cendekia.art/assets/icon-512.png?v=4", "email": "houseartbase@gmail.com", "sameAs": ["https://x.com/cendekiaart", "https://www.tiktok.com/@cendekiaedu", "https://www.instagram.com/cendekiaapp/"]}, {"@type": "WebSite", "@id": "https://cendekia.art/#situs", "url": "https://cendekia.art/", "name": "Cendekia.art", "inLanguage": "id-ID", "publisher": {"@id": "https://cendekia.art/#organisasi"}}, {"@type": "WebPage", "@id": "https://cendekia.art/bayar#halaman", "url": "https://cendekia.art/bayar", "name": "Pembayaran QRIS | Cendekia.art", "description": "Pembayaran Program SKD Dasar dan Lengkap Cendekia.art memakai QRIS, dengan konfirmasi manual setelah pembayaran.", "inLanguage": "id-ID", "isPartOf": {"@id": "https://cendekia.art/#situs"}, "dateModified": "2026-12-23", "datePublished": "2026-12-22", "author": {"@id": "https://cendekia.art/#organisasi"}, "publisher": {"@id": "https://cendekia.art/#organisasi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://cendekia.art/"}, {"@type": "ListItem", "position": 2, "name": "Pembayaran QRIS", "item": "https://cendekia.art/bayar"}]}]}</script>
-</head><body><header class="site-nav"><div class="site-nav-inner">
+<style id="fitur-v49">
+.fx-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+@media(min-width:860px){.fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-span2{grid-column:1/-1}}
+.fx-card{background:#fbf8ef;border:1.5px solid #17130c;box-shadow:6px 6px 0 rgba(23,19,12,.14);padding:22px;min-width:0;overflow-wrap:anywhere;color:#17130c}
+.fx-card.dark{background:#17130c;color:#f3efe4}
+.fx-card.dark .fx-note{color:#d8cfb8}
+.fx-k{font-family:'IBM Plex Mono',monospace;color:#a61c14;letter-spacing:.14em;font-size:11px;font-weight:700;text-transform:uppercase}
+.fx-card h2,.fx-card h3{font-family:'Fraunces',serif;line-height:1.15;margin:6px 0 10px}
+.fx-card h2{font-size:26px}.fx-card h3{font-size:21px}
+.fx-note{color:#6d6350;font-size:14px;line-height:1.6}
+.fx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border:2px solid #17130c;background:#17130c;color:#f3efe4;font:inherit;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border-radius:2px;max-width:100%}
+.fx-btn.red{background:#a61c14;border-color:#a61c14;color:#fff}
+.fx-btn.ghost{background:transparent;color:#17130c}
+.fx-card.dark .fx-btn.ghost{color:#f3efe4;border-color:#f3efe4}
+.fx-btn:disabled{opacity:.45;cursor:not-allowed}
+.fx-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fx-row>*{min-width:0}
+.fx-label{display:block;font-weight:800;font-size:13px;margin:14px 0 6px}
+.fx-input,.fx-select,.fx-area{width:100%;max-width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #b9ae8f;background:#fff;color:#17130c;font:inherit;font-size:16px;border-radius:2px}
+.fx-area{min-height:96px;resize:vertical}
+.fx-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;margin-top:14px}
+.fx-check input{width:20px;height:20px;flex:none;margin-top:2px}
+.fx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:560px){.fx-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fx-stat{border:1.5px solid #d8d0ba;background:#fff;padding:12px;min-width:0}
+.fx-stat b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.fx-stat span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6d6350;text-transform:uppercase}
+.fx-badge{display:inline-block;padding:4px 10px;border:1.5px solid #17130c;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#ece5d3;color:#17130c}
+.fx-badge.on{background:#1e6b45;border-color:#1e6b45;color:#fff}
+.fx-badge.wait{background:#fdf6e3;border-color:#9a6a08;color:#9a6a08}
+.fx-badge.bad{background:#f7e3e0;border-color:#a61c14;color:#a61c14}
+.fx-list{display:grid;gap:10px;margin-top:14px}
+.fx-item{border:1.5px solid #d8d0ba;background:#fff;padding:14px;min-width:0;overflow-wrap:anywhere}
+.fx-item dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:14px}
+.fx-item dt{color:#6d6350;font-weight:700}.fx-item dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.fx-msg{margin-top:14px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.fx-msg:empty{display:none}
+.fx-msg.ok{color:#1e6b45;font-weight:700}.fx-msg.err{color:#a61c14;font-weight:700}
+.fx-linkbox{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fx-linkbox input{flex:1 1 180px;min-width:0}
+.fx-opts{display:grid;gap:10px;margin-top:14px}
+.fx-opts button{text-align:left;padding:14px 16px;border:1.5px solid #17130c;background:#fff;color:#17130c;font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:52px;overflow-wrap:anywhere}
+.fx-opts button.good{background:#e4efe4;border-color:#1e6b45}
+.fx-opts button.bad{background:#f7e3e0;border-color:#a61c14}
+.fx-opts button:disabled{cursor:default;opacity:.92}
+.fx-canvas{width:100%;max-width:360px;height:auto;border:1.5px solid #17130c;margin-top:14px;display:block;background:#f3efe4}
+@media(max-width:420px){.fx-card{padding:18px 16px}.fx-btn{width:100%}.fx-linkbox .fx-btn{width:auto;flex:1 1 120px}}
+</style></head><body><header class="site-nav"><div class="site-nav-inner">
   <a class="site-logo" href="/" aria-label="Cendekia.art beranda"><span class="site-logo-mark"><svg viewBox="0 0 300 300" width="46" height="46" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M52 268V114A98 98 0 0 1 248 114V268ZM78 268V114A72 72 0 0 1 222 114V268Z" fill="#1d1710"/><path fill-rule="evenodd" d="M88 268V114A62 62 0 0 1 212 114V268ZM96 268V114A54 54 0 0 1 204 114V268Z" fill="#a51f16"/><path d="M63 128v116M71 128v116M229 128v116M237 128v116" stroke="#fffdf6" stroke-width="3.5"/><rect x="52" y="116" width="32" height="12" fill="#c2922e"/><rect x="216" y="116" width="32" height="12" fill="#c2922e"/><path d="M136 6h28l-7 44h-14Z" fill="#c2922e" stroke="#1d1710" stroke-width="4" stroke-linejoin="round"/><path class="logo-star" fill-rule="evenodd" d="M131 104a19 19 0 1 0 38 0a19 19 0 1 0-38 0M137 104a13 13 0 1 0 26 0a13 13 0 1 0-26 0" fill="#c2922e"/><circle cx="150" cy="104" r="8" fill="#a51f16"/><rect x="102" y="212" width="96" height="15" rx="2" fill="#c2922e"/><rect x="116" y="196" width="68" height="15" rx="2" fill="#c2922e"/><rect x="129" y="180" width="42" height="15" rx="2" fill="#a51f16"/><path d="M44 253Q99.1 231 150 255L150 287Q99.1 273 44 283ZM150 255Q200.9 231 256 253L256 283Q200.9 273 150 287Z" fill="#c2922e"/><path d="M44 248Q99.1 226 150 250L150 282Q99.1 268 44 278ZM150 250Q200.9 226 256 248L256 278Q200.9 268 150 282Z" fill="#a51f16"/><path d="M44 242Q99.1 220 150 244L150 276Q99.1 262 44 272Z" fill="#fffbf0" stroke="#1d1710" stroke-width="7" stroke-linejoin="round"/><path d="M150 244Q200.9 220 256 242L256 272Q200.9 262 150 276Z" fill="#fffbf0" stroke="#1d1710" stroke-width="7" stroke-linejoin="round"/><path d="M150 244v32" stroke="#1d1710" stroke-width="6"/><path d="M66 258Q112 248 130 258M66 270Q112 260 130 270M170 258Q188 248 234 258M170 270Q188 260 234 270" fill="none" stroke="#c2922e" stroke-width="4.5" stroke-linecap="round"/><rect x="25" y="288" width="250" height="11" rx="3" fill="#1d1710"/><rect x="25" y="288" width="250" height="4" fill="#c2922e"/></svg></span><span><span class="site-logo-text">Cen<em>dekia</em><span class="logo-tld">.art</span></span><span class="site-logo-sub">PROGRAM SKD CPNS 2026/2027</span></span></a>
   <nav class="nav-primary" aria-label="Navigasi utama">
     <a href="/#simulasi" data-nav="simulasi">Simulasi</a>
@@ -360,18 +407,19 @@ button,a{touch-action:manipulation}
 <main>
 <div class="kicker">PEMBAYARAN · QRIS</div>
 <h1>Scan. Bayar pas.<br><em>Kirim konfirmasi.</em></h1>
-<p class="lead">Pilih paket, scan QRIS merchant <b>arthouse</b>, lalu masukkan nominal persis sesuai paket. Akses dibuka manual setelah pembayaran cocok dengan riwayat transaksi.</p>
+<p class="lead">Pilih paket, scan QRIS merchant <b>arthouse</b>, lalu masukkan nominal persis sesuai paket. <b>arthouse adalah merchant pembayaran resmi Cendekia.art</b>, jadi nama itu yang muncul di aplikasi pembayaranmu. Akses dibuka setelah pembayaran cocok dengan riwayat transaksi.</p>
 <p class="note" style="margin-top:14px">Belum yakin? <a href="/" style="color:#a61c14;font-weight:800">Paket 01 tetap gratis</a>, coba dulu. Halaman ini hanya untuk membuka Paket 02–10.</p>
 <div class="plans" role="group" aria-label="Pilih paket">
 <button class="plan" type="button" data-plan="dasar"><span>PROGRAM SKD DASAR</span><b>Rp29.000</b><span>Paket 01–05 · akses sampai 21 Februari 2027</span></button>
-<button class="plan active" type="button" data-plan="lengkap"><span>PROGRAM SKD LENGKAP</span><b>Rp49.000</b><span>Paket 01–10, 680 soal unik, + ebook lengkap 311 halaman · akses sampai 21 Februari 2027</span></button>
+<button class="plan active" type="button" data-plan="lengkap"><span>PROGRAM SKD LENGKAP</span><b>Rp49.000</b><span>Paket 01–10, 680 soal unik, + ebook lengkap 311 halaman diunduh dari dashboard · akses sampai 21 Februari 2027</span></button>
+<button class="plan" type="button" data-plan="upgrade" id="plan-upgrade" style="display:none"><span>UPGRADE DASAR KE LENGKAP</span><b>Rp20.000</b><span>Khusus peserta Paket Dasar aktif. Selisih menuju Lengkap: Paket 06–10 + ebook 311 halaman diunduh dari dashboard.</span></button>
 </div>
 <ol class="steps">
 <li><b>Periksa nama merchant:</b> arthouse.</li>
 <li><b>Masukkan nominal persis:</b> <span id="step-amount">Rp49.000</span>. Jangan kurang, jangan lebih.</li>
 <li><b>Selesaikan pembayaran</b> memakai aplikasi bank atau e-wallet berlogo QRIS.</li>
 <li><b>Isi konfirmasi</b> memakai nama pengirim, kontak, dan waktu pembayaran.</li>
-<li><b>Tunggu verifikasi manual.</b> Link akses unik dikirim ke kontakmu, umumnya hari yang sama dan paling lambat 1×24 jam setelah konfirmasi. Klik link itu, lalu daftar atau masuk agar akses tertaut ke akun server dan bisa dipakai di perangkat lain. Akses tidak terbuka otomatis dari QRIS statis.</li>
+<li><b>Tunggu verifikasi.</b> Pesananmu tercatat dengan ID pesanan dan status menunggu verifikasi. Setelah pembayaran cocok, akses aktif di akunmu dan link akses unik dikirim ke kontakmu, umumnya hari yang sama dan paling lambat 1×24 jam setelah konfirmasi. Ebook Paket Lengkap diunduh dari dashboard setelah akses Lengkap aktif, bukan dikirim manual. Akses tidak terbuka otomatis dari QRIS statis.</li>
 </ol>
 <p class="note">Bayar dari HP yang sama: unduh gambar QRIS, buka aplikasi pembayaran, pilih scan dari galeri, lalu pilih gambar QRIS arthouse.</p>
 
@@ -392,9 +440,10 @@ button,a{touch-action:manipulation}
 <h2>Konfirmasi pembayaran</h2>
 <p>Data ini dipakai mencocokkan pembayaran QRIS dan mengirim akses paket. Salah nominal atau bayar ganda? Jangan bayar lagi, hubungi houseartbase@gmail.com dengan bukti bayar, dana dialihkan ke paket yang benar atau dikembalikan bila akses belum dibuka.</p>
 <form id="confirm-form">
+<label>Nama peserta<input id="buyer-name" autocomplete="name" placeholder="Nama peserta belajar" maxlength="60"></label>
 <label>Nama pengirim<input id="sender" autocomplete="name" placeholder="Nama pada aplikasi pembayaran" required minlength="2" maxlength="60"></label>
 <label>WhatsApp atau email<input id="contact" autocomplete="email" inputmode="email" placeholder="08xxxxxxxxxx atau nama@email.com" required maxlength="80"></label>
-<label>Paket<select id="plan-select"><option value="dasar">Program SKD Dasar · Rp29.000</option><option value="lengkap" selected>Program SKD Lengkap · Rp49.000</option></select></label>
+<label>Paket<select id="plan-select"><option value="dasar">Program SKD Dasar · Rp29.000</option><option value="lengkap" selected>Program SKD Lengkap · Rp49.000</option><option value="upgrade" id="opt-upgrade" hidden>Upgrade Dasar ke Lengkap · Rp20.000</option></select></label>
 <label>Waktu pembayaran<input id="paid-at" type="datetime-local" required></label>
 <div class="sheet" aria-label="Lembar konfirmasi">
 <h3>Lembar Konfirmasi</h3>
@@ -405,12 +454,41 @@ button,a{touch-action:manipulation}
 <dt>Kontak akses</dt><dd id="sum-contact" class="warn">belum diisi</dd>
 <dt>Waktu pembayaran</dt><dd id="sum-paid" class="warn">belum diisi</dd>
 </dl>
-<p class="note" style="margin:12px 0 0">Periksa lembar ini sebelum kirim. Link akses dikirim ke kontak di atas setelah pembayaran cocok dengan riwayat transaksi.</p>
+<p class="note" style="margin:12px 0 0">Periksa lembar ini sebelum kirim. Setelah terkirim kamu menerima invoice berisi ID pesanan. Simpan ID itu untuk cek status. Akses aktif setelah pembayaran cocok dengan riwayat transaksi, ebook Lengkap diunduh dari dashboard.</p>
 </div>
 <button class="btn red full" id="submit" type="submit">Kirim Konfirmasi Pembayaran</button>
 </form>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 </section>
+<div class="fx-card" id="invoice-card" style="display:none;margin-top:22px" aria-label="Invoice pesanan">
+<h2>Invoice pesanan</h2>
+<div id="invoice-body"></div>
+<p class="fx-note" style="margin-top:12px">Simpan ID pesanan ini. Status berubah setelah pembayaran QRIS arthouse cocok dengan riwayat transaksi, umumnya hari yang sama dan paling lambat 1×24 jam. Setelah akses Lengkap aktif, ebook 311 halaman diunduh dari <a href="/user"><b>dashboard peserta</b></a>.</p>
+<div class="fx-row"><a class="fx-btn" href="/user">Buka Dashboard</a><button class="fx-btn ghost" type="button" id="invoice-copy">Salin ID Pesanan</button></div>
+</div>
+<section class="panel" aria-label="Cek status pesanan" style="margin-top:22px">
+<h2>Cek status pesanan</h2>
+<p>Sudah kirim konfirmasi? Masukkan ID pesanan dari invoice dan kontak yang dipakai saat konfirmasi.</p>
+<form id="status-form">
+<label>ID pesanan<input id="status-id" autocomplete="off" placeholder="Contoh: ORD-2026-0001" maxlength="60" required></label>
+<label>WhatsApp atau email<input id="status-contact" autocomplete="email" placeholder="Kontak saat konfirmasi" maxlength="80" required></label>
+<button class="btn red full" type="submit" id="status-submit">Cek Status Pesanan</button>
+</form>
+<div class="msg" id="status-msg" role="status" aria-live="polite"></div>
+<div id="status-result"></div>
+</section>
+<section class="fx-card" style="margin-top:22px" aria-label="Merchant resmi dan kontak">
+<div class="fx-k">Merchant Resmi</div>
+<h2>arthouse, merchant pembayaran resmi Cendekia.art</h2>
+<p class="fx-note">Nama merchant yang muncul saat scan QRIS adalah <b>arthouse</b> dengan NMID ID1026548758345. Nama itu resmi untuk pembayaran Program SKD Cendekia.art, bukan pihak lain. Bila nama merchant di aplikasi pembayaranmu berbeda, berhenti dan hubungi kami dulu sebelum membayar.</p>
+<p class="fx-note" style="margin-top:10px">Kontak resmi: <a href="mailto:houseartbase@gmail.com"><b>houseartbase@gmail.com</b></a> untuk kendala pembayaran, salah nominal, atau bayar ganda. Sertakan ID pesanan dan bukti bayar.</p>
+<div class="fx-row">
+<a class="fx-btn ghost" href="https://x.com/cendekiaart" target="_blank" rel="noopener noreferrer">X @cendekiaart</a>
+<a class="fx-btn ghost" href="https://www.tiktok.com/@cendekiaedu" target="_blank" rel="noopener noreferrer">TikTok @cendekiaedu</a>
+<a class="fx-btn ghost" href="https://www.instagram.com/cendekiaapp/" target="_blank" rel="noopener noreferrer">Instagram @cendekiaapp</a>
+</div>
+</section>
+
 <footer class="pb-foot">
   <div class="pb-foot-inner">
     <div class="pb-foot-brand">
@@ -455,7 +533,30 @@ button,a{touch-action:manipulation}
 <nav aria-label="Panduan SKD" class="pb-foot-guides" style="position:static;z-index:auto;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-top:1px solid #3d3524;max-width:1120px;margin:22px auto 0;padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:2px 24px;box-sizing:border-box"><span style="grid-column:1/-1;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:#c9bfa3;margin-bottom:8px">PANDUAN SKD</span><a href="/tryout-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Tryout SKD CPNS</a><a href="/bank-soal-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Bank Soal SKD</a><a href="/soal-twk-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Soal TWK CPNS</a><a href="/soal-tiu-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Soal TIU CPNS</a><a href="/soal-tkp-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Soal TKP CPNS</a><a href="/passing-grade-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Passing Grade SKD</a><a href="/materi-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi SKD CPNS</a><a href="/latihan-soal-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Latihan Soal SKD</a><a href="/contoh-soal-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Contoh Soal SKD</a><a href="/cara-belajar-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Cara Belajar SKD</a><a href="/simulasi-cat-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Simulasi CAT SKD</a><a href="/ebook" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Ebook SKD</a><a href="/link-resmi" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Link Resmi CPNS</a><a href="/materi-twk-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi TWK CPNS</a><a href="/materi-tiu-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi TIU CPNS</a><a href="/materi-tkp-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi TKP CPNS</a><a href="/cara-menghitung-skor-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Cara Menghitung Skor SKD</a><a href="/jadwal-cpns-2026-2027" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Jadwal CPNS 2026/2027</a></nav></footer>
 </div>
 <script>
-var plans={dasar:{label:'Program SKD Dasar',amount:29000,text:'Rp29.000'},lengkap:{label:'Program SKD Lengkap',amount:49000,text:'Rp49.000'}};
+var plans={dasar:{label:'Program SKD Dasar',amount:29000,text:'Rp29.000'},lengkap:{label:'Program SKD Lengkap',amount:49000,text:'Rp49.000'},upgrade:{label:'Upgrade Dasar ke Lengkap',amount:20000,text:'Rp20.000'}};
+var API='https://skd45-api.houseartbase.workers.dev';
+function escHtml(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function statusLabel(st){var m={pending:'Menunggu verifikasi',waiting:'Menunggu verifikasi',unpaid:'Menunggu verifikasi',verified:'Terverifikasi, akses aktif',paid:'Terverifikasi, akses aktif',active:'Terverifikasi, akses aktif',approved:'Terverifikasi, akses aktif',rejected:'Ditolak, hubungi bantuan',cancelled:'Dibatalkan',expired:'Kedaluwarsa'};return m[String(st||'').toLowerCase()]||(st||'Menunggu verifikasi')}
+function statusClass(st){var v=String(st||'').toLowerCase();if(['verified','paid','active','approved'].indexOf(v)>=0)return'on';if(['rejected','cancelled','expired'].indexOf(v)>=0)return'bad';return'wait'}
+function rupiah(n){var v=Number(n);return isNaN(v)?String(n||''):('Rp'+v.toLocaleString('id-ID'))}
+function renderInvoice(order,fallbackNote){
+  var card=$('invoice-card'),body=$('invoice-body');if(!card||!body)return;
+  card.style.display='block';
+  var planLabel=(plans[order.plan]&&plans[order.plan].label)||order.plan||plans[current].label;
+  body.innerHTML='<span class="fx-badge '+statusClass(order.status)+'">'+escHtml(statusLabel(order.status))+'</span>'
+   +'<div class="fx-item" style="margin-top:12px"><dl>'
+   +'<dt>ID pesanan</dt><dd>'+escHtml(order.id||'belum terbit')+'</dd>'
+   +'<dt>Paket</dt><dd>'+escHtml(planLabel)+'</dd>'
+   +'<dt>Nominal</dt><dd>'+escHtml(rupiah(order.amount!=null?order.amount:plans[current].amount))+'</dd>'
+   +'<dt>Status</dt><dd>'+escHtml(statusLabel(order.status))+'</dd>'
+   +(order.created?'<dt>Dibuat</dt><dd>'+escHtml(fmtWaktu(order.created))+'</dd>':'')
+   +'<dt>Merchant</dt><dd>arthouse · NMID ID1026548758345</dd>'
+   +'</dl></div>'
+   +(fallbackNote?'<p class="fx-note" style="margin-top:12px">'+escHtml(fallbackNote)+'</p>':'<p class="fx-note" style="margin-top:12px">Instruksi: jangan bayar lagi. Tunggu verifikasi, lalu masuk akun di dashboard. Akses paket aktif di akunmu, ebook Lengkap diunduh dari dashboard setelah aktif.</p>');
+  var cp=$('invoice-copy');
+  if(cp){cp.disabled=!order.id;cp.onclick=async function(){try{await navigator.clipboard.writeText(String(order.id));cp.textContent='ID Tersalin'}catch(e){cp.textContent=String(order.id)}setTimeout(function(){cp.textContent='Salin ID Pesanan'},1800)}}
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+}
 var current='lengkap';
 var $=function(id){return document.getElementById(id)};
 function fmtWaktu(v){
@@ -500,7 +601,18 @@ $('plan-select').addEventListener('change',function(e){setPlan(e.target.value)})
 });
 $('paid-at').max=localNow();
 if(!$('paid-at').value)$('paid-at').value=localNow();
-setPlan(new URLSearchParams(location.search).get('paket')||'lengkap');
+(function(){
+  var access=localStorage.getItem('skd45-access')||'';
+  var u={};try{u=JSON.parse(localStorage.getItem('skd45-user')||'{}')}catch(e){}
+  if(u.level)access=u.level;
+  var want=new URLSearchParams(location.search).get('paket');
+  var showUpgrade=access==='dasar'||want==='upgrade';
+  if(showUpgrade){var b=$('plan-upgrade');if(b)b.style.display='';var o=$('opt-upgrade');if(o)o.hidden=false}
+  if(u.name&&$('buyer-name'))$('buyer-name').value=u.name;
+  if(u.contact&&$('contact'))$('contact').value=u.contact;
+  setPlan(want||'lengkap');
+  try{var lo=JSON.parse(localStorage.getItem('skd45-order-last')||'null');if(lo&&lo.id){renderInvoice(lo);var si=$('status-id');if(si)si.value=lo.id;var sc=$('status-contact');if(sc&&lo.contact)sc.value=lo.contact}}catch(e){}
+})();
 try{
   var last=JSON.parse(localStorage.getItem('skd45-konfirmasi')||'null');
   if(last&&last.at){
@@ -531,17 +643,45 @@ $('confirm-form').addEventListener('submit',async function(e){
   if(new Date(paidAt).getTime()>Date.now()+5*60*1000)return fail('Waktu pembayaran tidak boleh di masa depan. Periksa tanggal dan jamnya.','paid-at');
   btn.disabled=true;btn.textContent='Mengirim Konfirmasi...';
   msg.className='msg';msg.textContent='Mengirim konfirmasi...';
-  var detail='Konfirmasi QRIS arthouse | '+plans[current].label+' '+plans[current].text+' | pengirim '+sender+' | waktu '+paidAt;
+  var buyerName=($('buyer-name')?$('buyer-name').value.trim():'')||sender;
+  var ref='';try{ref=localStorage.getItem('skd45-ref')||''}catch(_){}
+  var payTime=new Date(paidAt).toISOString();
   var ctrl=('AbortController' in window)?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort()},15000):null;
+  var headers={'Content-Type':'application/json'};
+  try{var tok=localStorage.getItem('skd45-session');if(tok)headers.Authorization='Bearer '+tok;var ac=localStorage.getItem('skd45-access-code');if(ac)headers['X-Access-Code']=ac}catch(_){}
   try{
-    var r=await fetch('https://skd45-api.houseartbase.workers.dev/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contact:contact,plan:detail}),signal:ctrl?ctrl.signal:undefined});
-    var j={};try{j=await r.json()}catch(_){}
-    if(!r.ok)throw new Error(j.error||'Gagal mengirim, coba lagi.');
-    try{localStorage.setItem('skd45-konfirmasi',JSON.stringify({plan:plans[current].label+' '+plans[current].text,contact:contact,at:new Date().toISOString()}))}catch(_){}
-    msg.className='msg ok';
-    msg.textContent='Konfirmasi terkirim. '+plans[current].label+' '+plans[current].text+' atas nama '+sender+', waktu bayar '+fmtWaktu(paidAt)+'. Setelah pembayaran cocok dengan riwayat transaksi, link akses dikirim ke '+contact+'. Klik link itu di HP ini untuk membuka paket.';
-    btn.textContent='Konfirmasi Terkirim ✓';
+    var order=null;
+    try{
+      var r=await fetch(API+'/orders',{method:'POST',headers:headers,body:JSON.stringify({plan:current,name:buyerName,contact:contact,sender:sender,payTime:payTime,ref:ref||undefined}),signal:ctrl?ctrl.signal:undefined});
+      var j={};try{j=await r.json()}catch(_){}
+      if(r.ok&&j&&(j.order||j.id))order=j.order||j;
+      else if(r.status>=400&&r.status<500&&j&&j.error)throw new Error(j.error);
+    }catch(e1){
+      if(e1&&e1.name==='AbortError')throw e1;
+      if(e1&&e1.message&&!/fetch|network|load/i.test(e1.message))throw e1;
+    }
+    if(order){
+      order.contact=order.contact||contact;
+      try{localStorage.setItem('skd45-order-last',JSON.stringify(order));localStorage.setItem('skd45-konfirmasi',JSON.stringify({plan:plans[current].label+' '+plans[current].text,contact:contact,at:new Date().toISOString(),orderId:order.id}))}catch(_){}
+      msg.className='msg ok';
+      msg.textContent='Pesanan tercatat. ID pesanan '+(order.id||'')+', nominal '+rupiah(order.amount!=null?order.amount:plans[current].amount)+', status '+statusLabel(order.status)+'. Simpan invoice di bawah.';
+      renderInvoice(order);
+      var si=$('status-id');if(si&&order.id)si.value=order.id;
+      var sc=$('status-contact');if(sc)sc.value=contact;
+      btn.textContent='Konfirmasi Terkirim ✓';
+    }else{
+      /* jalur cadangan bila endpoint pesanan belum menjawab */
+      var detail='Konfirmasi QRIS arthouse | '+plans[current].label+' '+plans[current].text+' | pengirim '+sender+' | waktu '+paidAt+(ref?' | ref '+ref:'');
+      var r2=await fetch(API+'/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contact:contact,plan:detail}),signal:ctrl?ctrl.signal:undefined});
+      var j2={};try{j2=await r2.json()}catch(_){}
+      if(!r2.ok)throw new Error(j2.error||'Gagal mengirim, coba lagi.');
+      try{localStorage.setItem('skd45-konfirmasi',JSON.stringify({plan:plans[current].label+' '+plans[current].text,contact:contact,at:new Date().toISOString()}))}catch(_){}
+      msg.className='msg ok';
+      msg.textContent='Konfirmasi terkirim lewat jalur cadangan. '+plans[current].label+' '+plans[current].text+' atas nama '+sender+'. ID pesanan belum terbit dari server, verifikasi tetap berjalan manual dan akses dikirim ke '+contact+'.';
+      renderInvoice({plan:current,amount:plans[current].amount,status:'pending'},'Konfirmasi masuk lewat jalur cadangan, jadi ID pesanan belum terbit. Jangan bayar lagi. Bila akses belum aktif lewat 1×24 jam, email houseartbase@gmail.com dengan bukti bayar.');
+      btn.textContent='Konfirmasi Terkirim ✓';
+    }
   }catch(err){
     msg.className='msg err';
     msg.textContent=(err&&err.name==='AbortError')?'Koneksi lambat, konfirmasi belum terkirim. Periksa internet lalu kirim ulang.':((err&&err.message)||'Gagal mengirim, coba lagi.');
@@ -549,6 +689,35 @@ $('confirm-form').addEventListener('submit',async function(e){
   }
   if(timer)clearTimeout(timer);
 });
+$('status-form').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var id=$('status-id').value.trim(),contact=$('status-contact').value.trim();
+  var msg=$('status-msg'),btn=$('status-submit'),box=$('status-result');
+  if(!id||!validContact(contact)){msg.className='msg err';msg.textContent='Isi ID pesanan dan kontak yang valid, sama seperti saat konfirmasi.';return}
+  btn.disabled=true;btn.textContent='Memeriksa...';msg.className='msg';msg.textContent='Memeriksa status pesanan...';box.innerHTML='';
+  try{
+    var headers={};try{var tok=localStorage.getItem('skd45-session');if(tok)headers.Authorization='Bearer '+tok}catch(_){}
+    var r=await fetch(API+'/orders/mine?id='+encodeURIComponent(id)+'&contact='+encodeURIComponent(contact),{headers:headers});
+    var j={};try{j=await r.json()}catch(_){}
+    if(!r.ok)throw new Error((j&&j.error)||'Pesanan tidak ditemukan untuk ID dan kontak itu.');
+    var order=j.order||(Array.isArray(j.orders)?j.orders[0]:null)||j;
+    if(!order||(!order.id&&!order.status))throw new Error('Pesanan tidak ditemukan untuk ID dan kontak itu.');
+    msg.className='msg ok';msg.textContent='Status pesanan '+(order.id||id)+': '+statusLabel(order.status)+'.';
+    box.innerHTML='<div class="fx-item" style="margin-top:14px"><span class="fx-badge '+statusClass(order.status)+'">'+escHtml(statusLabel(order.status))+'</span><dl>'
+      +'<dt>ID pesanan</dt><dd>'+escHtml(order.id||id)+'</dd>'
+      +'<dt>Paket</dt><dd>'+escHtml((plans[order.plan]&&plans[order.plan].label)||order.plan||'-')+'</dd>'
+      +'<dt>Nominal</dt><dd>'+escHtml(rupiah(order.amount))+'</dd>'
+      +'<dt>Status</dt><dd>'+escHtml(statusLabel(order.status))+'</dd>'
+      +(order.created?'<dt>Dibuat</dt><dd>'+escHtml(fmtWaktu(order.created))+'</dd>':'')
+      +'</dl><p class="fx-note" style="margin-top:10px">Setelah terverifikasi, akses aktif di akunmu dan ebook Lengkap diunduh dari dashboard. Kendala? Email houseartbase@gmail.com dengan ID pesanan ini.</p></div>';
+    try{localStorage.setItem('skd45-order-last',JSON.stringify(Object.assign({},order,{contact:contact})))}catch(_){}
+  }catch(err){
+    msg.className='msg err';msg.textContent=(err&&err.message)||'Gagal memeriksa status. Coba lagi sebentar.';
+  }
+  btn.disabled=false;btn.textContent='Cek Status Pesanan';
+});
 </script>
 <script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=1" defer></script>
-</body></html>
+<script>/* tangkap kode mitra ?ref= sekali per sesi, simpan untuk daftar dan bayar */
+(function(){try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9_-]{3,40}$/.test(r)){localStorage.setItem('skd45-ref',r);localStorage.setItem('skd45-ref-at',new Date().toISOString());var k='skd45-ref-clicked-'+r;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');fetch('https://skd45-api.houseartbase.workers.dev/referral/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:r}),keepalive:true}).catch(function(){})}}}catch(e){}})();
+</script></body></html>

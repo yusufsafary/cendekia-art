@@ -4,7 +4,7 @@ const API='https://skd45-api.houseartbase.workers.dev';
 const sessionToken=()=>localStorage.getItem('skd45-session')||'';
 const accessCode=()=>localStorage.getItem('skd45-access-code')||'';
 function authHeaders(extra={}){const h={...extra};const t=sessionToken();if(t)h.Authorization='Bearer '+t;const c=accessCode();if(c)h['X-Access-Code']=c;return h}
-async function apiFetch(path,opts={}){const r=await fetch(API+path,{...opts,headers:authHeaders(opts.headers||{})});let d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}
+async function apiFetch(path,opts={}){const{timeout=12000,...rest}=opts;const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeout);try{const r=await fetch(API+path,{...rest,signal:ctrl.signal,headers:authHeaders(rest.headers||{})});let d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d}}finally{clearTimeout(timer)}}
 let syncT=null,lastSyncHash='';
 function collectProgress(){
  const out={};
@@ -66,28 +66,32 @@ function recordRoadmapActivity(kind,data){
 const target=new Date('2027-02-02T00:00:00+07:00');
 const sisaHariSKD=()=>Math.max(0,Math.floor((target-Date.now())/864e5));
 /* ===== CAT engine 110 soal: soal dari server, tanpa kunci jawaban ===== */
-let QS=[],REVIEW=null,pkgLoaded=false,pkgLoading=false;
+let QS=[],REVIEW=null,pkgLoaded=false,pkgLoading=false,pkgLoadPromise=null,pkgLoadError=false;
+function cachedPackage(n){try{const c=JSON.parse(localStorage.getItem('skd45-qs-'+n)||'null');return Array.isArray(c)&&c.length===110?c:null}catch(e){return null}}
 async function loadPackage(n){
- if(lockedPkg(n)){QS=[];REVIEW=null;pkgLoaded=false;return false}
- if(pkgLoading)return false;
+ if(lockedPkg(n)){QS=[];REVIEW=null;pkgLoaded=false;pkgLoadError=false;return false}
+ if(pkgLoading&&pkgLoadPromise)return pkgLoadPromise;
+ const cached=cachedPackage(n);
+ if(cached){QS=cached;pkgLoaded=true;pkgLoadError=false}
  pkgLoading=true;
- try{
-  const{ok,status,d}=await apiFetch('/questions/package?n='+n);
-  if(ok&&d&&Array.isArray(d.questions)&&d.questions.length===110){
-   QS=d.questions;pkgLoaded=true;
-   try{localStorage.setItem('skd45-qs-'+n,JSON.stringify(QS))}catch(e){}
-  }else if(status===403){
-   QS=[];pkgLoaded=false;toast('Paket '+n+' terkunci di server. Bayar '+(n<=5?'Paket Dasar Rp29rb':'Paket Lengkap Rp49rb')+' untuk membuka.');
-  }else{throw new Error('server')}
- }catch(e){
-  try{const cached=JSON.parse(localStorage.getItem('skd45-qs-'+n)||'null');
-   if(Array.isArray(cached)&&cached.length===110){QS=cached;pkgLoaded=true;toast('Koneksi bermasalah. Soal paket ini memakai salinan terakhir di perangkat.')}
-   else{pkgLoaded=false;toast('Soal belum bisa dimuat dari server. Periksa koneksi lalu coba lagi.')}
-  }catch(e2){pkgLoaded=false}
- }
- pkgLoading=false;
- try{REVIEW=JSON.parse(localStorage.getItem('skd45-review-'+n)||'null')}catch(e){REVIEW=null}
- return pkgLoaded;
+ pkgLoadPromise=(async()=>{
+  try{
+   const{ok,status,d}=await apiFetch('/questions/package?n='+n,{timeout:10000});
+   if(ok&&d&&Array.isArray(d.questions)&&d.questions.length===110){
+    QS=d.questions;pkgLoaded=true;pkgLoadError=false;
+    try{localStorage.setItem('skd45-qs-'+n,JSON.stringify(QS))}catch(e){}
+   }else if(status===403){
+    QS=[];pkgLoaded=false;pkgLoadError=false;toast('Paket '+n+' terkunci di server. Bayar '+(n<=5?'Paket Dasar Rp29rb':'Paket Lengkap Rp49rb')+' untuk membuka.');
+   }else{throw new Error('server')}
+  }catch(e){
+   if(cached){QS=cached;pkgLoaded=true;pkgLoadError=false}
+   else{pkgLoaded=false;pkgLoadError=true;toast('Soal belum bisa dimuat. Periksa koneksi lalu klik Coba Muat Lagi.')}
+  }
+  pkgLoading=false;pkgLoadPromise=null;
+  try{REVIEW=JSON.parse(localStorage.getItem('skd45-review-'+n)||'null')}catch(e){REVIEW=null}
+  return pkgLoaded;
+ })();
+ return pkgLoadPromise;
 }
 const accessParam=new URLSearchParams(location.search).get('akses');
 try{const accessToast=sessionStorage.getItem('skd45-access-toast');if(accessToast){sessionStorage.removeItem('skd45-access-toast');setTimeout(()=>toast(accessToast),350)}}catch(e){}
@@ -242,7 +246,7 @@ async function finish(auto){
   try{localStorage.setItem('skd45-review-'+pkg,JSON.stringify(REVIEW));
    localStorage.setItem('skd45-result-'+pkg,JSON.stringify({...d.score,topics:d.topics,answered:d.answered,at:new Date().toISOString()}))}catch(e){}
   scheduleSync();
-  submitting=false;renderQ();showResult(auto);
+  submitting=false;renderQ();showResult(auto);if(window.cendekiaNotifyDone)window.cendekiaNotifyDone(pkg,scoreAll());
  }catch(e){
   submitting=false;
   toast('Skor belum bisa dihitung server. Jawabanmu tersimpan, periksa koneksi lalu klik Selesai lagi.');
@@ -290,8 +294,12 @@ function showStart(){const sp=$('#start-panel'),ex=$('#exam-ui');if(!sp||!ex)ret
  const rb2=$('#reset-btn');if(rb2)rb2.style.display=Object.keys(answers).length?'block':'none';
  const answered=Object.keys(answers).length;
  $('#timer').textContent=fmtTime(secs);
- if(!lockedPkg(pkg)&&!pkgLoaded){$('#start-title').textContent='Memuat soal dari server...';
-  $('#start-desc').textContent='Soal paket ini diambil dari server Cendekia.art. Tunggu sebentar, atau periksa koneksi bila lama.';
+ if(!lockedPkg(pkg)&&!pkgLoaded){
+  if(pkgLoadError&&!pkgLoading){$('#start-title').textContent='Soal belum termuat';
+   $('#start-desc').textContent='Koneksi ke server soal terputus atau terlalu lama. Jawaban dan progresmu aman. Klik tombol di bawah untuk mencoba lagi.';
+   $('#start-btn').textContent='Coba Muat Lagi →';return}
+  $('#start-title').textContent='Memuat soal dari server...';
+  $('#start-desc').textContent='Soal paket ini diambil dari server Cendekia.art. Bila lebih dari 10 detik, tombol coba lagi akan muncul.';
   $('#start-btn').textContent='Memuat...';return}
  if(lockedPkg(pkg)){$('#start-title').textContent='Paket '+String(pkg).padStart(2,'0')+' terkunci';
   $('#start-desc').textContent='Paket 01 gratis untuk semua. Paket ini terbuka setelah bayar '+(pkg<=5?'Program SKD Dasar Rp29.000':'Program SKD Lengkap Rp49.000')+' memakai QRIS, kirim konfirmasi, lalu klik link akses yang dikirim ke kontakmu.';
@@ -1107,6 +1115,7 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
 
 /* init server: akses, akun, sinkron progres, lalu muat paket */
 (async function initServer(){
+ const earlyLoad=!lockedPkg(pkg)?loadPackage(pkg).then(()=>{showStart();renderQ()}):Promise.resolve(false);
  await applyAccessParam();
  if(sessionToken()){
   try{
@@ -1127,8 +1136,161 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
  }
  if(pkgSel){[...pkgSel.options].forEach(o=>{const n=+o.value;o.textContent='Paket '+String(n).padStart(2,'0')+' · 110 soal'+(lockedPkg(n)?' · 🔒 '+(n<=5?'Dasar Rp29rb':'Lengkap Rp49rb'):' · terbuka')})}
  loadState(pkg);
- if(!lockedPkg(pkg))await loadPackage(pkg);
+ if(!lockedPkg(pkg)){await earlyLoad;if(!pkgLoaded)await loadPackage(pkg)}
  showStart();renderQ();
  if(location.search.includes('mulai=1'))startExam();
  if(finished&&!REVIEW&&Object.keys(answers).length)toast('Paket ini selesai tapi skor belum dihitung server. Klik Selesai untuk mengirim jawaban.');
+})();
+
+/* ===== fitur v49: mitra, mode gelap, cari panduan, mode acak, bank salah, notifikasi ===== */
+(function(){
+ /* kode mitra ?ref= tersimpan, klik tercatat sekali per sesi */
+ try{
+  const ref=new URLSearchParams(location.search).get('ref');
+  if(ref&&/^[A-Za-z0-9_-]{3,40}$/.test(ref)){
+   localStorage.setItem('skd45-ref',ref);
+   localStorage.setItem('skd45-ref-at',new Date().toISOString());
+   const k='skd45-ref-clicked-'+ref;
+   if(!sessionStorage.getItem(k)){
+    sessionStorage.setItem(k,'1');
+    fetch(API+'/referral/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:ref}),keepalive:true}).catch(()=>{});
+   }
+  }
+ }catch(e){}
+
+ /* mode gelap persisten */
+ function paintTheme(){
+  const dark=document.documentElement.classList.contains('dark');
+  $$('[data-dark-toggle]').forEach(b=>{b.textContent=dark?'Mode Terang':'Mode Gelap';b.setAttribute('aria-pressed',dark?'true':'false')});
+ }
+ $$('[data-dark-toggle]').forEach(b=>b.addEventListener('click',()=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  try{localStorage.setItem('skd45-theme',dark?'gelap':'terang')}catch(e){}
+  paintTheme();
+  toast(dark?'Mode gelap aktif. Pilihan tersimpan di perangkat ini.':'Mode terang aktif. Pilihan tersimpan di perangkat ini.');
+ }));
+ paintTheme();
+
+ /* pencarian materi dan panduan */
+ const GUIDES=[
+  ['Tryout SKD CPNS','/tryout-skd-cpns','tryout simulasi cat latihan ujian'],
+  ['Bank Soal SKD','/bank-soal-skd','bank soal 680 twk tiu tkp'],
+  ['Soal TWK CPNS','/soal-twk-cpns','twk pancasila uud nkri bhinneka bela negara bahasa'],
+  ['Soal TIU CPNS','/soal-tiu-cpns','tiu numerik verbal deret silogisme figural logika'],
+  ['Soal TKP CPNS','/soal-tkp-cpns','tkp pelayanan profesionalisme jejaring sosial budaya'],
+  ['Passing Grade SKD','/passing-grade-skd','passing grade ambang 65 80 166 skor lulus'],
+  ['Materi SKD CPNS','/materi-skd-cpns','materi lengkap kisi kisi twk tiu tkp'],
+  ['Latihan Soal SKD','/latihan-soal-skd-cpns','latihan soal drill harian kilat'],
+  ['Contoh Soal SKD','/contoh-soal-skd-cpns','contoh soal pembahasan pola'],
+  ['Cara Belajar SKD','/cara-belajar-skd-cpns','cara belajar peta belajar rencana misi harian'],
+  ['Simulasi CAT SKD','/simulasi-cat-skd','simulasi cat format 110 soal 100 menit ritme'],
+  ['Materi TWK CPNS','/materi-twk-cpns','materi twk pancasila pilar negara sejarah'],
+  ['Materi TIU CPNS','/materi-tiu-cpns','materi tiu numerik verbal analitis figural'],
+  ['Materi TKP CPNS','/materi-tkp-cpns','materi tkp aspek jawaban nilai lima'],
+  ['Cara Menghitung Skor SKD','/cara-menghitung-skor-skd','menghitung skor total 550 ambang'],
+  ['Jadwal CPNS 2026/2027','/jadwal-cpns-2026-2027','jadwal pendaftaran sscasn bkn tanggal'],
+  ['Ebook SKD Lengkap','/ebook','ebook 311 halaman pdf lengkap'],
+  ['Link Resmi CPNS','/link-resmi','link resmi sscasn bkn formasi helpdesk'],
+  ['Pusat Bantuan','/bantuan','bantuan akun pembayaran ebook mentor']
+ ];
+ const searchInput=$('#guide-search'),searchBox=$('#guide-results');
+ function renderGuides(q){
+  if(!searchBox)return;
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits=words.length?GUIDES.filter(g=>words.every(w=>(g[0]+' '+g[2]).toLowerCase().includes(w))):GUIDES.slice(0,6);
+  searchBox.innerHTML=hits.length
+   ?hits.map(g=>'<div class="fx-item"><a href="'+g[1]+'" style="font-weight:800;text-decoration:none;color:inherit">'+g[0]+' →</a><div class="fx-note">cendekia.art'+g[1]+'</div></div>').join('')
+   :'<p class="fx-note">Tidak ada panduan cocok untuk kata kunci itu. Coba kata lebih umum, misalnya TWK, skor, atau jadwal.</p>';
+ }
+ if(searchInput){renderGuides('');searchInput.addEventListener('input',()=>renderGuides(searchInput.value.trim()))}
+
+ /* mode acak: 10 soal campuran dari pool server */
+ let rQs=[],rIdx=0,rRight=0,rAnswered=false;
+ async function startRandom(){
+  const status=$('#random-status'),qEl=$('#random-q'),opts=$('#random-opts'),ex=$('#random-explain');
+  if(!status||!qEl)return;
+  status.textContent='Memuat soal acak dari server...';qEl.textContent='';opts.innerHTML='';ex.textContent='';
+  try{
+   const seed='acak-'+Date.now()+'-'+Math.floor(Math.random()*1000000);
+   const{ok,d}=await apiFetch('/questions/pool?sub=ALL&seed='+encodeURIComponent(seed));
+   if(!ok||!d||!Array.isArray(d.questions)||!d.questions.length)throw new Error('pool');
+   rQs=d.questions.slice().sort(()=>Math.random()-.5).slice(0,10);
+   rIdx=0;rRight=0;
+   document.getElementById('random-card')?.scrollIntoView({behavior:'smooth',block:'start'});
+   renderRandom();
+  }catch(e){
+   status.textContent='Soal acak belum bisa dimuat dari server. Periksa koneksi lalu coba lagi.';
+  }
+ }
+ function renderRandom(){
+  const q=rQs[rIdx];if(!q)return;
+  rAnswered=false;
+  $('#random-status').textContent='Mode Acak · soal '+(rIdx+1)+' / '+rQs.length+' · benar '+rRight+' · '+q.sub+' · '+q.topic;
+  $('#random-q').textContent=q.q;
+  $('#random-explain').innerHTML='';
+  const box=$('#random-opts');box.innerHTML='';
+  q.options.forEach((o,i)=>{
+   const b=document.createElement('button');b.type='button';b.textContent='ABCDE'[i]+'. '+o;
+   b.onclick=()=>{
+    if(rAnswered)return;rAnswered=true;
+    const right=i===q.answer;if(right)rRight++;
+    [...box.children].forEach((c,j)=>{c.disabled=true;if(j===q.answer)c.classList.add('good')});
+    if(!right)b.classList.add('bad');
+    const last=rIdx>=rQs.length-1;
+    $('#random-status').textContent='Mode Acak · soal '+(rIdx+1)+' / '+rQs.length+' · benar '+rRight+' / '+(rIdx+1);
+    $('#random-explain').innerHTML='<b>'+(right?'Benar.':'Belum tepat.')+' Pembahasan:</b> '+q.explain
+     +(last?'<br><b>Selesai: benar '+rRight+' dari '+rQs.length+'.</b> Lanjut simulasi penuh untuk skor CAT asli.'
+           :' <button id="random-next" class="fx-btn" type="button" style="margin-left:8px">Soal Berikutnya</button>');
+    const n=$('#random-next');if(n)n.onclick=()=>{rIdx++;renderRandom()};
+    if(last)recordRoadmapActivity('kilat',{right:rRight});
+   };
+   box.appendChild(b);
+  });
+ }
+ $('#random-start')?.addEventListener('click',startRandom);
+ $('#random-mode')?.addEventListener('click',startRandom);
+
+ /* hitungan bank salah dan ragu dari review tersimpan */
+ function bankCount(){
+  let salah=0,ragu=0,tkp=0;
+  for(let n=1;n<=10;n++){
+   try{
+    const prog=JSON.parse(localStorage.getItem('skd45-progress-'+n)||'null');
+    const rev=JSON.parse(localStorage.getItem('skd45-review-'+n)||'null');
+    const qs=JSON.parse(localStorage.getItem('skd45-qs-'+n)||'null');
+    if(!prog||!prog.finished||!Array.isArray(rev))continue;
+    const flags=new Set(prog.flags||[]);
+    rev.forEach((rv,i)=>{
+     const a=prog.answers?prog.answers[i]:undefined;
+     const sub=qs&&qs[i]?qs[i].sub:'';
+     if(flags.has(i))ragu++;
+     else if(sub==='TKP'&&a!==undefined&&rv&&rv.scores&&rv.scores[a]<=2)tkp++;
+     else if(a!==undefined&&sub!=='TKP'&&rv&&a!==rv.answer)salah++;
+    });
+   }catch(e){}
+  }
+  return{salah,ragu,tkp,total:salah+ragu+tkp};
+ }
+ function paintBank(){
+  const note=$('#bank-salah-note'),btn=$('#bank-salah-btn');
+  if(!note)return;
+  const c=bankCount();
+  if(c.total>0){
+   note.textContent='Terkumpul '+c.total+' soal untuk diulang: '+c.salah+' salah, '+c.ragu+' ragu, '+c.tkp+' TKP skor rendah. Jadwal ulangan 1, 3, dan 7 hari ada di dashboard.';
+   if(btn)btn.textContent='Bank Salah dan Ragu ('+c.total+')';
+  }
+ }
+ paintBank();
+ setInterval(()=>{if(!document.hidden)paintBank()},8000);
+
+ /* notifikasi selesai paket, hanya bila izin browser sudah diberikan */
+ window.cendekiaNotifyDone=function(p,s){
+  try{
+   if(!('Notification' in window)||Notification.permission!=='granted')return;
+   const body='Paket '+String(p).padStart(2,'0')+' selesai. Skor '+s.total+'/550 (TWK '+s.twk+', TIU '+s.tiu+', TKP '+s.tkp+'). Pembahasan terbuka di Cendekia.art.';
+   if(navigator.serviceWorker&&navigator.serviceWorker.ready){
+    navigator.serviceWorker.ready.then(reg=>reg.showNotification('Simulasi selesai',{body,icon:'/assets/icon-192.png?v=4',tag:'skd-selesai-'+p})).catch(()=>{try{new Notification('Simulasi selesai',{body})}catch(e){}});
+   }else{new Notification('Simulasi selesai',{body})}
+  }catch(e){}
+ };
 })();

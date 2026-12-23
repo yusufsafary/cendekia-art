@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Cendekia.art</title>
+<meta name="description" content="Panel admin Cendekia.art: pesanan, pengguna, traffic, referral, dan moderasi testimoni.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17130c">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=4"><link rel="apple-touch-icon" href="/assets/icon-192.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,900&family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}body{font-family:Archivo,system-ui,sans-serif;background:#f3efe4;color:#17130c;background-image:linear-gradient(rgba(23,19,12,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(23,19,12,.045) 1px,transparent 1px);background-size:44px 44px;margin:0;line-height:1.6}
+a{color:inherit}:focus-visible{outline:3px solid #a61c14;outline-offset:2px}
+.site-nav{position:sticky;top:0;z-index:60;background:rgba(243,239,228,.96);backdrop-filter:blur(12px);border-bottom:2px solid #17130c}
+.site-nav-inner{max-width:1180px;margin:0 auto;padding:0 22px;min-height:68px;display:flex;align-items:center;gap:22px}
+.site-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}.site-logo img{width:42px;height:42px;display:block}
+.site-logo-text{font-family:Fraunces,serif;font-weight:900;font-size:23px;line-height:1;letter-spacing:-.02em;white-space:nowrap}.site-logo-text em{font-style:italic;color:#a61c14}
+.logo-tld{font-family:'IBM Plex Mono',monospace;font-size:.5em;font-weight:700;color:#a61c14;vertical-align:.16em}
+.site-logo-sub{display:flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.21em;color:#6d6350;margin-top:4px}.site-logo-sub::before{content:"";width:15px;height:2px;background:#a61c14}
+.nav-links{display:flex;gap:4px;margin-left:auto}.nav-links a{padding:10px 12px;font-size:14px;font-weight:700;color:#453c2c;text-decoration:none;white-space:nowrap}.nav-links a:hover{color:#a61c14}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.16em;color:#a61c14}
+h1{font-family:Fraunces,serif;font-size:clamp(38px,6vw,60px);font-weight:900;line-height:1.03;margin:10px 0}h1 em{font-style:italic;color:#a61c14}
+.lead{color:#453c2c;max-width:680px;font-size:17px;margin:0}
+.card{background:#fbf8ef;border:2px solid #17130c;padding:26px;box-shadow:8px 8px 0 rgba(23,19,12,.14);min-width:0}
+.card.dark{background:#17130c;color:#f3efe4;box-shadow:8px 8px 0 #c9a227}.card.dark p{color:#d8cfb8}
+h2{font-family:Fraunces,serif;font-size:clamp(26px,4vw,34px);font-weight:900;line-height:1.12;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+label{display:block;font-weight:800;font-size:13px;margin:16px 0 7px}
+input,select,textarea{width:100%;min-width:0;padding:14px;border:2px solid #17130c;background:#fff;font:inherit;font-weight:700;border-radius:0;color:#17130c}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 22px;border:2px solid #a61c14;background:#a61c14;color:#fff;font:inherit;font-weight:900;cursor:pointer;text-decoration:none;text-align:center}
+.btn.ink{background:#17130c;border-color:#17130c;box-shadow:4px 4px 0 #a61c14}
+.btn.ghost{background:transparent;color:#17130c;border-color:#17130c;box-shadow:none}
+.btn.small{min-height:44px;padding:9px 16px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:wait}
+.msg{font-weight:800;min-height:26px;margin-top:12px}.msg.err{color:#a61c14}.msg.ok{color:#186048}
+.note{font-size:13px;color:#6d6350}.card.dark .note{color:#b9ae8f}
+.login-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px;align-items:start;margin-top:30px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.stat{background:#fbf8ef;border:2px solid #17130c;padding:20px;box-shadow:6px 6px 0 rgba(23,19,12,.14);min-width:0}
+.stat b{display:block;font-family:Fraunces,serif;font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.05;overflow-wrap:anywhere}
+.stat span{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#a61c14;margin-top:8px;text-transform:uppercase}
+.stat.gold{box-shadow:6px 6px 0 #c9a227}.stat.red{box-shadow:6px 6px 0 #a61c14}
+section.block{margin-top:44px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:190px;border-bottom:3px solid #17130c;padding-top:18px;margin-top:10px}
+.bar-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bar{background:linear-gradient(180deg,#c2922e,#a61c14);border:1.5px solid #17130c;border-bottom:0;min-height:2px;width:100%}
+.bar:hover{background:#a61c14}
+.chart-labels{display:flex;gap:3px;margin-top:8px}
+.chart-labels span{flex:1 1 0;min-width:0;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:#6d6350;text-align:center;overflow:hidden;white-space:nowrap}
+.list{display:grid;gap:14px;margin-top:18px}
+.row{background:#fbf8ef;border:2px solid #17130c;padding:20px;min-width:0}
+.row-head{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.row p{margin:6px 0;color:#453c2c;overflow-wrap:anywhere}
+.meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;color:#6d6350;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:4px 10px;border:1.5px solid #17130c;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#ece5d3;white-space:nowrap}
+.badge.pending{background:#f6e3ae}.badge.approved,.badge.paid,.badge.active{background:#d9ecdd}.badge.rejected,.badge.cancelled{background:#f3d2cd}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.row-actions input{flex:1 1 200px;width:auto;padding:11px}
+.empty{border:2px dashed #b9ae8f;padding:26px;text-align:center;color:#6d6350;font-weight:700;margin-top:18px;background:rgba(251,248,239,.6)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+footer{border-top:3px double #b9ae8f;margin-top:56px;padding-top:22px;font-size:13px;color:#6d6350}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-weight:800}.foot-links a{color:#a61c14;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:860px){.login-grid,.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-links a{padding:10px 7px;font-size:13px}}
+@media(max-width:560px){.wrap{padding:26px 16px 72px}.card{padding:21px}.site-nav-inner{padding:0 16px;gap:12px}.site-logo-sub{display:none}.site-logo-text{font-size:19px}.site-logo img{width:38px;height:38px}.nav-links a.hide-sm{display:none}.chart{height:150px;gap:2px}.chart-labels{gap:2px}.row{padding:17px}.row-actions .btn{flex:1 1 auto}}
+@media(max-width:380px){.stats{gap:11px}.stat{padding:15px}.site-logo-text{font-size:17.5px}}
+</style></head><body>
+<header class="site-nav"><div class="site-nav-inner">
+<a class="site-logo" href="/" aria-label="Cendekia.art beranda"><img src="/assets/logo.svg?v=4" width="42" height="42" alt=""><span><span class="site-logo-text">Cen<em>dekia</em><span class="logo-tld">.art</span></span><span class="site-logo-sub">AKADEMI PRIMA</span></span></a>
+<nav class="nav-links" aria-label="Navigasi admin"><a class="hide-sm" href="/">Beranda</a><a class="hide-sm" href="/materi">Materi</a><a href="/bantuan">Bantuan</a></nav>
+</div></header>
+<main class="wrap">
+<p class="kicker">PANEL ADMIN · AKSES TERBATAS</p>
+<h1>Ruang kendali <em>Cendekia.art</em></h1>
+<p class="lead">Pesanan, pengguna, traffic 30 hari, referral dan komisi, serta moderasi testimoni dalam satu layar. Kunci admin hanya disimpan di sessionStorage tab ini dan hilang saat tab ditutup.</p>
+
+<div id="login-box" class="login-grid">
+<form class="card" id="login-form">
+<h2>Masuk admin</h2>
+<p class="note">Masukkan kunci admin untuk memuat data dari server. Kunci tidak ditulis ke localStorage dan tidak dikirim ke pihak lain.</p>
+<label for="admin-key">Kunci admin</label>
+<input id="admin-key" type="password" autocomplete="current-password" required placeholder="Kunci admin">
+<button class="btn ink" type="submit" id="login-btn" style="width:100%;margin-top:20px">Muat dashboard</button>
+<p class="msg" id="login-msg" role="status" aria-live="polite"></p>
+</form>
+<aside class="card dark">
+<h2>Yang bisa dikerjakan</h2>
+<p>Setujui atau tolak pesanan setelah pembayaran QRIS cocok dengan riwayat transaksi. Penolakan wajib disertai alasan agar peserta tahu langkah berikutnya.</p>
+<p>Testimoni peserta baru tampil di halaman publik setelah disetujui di sini.</p>
+<p class="note">Halaman ini noindex dan tidak ditautkan dari navigasi publik.</p>
+</aside>
+</div>
+
+<div id="dashboard" hidden>
+<div class="toolbar">
+<button class="btn small" type="button" id="refresh-btn">Muat ulang data</button>
+<button class="btn small ghost" type="button" id="logout-btn">Keluar</button>
+<span class="meta" id="loaded-at"></span>
+</div>
+<p class="msg" id="dash-msg" role="status" aria-live="polite"></p>
+
+<div class="stats" id="stats-grid" aria-label="Statistik ringkas"></div>
+
+<section class="block card" aria-labelledby="traffic-title">
+<p class="kicker">TRAFFIC</p>
+<h2 id="traffic-title">Kunjungan 30 hari</h2>
+<p class="note" id="traffic-note">Grafik batang harian dari data traffic first-party.</p>
+<div class="chart" id="traffic-chart" role="img" aria-label="Grafik batang kunjungan harian 30 hari"></div>
+<div class="chart-labels" id="traffic-labels" aria-hidden="true"></div>
+</section>
+
+<section class="block" aria-labelledby="orders-title">
+<p class="kicker">PESANAN</p>
+<h2 id="orders-title">Pesanan masuk</h2>
+<p class="note">Setujui hanya setelah nominal QRIS cocok. Alasan penolakan dikirim bersama keputusan.</p>
+<div class="list" id="orders-list"></div>
+</section>
+
+<div class="grid2" style="margin-top:44px">
+<section aria-labelledby="users-title">
+<p class="kicker">PENGGUNA</p>
+<h2 id="users-title">Pengguna ringkas</h2>
+<div class="list" id="users-list"></div>
+</section>
+<section aria-labelledby="referrals-title">
+<p class="kicker">REFERRAL</p>
+<h2 id="referrals-title">Referral dan komisi</h2>
+<div class="list" id="referrals-list"></div>
+</section>
+</div>
+
+<section class="block" aria-labelledby="testimonials-title">
+<p class="kicker">MODERASI</p>
+<h2 id="testimonials-title">Testimoni peserta</h2>
+<p class="note">Testimoni tampil di halaman publik setelah disetujui. Periksa isi sebelum menyetujui.</p>
+<div class="list" id="testimonials-list"></div>
+</section>
+</div>
+
+<footer>
+<nav class="foot-links" aria-label="Tautan bawah"><a href="/">Beranda</a><a href="/materi">Materi</a><a href="/program">Program</a><a href="/mitra">Mitra</a><a href="/bantuan">Bantuan</a><a href="/about">Tentang</a><a href="/privacy">Privasi</a><a href="/terms">Ketentuan</a><a href="/disclaimer">Disclaimer</a><a href="/link-resmi">Link Resmi</a></nav>
+<p>Cendekia.art · Akademi Prima. Bukan afiliasi BKN atau SSCASN. Soal latihan disusun mengikuti kisi-kisi SKD, bukan bocoran.</p>
+</footer>
+</main>
+<script>
+(function(){
+'use strict';
+var API='https://skd45-api.houseartbase.workers.dev';
+var KEY_NAME='cendekia-admin-key';
+function $(id){return document.getElementById(id)}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pick(o,names){if(!o||typeof o!=='object')return '';for(var i=0;i<names.length;i++){var v=o[names[i]];if(v!==undefined&&v!==null&&v!=='')return v}return ''}
+function asArray(v){if(Array.isArray(v))return v;if(v&&typeof v==='object'){var ks=['items','data','list','rows'];for(var i=0;i<ks.length;i++)if(Array.isArray(v[ks[i]]))return v[ks[i]]}return []}
+function rupiah(v){var n=Number(v);if(!isFinite(n))return esc(v);return 'Rp'+n.toLocaleString('id-ID')}
+function fmtDate(v){if(!v)return '';var d=new Date(v);if(isNaN(d.getTime()))return String(v);return d.toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function getKey(){try{return sessionStorage.getItem(KEY_NAME)||''}catch(e){return ''}}
+function setKey(k){try{if(k)sessionStorage.setItem(KEY_NAME,k);else sessionStorage.removeItem(KEY_NAME)}catch(e){}}
+function api(path,opts){
+ opts=opts||{};var headers={'X-Admin-Key':getKey()};
+ if(opts.body)headers['Content-Type']='application/json';
+ return fetch(API+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined})
+ .then(function(r){return r.text().then(function(t){var d=null;try{d=t?JSON.parse(t):null}catch(e){}if(!r.ok){var err=new Error((d&&(d.error||d.message))||('Server menjawab '+r.status));err.status=r.status;throw err}return d})});
+}
+function setMsg(id,text,kind){var el=$(id);el.textContent=text||'';el.className='msg'+(kind?' '+kind:'')}
+
+function renderStats(data,orders,users,referrals,testimonials){
+ var s=(data&&data.stats&&typeof data.stats==='object')?data.stats:{};
+ var pending=orders.filter(function(o){return /pending|menunggu|baru/i.test(String(pick(o,['status','state'])||'pending'))}).length;
+ var cards=[
+  {label:'Pesanan menunggu',value:pick(s,['pendingOrders','ordersPending'])!==''?pick(s,['pendingOrders','ordersPending']):pending,cls:'red'},
+  {label:'Total pesanan',value:pick(s,['orders','totalOrders'])!==''?pick(s,['orders','totalOrders']):orders.length,cls:''},
+  {label:'Pengguna',value:pick(s,['users','totalUsers'])!==''?pick(s,['users','totalUsers']):users.length,cls:'gold'},
+  {label:'Referral tercatat',value:pick(s,['referrals','totalReferrals'])!==''?pick(s,['referrals','totalReferrals']):referrals.length,cls:''}
+ ];
+ var extra=[['attempts','Simulasi selesai'],['waitlist','Daftar minat'],['revenue','Pendapatan'],['commissionPending','Komisi menunggu'],['testimonialsPending','Testimoni menunggu']];
+ extra.forEach(function(pair){var v=pick(s,[pair[0]]);if(v!=='')cards.push({label:pair[1],value:/revenue|commission/i.test(pair[0])?rupiah(v):v,cls:'gold'})});
+ if(!extra.some(function(p){return pick(s,[p[0]])!==''})){
+  var waiting=testimonials.filter(function(t){return !/approved|disetujui/i.test(String(pick(t,['status','state'])||''))}).length;
+  cards.push({label:'Testimoni menunggu',value:waiting,cls:'gold'});
+ }
+ $('stats-grid').innerHTML=cards.map(function(c){return '<div class="stat '+c.cls+'"><b>'+esc(c.value)+'</b><span>'+esc(c.label)+'</span></div>'}).join('');
+}
+
+function normalizeTraffic(raw){
+ var rows=[];
+ if(Array.isArray(raw))rows=raw;
+ else if(raw&&typeof raw==='object'){
+  if(Array.isArray(raw.days))rows=raw.days;
+  else if(Array.isArray(raw.daily))rows=raw.daily;
+  else rows=Object.keys(raw).sort().map(function(k){var v=raw[k];return (v&&typeof v==='object')?Object.assign({date:k},v):{date:k,views:v}});
+ }
+ rows=rows.map(function(r){
+  if(r&&typeof r==='object')return{date:String(pick(r,['date','day','tanggal'])||''),views:Number(pick(r,['views','count','total','visits','pageviews']))||0};
+  return{date:'',views:Number(r)||0};
+ });
+ if(rows.length>30)rows=rows.slice(rows.length-30);
+ while(rows.length<30)rows.unshift({date:'',views:0});
+ return rows;
+}
+function renderTraffic(raw){
+ var rows=normalizeTraffic(raw);
+ var max=Math.max.apply(null,rows.map(function(r){return r.views}).concat([1]));
+ var total=rows.reduce(function(a,r){return a+r.views},0);
+ $('traffic-note').textContent='Total '+total.toLocaleString('id-ID')+' kunjungan dalam 30 hari terakhir. Hari tersibuk '+max.toLocaleString('id-ID')+' kunjungan.';
+ $('traffic-chart').innerHTML=rows.map(function(r){
+  var h=Math.max(2,Math.round(r.views/max*100));
+  var label=(r.date?fmtDate(r.date+'T00:00:00'):'Tanpa tanggal')+': '+r.views.toLocaleString('id-ID')+' kunjungan';
+  return '<div class="bar-col" title="'+esc(label)+'"><div class="bar" style="height:'+h+'%"></div></div>';
+ }).join('');
+ $('traffic-labels').innerHTML=rows.map(function(r,i){
+  var t='';if(r.date&&(i%5===0||i===rows.length-1)){var p=r.date.split('-');t=p.length===3?p[2]+'/'+p[1]:r.date.slice(5)}
+  return '<span>'+esc(t)+'</span>';
+ }).join('');
+}
+
+function statusBadge(status){
+ var s=String(status||'pending');var cls='badge';
+ if(/pending|menunggu|baru/i.test(s))cls+=' pending';
+ else if(/approved|disetujui|paid|lunas|active|aktif/i.test(s))cls+=' approved';
+ else if(/rejected|ditolak|cancel|batal/i.test(s))cls+=' rejected';
+ return '<span class="'+cls+'">'+esc(s)+'</span>';
+}
+function emptyBox(text){return '<div class="empty">'+esc(text)+'</div>'}
+
+function renderOrders(orders){
+ var box=$('orders-list');
+ if(!orders.length){box.innerHTML=emptyBox('Belum ada pesanan tercatat.');return}
+ box.innerHTML=orders.map(function(o){
+  var id=pick(o,['id','orderId','code']);
+  var status=String(pick(o,['status','state'])||'pending');
+  var pending=/pending|menunggu|baru/i.test(status);
+  var amount=pick(o,['amount','total','price','nominal']);
+  var plan=pick(o,['plan','package','paket','product']);
+  var name=pick(o,['name','nama','buyerName']);
+  var contact=pick(o,['contact','email','whatsapp','phone','kontak']);
+  var when=pick(o,['createdAt','created','date','time','tanggal']);
+  var note=pick(o,['note','proof','message','catatan','reason']);
+  var html='<article class="row"><div class="row-head"><h3>'+esc(plan||'Pesanan')+(amount!==''?' · '+rupiah(amount):'')+'</h3>'+statusBadge(status)+'</div>';
+  html+='<p>'+esc([name,contact].filter(Boolean).join(' · ')||'Kontak tidak tercatat')+'</p>';
+  html+='<p class="meta">'+esc([id?'ID '+id:'',when?fmtDate(when):''].filter(Boolean).join(' · '))+'</p>';
+  if(note)html+='<p>'+esc(note)+'</p>';
+  if(pending&&id){
+   html+='<div class="row-actions"><input type="text" placeholder="Alasan bila ditolak" aria-label="Alasan penolakan" data-reason="'+esc(id)+'">'
+   +'<button class="btn small" type="button" data-approve="'+esc(id)+'">Setujui</button>'
+   +'<button class="btn small ghost" type="button" data-reject="'+esc(id)+'">Tolak</button></div>';
+  }
+  return html+'</article>';
+ }).join('');
+ box.querySelectorAll('[data-approve]').forEach(function(btn){btn.addEventListener('click',function(){decideOrder(btn.getAttribute('data-approve'),'approve',btn)})});
+ box.querySelectorAll('[data-reject]').forEach(function(btn){btn.addEventListener('click',function(){decideOrder(btn.getAttribute('data-reject'),'reject',btn)})});
+}
+function decideOrder(id,action,btn){
+ var reasonEl=document.querySelector('[data-reason="'+CSS.escape(id)+'"]');
+ var reason=reasonEl?reasonEl.value.trim():'';
+ if(action==='reject'&&!reason){setMsg('dash-msg','Isi alasan penolakan dulu agar peserta tahu langkah berikutnya.','err');if(reasonEl)reasonEl.focus();return}
+ if(!window.confirm(action==='approve'?'Setujui pesanan ini? Pastikan pembayaran QRIS sudah cocok.':'Tolak pesanan ini dengan alasan yang tertulis?'))return;
+ btn.disabled=true;
+ api('/admin/orders/'+action,{method:'POST',body:{id:id,reason:reason}}).then(function(){
+  setMsg('dash-msg',action==='approve'?'Pesanan disetujui.':'Pesanan ditolak.','ok');load();
+ }).catch(function(e){btn.disabled=false;setMsg('dash-msg','Gagal: '+e.message,'err')});
+}
+
+function renderUsers(users){
+ var box=$('users-list');
+ if(!users.length){box.innerHTML=emptyBox('Belum ada pengguna tercatat.');return}
+ var shown=users.slice(0,100);
+ box.innerHTML=shown.map(function(u){
+  var name=pick(u,['name','nama'])||'Tanpa nama';
+  var contact=pick(u,['contact','email','whatsapp','phone','kontak']);
+  var level=pick(u,['level','plan','paket','access']);
+  var when=pick(u,['createdAt','created','joinedAt','date']);
+  return '<article class="row"><div class="row-head"><h3>'+esc(name)+'</h3>'+(level?statusBadge(level):'')+'</div>'
+  +'<p>'+esc(contact||'Kontak tidak tercatat')+'</p>'
+  +(when?'<p class="meta">Bergabung '+esc(fmtDate(when))+'</p>':'')+'</article>';
+ }).join('')+(users.length>shown.length?'<p class="note">Menampilkan 100 pertama dari '+users.length.toLocaleString('id-ID')+' pengguna.</p>':'');
+}
+
+function renderReferrals(referrals){
+ var box=$('referrals-list');
+ if(!referrals.length){box.innerHTML=emptyBox('Belum ada referral tercatat.');return}
+ box.innerHTML=referrals.map(function(r){
+  var who=pick(r,['referrerName','name','nama','referrer','owner','contact','email'])||'Mitra';
+  var code=pick(r,['code','ref','referralCode']);
+  var clicks=pick(r,['clicks','klik']);
+  var conversions=pick(r,['conversions','orders','sales','pembelian']);
+  var earned=pick(r,['commission','earned','totalCommission','komisi']);
+  var pending=pick(r,['commissionPending','pending','pendingCommission']);
+  var paid=pick(r,['commissionPaid','paid','paidCommission']);
+  var parts=[];
+  if(clicks!=='')parts.push('Klik '+Number(clicks).toLocaleString('id-ID'));
+  if(conversions!=='')parts.push('Pembelian '+Number(conversions).toLocaleString('id-ID'));
+  if(earned!=='')parts.push('Komisi total '+rupiah(earned));
+  if(pending!=='')parts.push('Menunggu cair '+rupiah(pending));
+  if(paid!=='')parts.push('Sudah cair '+rupiah(paid));
+  return '<article class="row"><div class="row-head"><h3>'+esc(who)+'</h3>'+(code?'<span class="badge">'+esc(code)+'</span>':'')+'</div>'
+  +'<p>'+esc(parts.join(' · ')||'Belum ada aktivitas tercatat.')+'</p></article>';
+ }).join('');
+}
+
+function renderTestimonials(items){
+ var box=$('testimonials-list');
+ if(!items.length){box.innerHTML=emptyBox('Belum ada testimoni masuk.');return}
+ box.innerHTML=items.map(function(t){
+  var id=pick(t,['id','testimonialId']);
+  var status=String(pick(t,['status','state'])||(t.approved?'approved':'pending'));
+  var approved=/approved|disetujui/i.test(status)||t.approved===true;
+  var name=pick(t,['name','nama','author'])||'Peserta';
+  var text=pick(t,['text','message','content','testimonial','isi']);
+  var when=pick(t,['createdAt','created','date']);
+  var rating=pick(t,['rating','score']);
+  var html='<article class="row"><div class="row-head"><h3>'+esc(name)+(rating!==''?' · '+esc(rating)+'/5':'')+'</h3>'+statusBadge(approved?'approved':status)+'</div>';
+  html+='<p>'+esc(text||'(isi kosong)')+'</p>';
+  if(when)html+='<p class="meta">'+esc(fmtDate(when))+'</p>';
+  if(!approved&&id)html+='<div class="row-actions"><button class="btn small" type="button" data-tapprove="'+esc(id)+'">Setujui tampil</button></div>';
+  return html+'</article>';
+ }).join('');
+ box.querySelectorAll('[data-tapprove]').forEach(function(btn){btn.addEventListener('click',function(){
+  if(!window.confirm('Tampilkan testimoni ini di halaman publik?'))return;
+  btn.disabled=true;
+  api('/admin/testimonials/approve',{method:'POST',body:{id:btn.getAttribute('data-tapprove')}}).then(function(){
+   setMsg('dash-msg','Testimoni disetujui dan tampil di halaman publik.','ok');load();
+  }).catch(function(e){btn.disabled=false;setMsg('dash-msg','Gagal: '+e.message,'err')});
+ })});
+}
+
+function load(){
+ setMsg('dash-msg','Memuat data dari server...');
+ return api('/admin/overview').then(function(data){
+  data=data||{};
+  var orders=asArray(data.orders),users=asArray(data.users),referrals=asArray(data.referrals),testimonials=asArray(data.testimonials);
+  $('login-box').hidden=true;$('dashboard').hidden=false;
+  renderStats(data,orders,users,referrals,testimonials);
+  renderTraffic(data.traffic);
+  renderOrders(orders);renderUsers(users);renderReferrals(referrals);renderTestimonials(testimonials);
+  $('loaded-at').textContent='Dimuat '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  setMsg('dash-msg','');
+ }).catch(function(e){
+  if(e.status===401||e.status===403){
+   setKey('');$('dashboard').hidden=true;$('login-box').hidden=false;
+   setMsg('login-msg','Kunci admin ditolak server. Periksa kunci lalu coba lagi.','err');
+  }else{
+   setMsg('login-msg','Gagal memuat dashboard: '+e.message,'err');
+   setMsg('dash-msg','Gagal memuat dashboard: '+e.message,'err');
+  }
+ });
+}
+
+$('login-form').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var key=$('admin-key').value.trim();
+ if(!key)return;
+ setKey(key);
+ var btn=$('login-btn');btn.disabled=true;setMsg('login-msg','Memeriksa kunci...');
+ load().then(function(){btn.disabled=false;$('admin-key').value=''});
+});
+$('refresh-btn').addEventListener('click',load);
+$('logout-btn').addEventListener('click',function(){
+ setKey('');$('dashboard').hidden=true;$('login-box').hidden=false;setMsg('login-msg','Sudah keluar. Kunci dihapus dari tab ini.','ok');
+});
+if(getKey())load();
+})();
+</script>
+<script src="assets/traffic.js?v=1" defer></script>
+</body></html>

@@ -440,7 +440,54 @@ button,a{touch-action:manipulation}
  .pb-foot-sources i{display:none}
 }
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EducationalOrganization", "@id": "https://cendekia.art/#organisasi", "name": "Cendekia.art", "url": "https://cendekia.art/", "logo": "https://cendekia.art/assets/icon-512.png?v=4", "email": "houseartbase@gmail.com", "sameAs": ["https://x.com/cendekiaart", "https://www.tiktok.com/@cendekiaedu", "https://www.instagram.com/cendekiaapp/"]}, {"@type": "WebSite", "@id": "https://cendekia.art/#situs", "url": "https://cendekia.art/", "name": "Cendekia.art", "inLanguage": "id-ID", "publisher": {"@id": "https://cendekia.art/#organisasi"}}, {"@type": "WebPage", "@id": "https://cendekia.art/user#halaman", "url": "https://cendekia.art/user", "name": "Dashboard Peserta | Cendekia.art", "description": "Dashboard peserta Cendekia.art: Peta Belajar SKD, progres paket simulasi CAT, skor per subtes, akses paket, dan ebook.", "inLanguage": "id-ID", "isPartOf": {"@id": "https://cendekia.art/#situs"}, "dateModified": "2026-12-23", "datePublished": "2026-12-22", "author": {"@id": "https://cendekia.art/#organisasi"}, "publisher": {"@id": "https://cendekia.art/#organisasi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://cendekia.art/"}, {"@type": "ListItem", "position": 2, "name": "Dashboard Peserta", "item": "https://cendekia.art/user"}]}]}</script>
-</head><body><header class="site-nav"><div class="site-nav-inner">
+<style id="fitur-v49">
+.fx-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+@media(min-width:860px){.fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-span2{grid-column:1/-1}}
+.fx-card{background:#fbf8ef;border:1.5px solid #17130c;box-shadow:6px 6px 0 rgba(23,19,12,.14);padding:22px;min-width:0;overflow-wrap:anywhere;color:#17130c}
+.fx-card.dark{background:#17130c;color:#f3efe4}
+.fx-card.dark .fx-note{color:#d8cfb8}
+.fx-k{font-family:'IBM Plex Mono',monospace;color:#a61c14;letter-spacing:.14em;font-size:11px;font-weight:700;text-transform:uppercase}
+.fx-card h2,.fx-card h3{font-family:'Fraunces',serif;line-height:1.15;margin:6px 0 10px}
+.fx-card h2{font-size:26px}.fx-card h3{font-size:21px}
+.fx-note{color:#6d6350;font-size:14px;line-height:1.6}
+.fx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border:2px solid #17130c;background:#17130c;color:#f3efe4;font:inherit;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border-radius:2px;max-width:100%}
+.fx-btn.red{background:#a61c14;border-color:#a61c14;color:#fff}
+.fx-btn.ghost{background:transparent;color:#17130c}
+.fx-card.dark .fx-btn.ghost{color:#f3efe4;border-color:#f3efe4}
+.fx-btn:disabled{opacity:.45;cursor:not-allowed}
+.fx-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fx-row>*{min-width:0}
+.fx-label{display:block;font-weight:800;font-size:13px;margin:14px 0 6px}
+.fx-input,.fx-select,.fx-area{width:100%;max-width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #b9ae8f;background:#fff;color:#17130c;font:inherit;font-size:16px;border-radius:2px}
+.fx-area{min-height:96px;resize:vertical}
+.fx-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;margin-top:14px}
+.fx-check input{width:20px;height:20px;flex:none;margin-top:2px}
+.fx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:560px){.fx-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fx-stat{border:1.5px solid #d8d0ba;background:#fff;padding:12px;min-width:0}
+.fx-stat b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.fx-stat span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6d6350;text-transform:uppercase}
+.fx-badge{display:inline-block;padding:4px 10px;border:1.5px solid #17130c;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#ece5d3;color:#17130c}
+.fx-badge.on{background:#1e6b45;border-color:#1e6b45;color:#fff}
+.fx-badge.wait{background:#fdf6e3;border-color:#9a6a08;color:#9a6a08}
+.fx-badge.bad{background:#f7e3e0;border-color:#a61c14;color:#a61c14}
+.fx-list{display:grid;gap:10px;margin-top:14px}
+.fx-item{border:1.5px solid #d8d0ba;background:#fff;padding:14px;min-width:0;overflow-wrap:anywhere}
+.fx-item dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:14px}
+.fx-item dt{color:#6d6350;font-weight:700}.fx-item dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.fx-msg{margin-top:14px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.fx-msg:empty{display:none}
+.fx-msg.ok{color:#1e6b45;font-weight:700}.fx-msg.err{color:#a61c14;font-weight:700}
+.fx-linkbox{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fx-linkbox input{flex:1 1 180px;min-width:0}
+.fx-opts{display:grid;gap:10px;margin-top:14px}
+.fx-opts button{text-align:left;padding:14px 16px;border:1.5px solid #17130c;background:#fff;color:#17130c;font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:52px;overflow-wrap:anywhere}
+.fx-opts button.good{background:#e4efe4;border-color:#1e6b45}
+.fx-opts button.bad{background:#f7e3e0;border-color:#a61c14}
+.fx-opts button:disabled{cursor:default;opacity:.92}
+.fx-canvas{width:100%;max-width:360px;height:auto;border:1.5px solid #17130c;margin-top:14px;display:block;background:#f3efe4}
+@media(max-width:420px){.fx-card{padding:18px 16px}.fx-btn{width:100%}.fx-linkbox .fx-btn{width:auto;flex:1 1 120px}}
+</style></head><body><header class="site-nav"><div class="site-nav-inner">
   <a class="site-logo" href="/" aria-label="Cendekia.art beranda"><span class="site-logo-mark"><svg viewBox="0 0 300 300" width="46" height="46" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M52 268V114A98 98 0 0 1 248 114V268ZM78 268V114A72 72 0 0 1 222 114V268Z" fill="#1d1710"/><path fill-rule="evenodd" d="M88 268V114A62 62 0 0 1 212 114V268ZM96 268V114A54 54 0 0 1 204 114V268Z" fill="#a51f16"/><path d="M63 128v116M71 128v116M229 128v116M237 128v116" stroke="#fffdf6" stroke-width="3.5"/><rect x="52" y="116" width="32" height="12" fill="#c2922e"/><rect x="216" y="116" width="32" height="12" fill="#c2922e"/><path d="M136 6h28l-7 44h-14Z" fill="#c2922e" stroke="#1d1710" stroke-width="4" stroke-linejoin="round"/><path class="logo-star" fill-rule="evenodd" d="M131 104a19 19 0 1 0 38 0a19 19 0 1 0-38 0M137 104a13 13 0 1 0 26 0a13 13 0 1 0-26 0" fill="#c2922e"/><circle cx="150" cy="104" r="8" fill="#a51f16"/><rect x="102" y="212" width="96" height="15" rx="2" fill="#c2922e"/><rect x="116" y="196" width="68" height="15" rx="2" fill="#c2922e"/><rect x="129" y="180" width="42" height="15" rx="2" fill="#a51f16"/><path d="M44 253Q99.1 231 150 255L150 287Q99.1 273 44 283ZM150 255Q200.9 231 256 253L256 283Q200.9 273 150 287Z" fill="#c2922e"/><path d="M44 248Q99.1 226 150 250L150 282Q99.1 268 44 278ZM150 250Q200.9 226 256 248L256 278Q200.9 268 150 282Z" fill="#a51f16"/><path d="M44 242Q99.1 220 150 244L150 276Q99.1 262 44 272Z" fill="#fffbf0" stroke="#1d1710" stroke-width="7" stroke-linejoin="round"/><path d="M150 244Q200.9 220 256 242L256 272Q200.9 262 150 276Z" fill="#fffbf0" stroke="#1d1710" stroke-width="7" stroke-linejoin="round"/><path d="M150 244v32" stroke="#1d1710" stroke-width="6"/><path d="M66 258Q112 248 130 258M66 270Q112 260 130 270M170 258Q188 248 234 258M170 270Q188 260 234 270" fill="none" stroke="#c2922e" stroke-width="4.5" stroke-linecap="round"/><rect x="25" y="288" width="250" height="11" rx="3" fill="#1d1710"/><rect x="25" y="288" width="250" height="4" fill="#c2922e"/></svg></span><span><span class="site-logo-text">Cen<em>dekia</em><span class="logo-tld">.art</span></span><span class="site-logo-sub">PROGRAM SKD CPNS 2026/2027</span></span></a>
   <nav class="nav-primary" aria-label="Navigasi utama">
     <a href="/#simulasi" data-nav="simulasi">Simulasi</a>
@@ -582,7 +629,7 @@ button,a{touch-action:manipulation}
 <div><h2>Ebook lengkap</h2>
 <p>311 halaman, 680 soal berpembahasan, Peta Belajar SKD enam tahap.</p>
 <p><span class="badge lock" id="ebook-badge">AKSES TERKUNCI</span></p>
-<p id="ebook-note">Khusus peserta Paket Lengkap. File tidak dibuka untuk unduhan bebas.</p>
+<p id="ebook-note">Khusus peserta Paket Lengkap aktif, diunduh dari panel Ebook di dashboard ini. File tidak dibuka untuk unduhan bebas.</p>
 <a class="btn" href="/ebook">Lihat Ebook</a></div>
 </div>
 </section>
@@ -606,6 +653,149 @@ button,a{touch-action:manipulation}
 </section>
 </aside>
 </div>
+
+<section aria-label="Fitur peserta" style="margin-top:26px">
+<div class="fx-k">Fitur Peserta</div>
+<h2 style="font-family:'Fraunces',serif;font-size:30px;line-height:1.15;margin:6px 0 4px">Pesanan, ebook, mitra, dan ulanganmu.</h2>
+<p class="fx-note">Semua panel di bawah membaca data aslimu: pesanan server, akses paket, progres, dan review soal tersimpan.</p>
+<div class="fx-grid">
+
+<section class="fx-card" id="panel-orders" aria-label="Pesanan saya">
+<div class="fx-k">Pesanan Saya</div>
+<h2>Status dan invoice</h2>
+<div id="orders-body"><p class="fx-note">Memuat pesanan...</p></div>
+<form id="orders-check-form" style="margin-top:8px">
+<label class="fx-label" for="orders-check-id">Cek pesanan tanpa masuk: ID pesanan</label>
+<input class="fx-input" id="orders-check-id" autocomplete="off" placeholder="ID dari invoice" maxlength="60">
+<label class="fx-label" for="orders-check-contact">Kontak saat konfirmasi</label>
+<input class="fx-input" id="orders-check-contact" autocomplete="email" placeholder="08xxxxxxxxxx atau email" maxlength="80">
+<div class="fx-row"><button class="fx-btn ghost" type="submit">Cek Pesanan</button><a class="fx-btn" href="/bayar">Bayar Paket</a></div>
+</form>
+<div class="fx-msg" id="orders-msg" role="status"></div>
+</section>
+
+<section class="fx-card dark" id="panel-ebook" aria-label="Ebook dashboard">
+<div class="fx-k">Ebook Lengkap</div>
+<h2>311 halaman, unduh dari dashboard</h2>
+<p class="fx-note" id="ebook-panel-note">Ebook khusus peserta Paket Lengkap aktif. Setelah Lengkap aktif, tombol unduh muncul di sini dan berkas PDF langsung turun ke perangkatmu.</p>
+<div class="fx-row">
+<button class="fx-btn red" type="button" id="ebook-download" style="display:none">Unduh Ebook PDF</button>
+<a class="fx-btn" href="/bayar?paket=lengkap" id="ebook-cta">Naik ke Paket Lengkap Rp49rb</a>
+<a class="fx-btn ghost" href="/ebook">Lihat Isi Ebook</a>
+</div>
+<div class="fx-msg" id="ebook-msg" role="status"></div>
+</section>
+
+<section class="fx-card" id="panel-referral" aria-label="Referral mitra">
+<div class="fx-k">Referral Mitra</div>
+<h2>Bagikan link, komisi 20%</h2>
+<p class="fx-note">Teman daftar dan bayar lewat link mitramu, kamu menerima komisi 20% dari pembayaran paket terverifikasi. Angka di bawah dari server, bukan perkiraan.</p>
+<div id="referral-body"><p class="fx-note" style="margin-top:12px">Memuat data mitra...</p></div>
+<div class="fx-msg" id="referral-msg" role="status"></div>
+</section>
+
+<section class="fx-card" id="panel-reminder" aria-label="Pengingat belajar">
+<div class="fx-k">Pengingat Belajar</div>
+<h2>Jaga ritme sampai hari ujian</h2>
+<div class="fx-stats">
+<div class="fx-stat"><b id="streak-val">0 hari</b><span>Streak belajar</span></div>
+<div class="fx-stat"><b id="target-val">-</b><span>Target ujian</span></div>
+</div>
+<label class="fx-check"><input type="checkbox" id="reminder-optin"> <span>Kirim pengingat belajar lewat email. Hanya bila kotak ini dicentang, bisa dimatikan kapan pun.</span></label>
+<label class="fx-label" for="reminder-target">Target tanggal ujian</label>
+<input class="fx-input" id="reminder-target" type="date">
+<div class="fx-row">
+<button class="fx-btn" type="button" id="reminder-save">Simpan Pengingat</button>
+<button class="fx-btn ghost" type="button" id="notif-permission">Izinkan Notifikasi Browser</button>
+</div>
+<p class="fx-note" style="margin-top:12px">Notifikasi browser memberi kabar saat simulasi selesai, hanya bila izin diberikan di browser ini. Pengingat email berjalan dari server sesuai pilihanmu.</p>
+<div class="fx-msg" id="reminder-msg" role="status"></div>
+</section>
+
+<section class="fx-card fx-span2" id="bank-salah" aria-label="Bank salah dan ragu">
+<div class="fx-k">Bank Salah dan Ragu · Ulangan Berjarak</div>
+<h2>Ulangi yang salah, tepat pada jadwalnya</h2>
+<p class="fx-note">Soal salah, ditandai ragu, dan TKP skor rendah dari paket selesai terkumpul di sini. Jadwal ulangan berjarak 1 hari, lalu 3 hari, lalu 7 hari setelah jawaban benar. Latihan memakai soal tersimpanmu ditambah soal segar sejenis dari pool server.</p>
+<div class="fx-stats">
+<div class="fx-stat"><b id="bank-total">0</b><span>Total bank soal</span></div>
+<div class="fx-stat"><b id="bank-due">0</b><span>Jatuh tempo hari ini</span></div>
+<div class="fx-stat"><b id="bank-salah-n">0</b><span>Salah</span></div>
+<div class="fx-stat"><b id="bank-ragu-n">0</b><span>Ragu + TKP rendah</span></div>
+</div>
+<div id="bank-list" class="fx-list"></div>
+<div class="fx-row">
+<button class="fx-btn red" type="button" id="bank-start">Latihan Ulangan Sekarang</button>
+<a class="fx-btn ghost" href="/#simulasi">Simulasi Paket Berikutnya</a>
+</div>
+<div id="bank-quiz" style="display:none;margin-top:18px">
+<p class="fx-msg" id="bank-quiz-status" role="status"></p>
+<p id="bank-quiz-q" style="font-size:18px;line-height:1.55;margin-top:10px"></p>
+<div class="fx-opts" id="bank-quiz-opts"></div>
+<p id="bank-quiz-explain" style="margin-top:14px;line-height:1.65"></p>
+</div>
+<div class="fx-msg" id="bank-msg" role="status"></div>
+</section>
+
+<section class="fx-card" id="panel-offline" aria-label="Siapkan offline">
+<div class="fx-k">Siapkan Offline</div>
+<h2>Belajar tanpa sinyal</h2>
+<p class="fx-note" id="offline-note">Unduh soal paket yang menjadi hakmu ke cache perangkat ini. Setelah itu simulasi paket tersebut bisa dibuka offline, skor tetap dihitung server saat koneksi kembali.</p>
+<div class="fx-row"><button class="fx-btn" type="button" id="offline-prepare">Siapkan Offline Sekarang</button></div>
+<div class="fx-msg" id="offline-msg" role="status"></div>
+</section>
+
+<section class="fx-card" id="panel-scorecard" aria-label="Kartu skor bagikan">
+<div class="fx-k">Kartu Skor Bagikan</div>
+<h2>Skor terakhirmu, siap dibagikan</h2>
+<p class="fx-note" id="scorecard-note">Selesaikan satu paket, kartu skor dibuat dari hasil aslimu: total, TWK, TIU, TKP, dan ambang resmi.</p>
+<canvas class="fx-canvas" id="scorecard-canvas" width="1080" height="1350" aria-label="Kartu skor Cendekia.art"></canvas>
+<div class="fx-row">
+<button class="fx-btn" type="button" id="scorecard-download">Unduh Kartu Skor</button>
+<button class="fx-btn ghost" type="button" id="scorecard-share">Bagikan Kartu Skor</button>
+</div>
+<div class="fx-msg" id="scorecard-msg" role="status"></div>
+</section>
+
+<section class="fx-card" id="panel-testimonial" aria-label="Testimoni peserta">
+<div class="fx-k">Testimoni</div>
+<h2>Ceritakan pengalaman belajarmu</h2>
+<div id="testimonial-form-wrap">
+<p class="fx-note" id="testimonial-note">Selesaikan minimal satu paket, lalu kirim testimoni jujurmu. Testimoni tampil setelah moderasi.</p>
+<form id="testimonial-form" style="display:none">
+<label class="fx-label" for="testimonial-rating">Nilai pengalaman</label>
+<select class="fx-select" id="testimonial-rating">
+<option value="5">5 · Sangat membantu</option>
+<option value="4">4 · Membantu</option>
+<option value="3">3 · Cukup</option>
+<option value="2">2 · Kurang</option>
+<option value="1">1 · Buruk</option>
+</select>
+<label class="fx-label" for="testimonial-text">Testimoni</label>
+<textarea class="fx-area" id="testimonial-text" maxlength="500" placeholder="Contoh: Paket 01 gratis membuka peta skor awalku, pembahasannya jelas." required></textarea>
+<div class="fx-row"><button class="fx-btn" type="submit">Kirim Testimoni</button></div>
+</form>
+</div>
+<div class="fx-msg" id="testimonial-msg" role="status"></div>
+<div id="testimonial-list" class="fx-list"></div>
+</section>
+
+<section class="fx-card" id="panel-sessions" aria-label="Sesi dan keamanan">
+<div class="fx-k">Sesi dan Keamanan</div>
+<h2>Perangkat yang masuk akunmu</h2>
+<div id="sessions-body"><p class="fx-note" style="margin-top:12px">Memuat daftar sesi...</p></div>
+<div class="fx-msg" id="sessions-msg" role="status"></div>
+<hr style="border:0;border-top:1.5px solid #d8d0ba;margin:22px 0">
+<h3>Hapus akun</h3>
+<p class="fx-note">Menghapus akun bersifat permanen: profil, progres server, dan akses paket tertaut hilang. Masukkan kata sandi akun untuk konfirmasi.</p>
+<label class="fx-label" for="delete-password">Kata sandi akun</label>
+<input class="fx-input" id="delete-password" type="password" autocomplete="current-password" placeholder="Kata sandi Cendekia.art">
+<label class="fx-check"><input type="checkbox" id="delete-confirm"> <span>Saya paham akun dan data server saya dihapus permanen.</span></label>
+<div class="fx-row"><button class="fx-btn red" type="button" id="delete-account">Hapus Akun Permanen</button></div>
+<div class="fx-msg" id="delete-msg" role="status"></div>
+</section>
+
+</div>
+</section>
 </main>
 <footer class="pb-foot">
   <div class="pb-foot-inner">
@@ -705,11 +895,12 @@ function markBadges(){
   $('plan-dasar').classList.toggle('current',access==='dasar');
   $('plan-lengkap').classList.toggle('current',access==='lengkap');
   if(accessRank[access]>=1){$('badge-dasar').textContent='AKTIF';$('badge-dasar').className='badge on';$('cta-dasar').textContent='Paket 01–05 Terbuka';$('cta-dasar').href='/#simulasi'}
+  if(access==='dasar'){$('cta-lengkap').textContent='Upgrade Rp20rb ke Lengkap';$('cta-lengkap').href='/bayar?paket=upgrade'}
   if(access==='lengkap'){
     $('badge-lengkap').textContent='AKTIF';$('badge-lengkap').className='badge on';
     $('cta-lengkap').textContent='Paket 01–10 Terbuka';$('cta-lengkap').href='/#simulasi';
     $('ebook-badge').textContent='AKSES LENGKAP AKTIF';$('ebook-badge').className='badge on';
-    $('ebook-note').textContent='Akses Lengkap aktif di akunmu. Ebook dikirim manual ke kontak peserta, file tidak dibuka untuk unduhan bebas.';
+    $('ebook-note').textContent='Akses Lengkap aktif. Ebook diunduh dari panel Ebook di dashboard ini, file tidak dibuka untuk unduhan bebas.';
   }
   if(Object.keys(req).some(function(k){return k.indexOf('Dasar')===0})&&accessRank[access]<1){$('badge-dasar').textContent='MENUNGGU VERIFIKASI';$('badge-dasar').className='badge wait'}
   if(Object.keys(req).some(function(k){return k.indexOf('Lengkap')===0})&&access!=='lengkap'){$('badge-lengkap').textContent='MENUNGGU VERIFIKASI';$('badge-lengkap').className='badge wait'}
@@ -947,5 +1138,582 @@ $('backup-file').onchange=function(){
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 </script>
+<script>
+/* fitur v49 dashboard: pesanan, ebook, mitra, sesi, pengingat, offline, bank salah, kartu skor, testimoni */
+(function(){
+var API='https://skd45-api.houseartbase.workers.dev';
+function $(id){return document.getElementById(id)}
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function token(){return localStorage.getItem('skd45-session')||''}
+function headers(json){var h={};if(json)h['Content-Type']='application/json';var t=token();if(t)h.Authorization='Bearer '+t;var c=localStorage.getItem('skd45-access-code');if(c)h['X-Access-Code']=c;return h}
+async function api(path,opts){opts=opts||{};var r=await fetch(API+path,{method:opts.method||'GET',headers:headers(!!opts.body),body:opts.body?JSON.stringify(opts.body):undefined});var d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d:d}}
+function rupiah(n){var v=Number(n);return isNaN(v)?String(n||'-'):('Rp'+v.toLocaleString('id-ID'))}
+function fmtDate(v){if(!v)return'-';var d=new Date(v);if(isNaN(d))return String(v);return d.toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace('.',':')}
+var PLAN_LABEL={dasar:'Program SKD Dasar',lengkap:'Program SKD Lengkap',upgrade:'Upgrade Dasar ke Lengkap'};
+function statusLabel(st){var m={pending:'Menunggu verifikasi',waiting:'Menunggu verifikasi',unpaid:'Menunggu verifikasi',verified:'Terverifikasi, akses aktif',paid:'Terverifikasi, akses aktif',active:'Terverifikasi, akses aktif',approved:'Terverifikasi, akses aktif',rejected:'Ditolak, hubungi bantuan',cancelled:'Dibatalkan',expired:'Kedaluwarsa'};return m[String(st||'').toLowerCase()]||(st||'Menunggu verifikasi')}
+function statusClass(st){var v=String(st||'').toLowerCase();if(['verified','paid','active','approved'].indexOf(v)>=0)return'on';if(['rejected','cancelled','expired'].indexOf(v)>=0)return'bad';return'wait'}
+function orderHtml(o){
+ return '<div class="fx-item"><span class="fx-badge '+statusClass(o.status)+'">'+esc(statusLabel(o.status))+'</span><dl>'
+ +'<dt>ID pesanan</dt><dd>'+esc(o.id||'-')+'</dd>'
+ +'<dt>Paket</dt><dd>'+esc(PLAN_LABEL[o.plan]||o.plan||'-')+'</dd>'
+ +'<dt>Nominal</dt><dd>'+esc(rupiah(o.amount))+'</dd>'
+ +'<dt>Status</dt><dd>'+esc(statusLabel(o.status))+'</dd>'
+ +(o.created?'<dt>Dibuat</dt><dd>'+esc(fmtDate(o.created))+'</dd>':'')
+ +'</dl></div>';
+}
+function accessLevel(){var u=read('skd45-user',{});return u.level||localStorage.getItem('skd45-access')||'gratis'}
+
+/* ---- Pesanan Saya ---- */
+async function loadOrders(){
+ var body=$('orders-body');if(!body)return;
+ if(!token()){
+  var last=read('skd45-order-last',null);
+  body.innerHTML='<p class="fx-note">Masuk akun agar semua pesananmu tampil otomatis. Tanpa masuk, cek memakai ID pesanan dan kontak di bawah.</p>'
+   +(last&&last.id?'<div class="fx-list">'+orderHtml(last)+'</div><p class="fx-note" style="margin-top:10px">Pesanan terakhir di perangkat ini. Status terbaru dicek lewat formulir di bawah.</p>':'');
+  return;
+ }
+ try{
+  var res=await api('/orders/mine');
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'server');
+  var list=Array.isArray(res.d.orders)?res.d.orders:(res.d.order?[res.d.order]:(Array.isArray(res.d)?res.d:[]));
+  body.innerHTML=list.length?'<div class="fx-list">'+list.map(orderHtml).join('')+'</div>'
+   :'<p class="fx-note">Belum ada pesanan di akun ini. Paket 01 tetap gratis, paket berbayar mulai Rp29rb sekali bayar.</p>';
+ }catch(e){
+  var last2=read('skd45-order-last',null);
+  body.innerHTML='<p class="fx-note">Pesanan belum bisa dimuat dari server. Periksa koneksi, atau cek manual memakai ID pesanan dan kontak.</p>'
+   +(last2&&last2.id?'<div class="fx-list">'+orderHtml(last2)+'</div>':'');
+ }
+}
+var ocf=$('orders-check-form');
+if(ocf)ocf.onsubmit=async function(e){
+ e.preventDefault();
+ var id=$('orders-check-id').value.trim(),contact=$('orders-check-contact').value.trim(),msg=$('orders-msg');
+ if(!id||contact.length<5){msg.className='fx-msg err';msg.textContent='Isi ID pesanan dan kontak yang dipakai saat konfirmasi.';return}
+ msg.className='fx-msg';msg.textContent='Memeriksa pesanan...';
+ try{
+  var res=await api('/orders/mine?id='+encodeURIComponent(id)+'&contact='+encodeURIComponent(contact));
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'Pesanan tidak ditemukan untuk ID dan kontak itu.');
+  var o=res.d.order||(Array.isArray(res.d.orders)?res.d.orders[0]:null)||res.d;
+  if(!o||(!o.id&&!o.status))throw new Error('Pesanan tidak ditemukan untuk ID dan kontak itu.');
+  $('orders-body').innerHTML='<div class="fx-list">'+orderHtml(o)+'</div>';
+  msg.className='fx-msg ok';msg.textContent='Status pesanan '+(o.id||id)+': '+statusLabel(o.status)+'.';
+ }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Gagal memeriksa pesanan.'}
+};
+loadOrders();
+
+/* ---- Ebook dashboard ---- */
+function paintEbook(){
+ var level=accessLevel(),btn=$('ebook-download'),cta=$('ebook-cta'),note=$('ebook-panel-note');
+ var oldNote=$('ebook-note');
+ if(level==='lengkap'){
+  if(btn)btn.style.display='';
+  if(cta)cta.style.display='none';
+  if(note)note.textContent='Akses Lengkap aktif. Ebook PDF 311 halaman siap diunduh dari dashboard ini untuk belajar pribadi.';
+  if(oldNote)oldNote.textContent='Akses Lengkap aktif. Ebook diunduh dari panel Ebook di dashboard ini.';
+ }else{
+  if(btn)btn.style.display='none';
+  if(cta){cta.style.display='';cta.href=level==='dasar'?'/bayar?paket=upgrade':'/bayar?paket=lengkap';cta.textContent=level==='dasar'?'Upgrade ke Lengkap Rp20rb':'Naik ke Paket Lengkap Rp49rb'}
+  if(note)note.textContent=level==='dasar'
+   ?'Kamu peserta Paket Dasar. Upgrade Rp20.000 membuka Paket 06-10 dan ebook 311 halaman yang diunduh dari dashboard setelah Lengkap aktif.'
+   :'Ebook khusus peserta Paket Lengkap aktif. Setelah Lengkap aktif, tombol unduh muncul di sini dan berkas PDF langsung turun ke perangkatmu.';
+ }
+}
+paintEbook();
+async function downloadEbook(btn,msgEl){
+ if(btn){btn.disabled=true;btn.dataset.label=btn.textContent;btn.textContent='Menyiapkan ebook...'}
+ if(msgEl){msgEl.className='fx-msg';msgEl.textContent='Meminta berkas ebook ke server...'}
+ try{
+  var r=await fetch(API+'/ebook/download',{headers:headers(false)});
+  var ct=r.headers.get('content-type')||'';
+  if(ct.indexOf('application/json')>=0){
+   var d=await r.json().catch(function(){return null});
+   if(r.ok&&d&&(d.url||d.downloadUrl)){location.href=d.url||d.downloadUrl;if(msgEl){msgEl.className='fx-msg ok';msgEl.textContent='Unduhan ebook dimulai.'}return}
+   throw new Error((d&&d.error)||(r.status===403?'Ebook terkunci. Akses Paket Lengkap harus aktif dulu.':'Ebook belum bisa diunduh. Coba lagi sebentar.'));
+  }
+  if(!r.ok)throw new Error(r.status===403?'Ebook terkunci. Akses Paket Lengkap harus aktif dulu.':'Ebook belum bisa diunduh. Coba lagi sebentar.');
+  var blob=await r.blob();
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='Cendekia-Ebook-Lengkap-311-Halaman.pdf';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  if(msgEl){msgEl.className='fx-msg ok';msgEl.textContent='Ebook PDF diunduh. Simpan untuk belajar pribadi, jangan dibagikan ulang.'}
+ }catch(err){
+  if(msgEl){msgEl.className='fx-msg err';msgEl.textContent=err.message||'Ebook belum bisa diunduh.'}
+ }
+ if(btn){btn.disabled=false;btn.textContent=btn.dataset.label||'Unduh Ebook PDF'}
+}
+var eb=$('ebook-download');
+if(eb)eb.onclick=function(){downloadEbook(eb,$('ebook-msg'))};
+window.cendekiaDownloadEbook=downloadEbook;
+
+/* ---- Referral Mitra ---- */
+async function loadReferral(){
+ var body=$('referral-body');if(!body)return;
+ if(!token()){
+  body.innerHTML='<p class="fx-note" style="margin-top:12px">Masuk akun untuk melihat link mitra dan statistik komisimu.</p><div class="fx-row"><a class="fx-btn" href="/login">Masuk Akun</a><a class="fx-btn ghost" href="/daftar">Daftar Gratis</a></div>';
+  return;
+ }
+ try{
+  var res=await api('/referral/me');
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'server');
+  var d=res.d.referral||res.d;
+  var code=d.code||d.refCode||d.ref||'';
+  var link=d.link||d.url||(code?'https://cendekia.art/?ref='+encodeURIComponent(code):'');
+  var clicks=d.clicks!=null?d.clicks:(d.click!=null?d.click:0);
+  var signups=d.signups!=null?d.signups:(d.registrations!=null?d.registrations:(d.daftar!=null?d.daftar:0));
+  var orders=d.orders!=null?d.orders:(d.pesanan!=null?d.pesanan:0);
+  var commission=d.commission!=null?d.commission:(d.komisi!=null?d.komisi:(d.earnings!=null?d.earnings:0));
+  if(!code&&!link){body.innerHTML='<p class="fx-note" style="margin-top:12px">Kode mitra belum terbit untuk akun ini. Muat ulang halaman sebentar lagi, atau hubungi bantuan bila tetap kosong.</p>';return}
+  body.innerHTML='<div class="fx-linkbox"><input class="fx-input" id="referral-link" readonly value="'+esc(link)+'" aria-label="Link mitra"><button class="fx-btn" type="button" id="referral-copy">Salin Link Mitra</button></div>'
+   +'<div class="fx-stats">'
+   +'<div class="fx-stat"><b>'+esc(clicks)+'</b><span>Klik</span></div>'
+   +'<div class="fx-stat"><b>'+esc(signups)+'</b><span>Daftar</span></div>'
+   +'<div class="fx-stat"><b>'+esc(orders)+'</b><span>Pesanan</span></div>'
+   +'<div class="fx-stat"><b>'+esc(rupiah(commission))+'</b><span>Komisi 20%</span></div>'
+   +'</div><p class="fx-note" style="margin-top:12px">Komisi dihitung 20% dari pembayaran paket terverifikasi lewat link ini. Pencairan mengikuti ketentuan mitra Cendekia.art.</p>';
+  var cp=$('referral-copy');
+  if(cp)cp.onclick=async function(){
+   try{await navigator.clipboard.writeText(link);cp.textContent='Link Tersalin'}
+   catch(e){var inp=$('referral-link');if(inp){inp.select();document.execCommand&&document.execCommand('copy')}cp.textContent='Link Tersalin'}
+   setTimeout(function(){cp.textContent='Salin Link Mitra'},1800);
+  };
+ }catch(e){
+  body.innerHTML='<p class="fx-note" style="margin-top:12px">Data mitra belum bisa dimuat dari server. Periksa koneksi lalu muat ulang halaman.</p>';
+ }
+}
+loadReferral();
+
+/* ---- Pengingat, streak, notifikasi ---- */
+function activityDays(){
+ var days={};
+ for(var n=1;n<=10;n++){
+  var r=read('skd45-result-'+n,null);
+  if(r&&r.at){var d=new Date(r.at);if(!isNaN(d))days[d.toDateString()]=1}
+ }
+ var srs=read('skd45-srs-practice',[]);
+ if(Array.isArray(srs))srs.forEach(function(v){var d=new Date(v);if(!isNaN(d))days[d.toDateString()]=1});
+ return days;
+}
+function streak(){
+ var days=activityDays(),count=0,d=new Date();
+ if(!days[d.toDateString()])d.setDate(d.getDate()-1);
+ while(days[d.toDateString()]){count++;d.setDate(d.getDate()-1)}
+ return count;
+}
+function paintReminder(){
+ var s=streak();
+ if($('streak-val'))$('streak-val').textContent=s+' hari';
+ var prefs=read('skd45-prefs',{});
+ var u=read('skd45-user',{});
+ var p=(u.preferences&&typeof u.preferences==='object')?u.preferences:prefs;
+ if($('reminder-optin'))$('reminder-optin').checked=!!(p.reminderOptIn||p.reminder_opt_in);
+ if($('reminder-target')&&p.targetDate)$('reminder-target').value=String(p.targetDate).slice(0,10);
+ if($('target-val'))$('target-val').textContent=p.targetDate?fmtDate(p.targetDate).split(' pukul')[0].replace(/ \d{2}[:.]\d{2}$/,''):'-';
+ var nb=$('notif-permission');
+ if(nb){
+  if(!('Notification' in window)){nb.disabled=true;nb.textContent='Notifikasi Tidak Didukung Browser Ini'}
+  else if(Notification.permission==='granted')nb.textContent='Notifikasi Browser Aktif';
+  else if(Notification.permission==='denied')nb.textContent='Notifikasi Ditolak di Browser';
+ }
+}
+paintReminder();
+var rs=$('reminder-save');
+if(rs)rs.onclick=async function(){
+ var msg=$('reminder-msg');
+ var payload={reminderOptIn:!!($('reminder-optin')&&$('reminder-optin').checked),targetDate:$('reminder-target')?$('reminder-target').value:''};
+ try{localStorage.setItem('skd45-prefs',JSON.stringify(payload))}catch(e){}
+ paintReminder();
+ if(!token()){msg.className='fx-msg ok';msg.textContent='Pengingat tersimpan di perangkat ini. Masuk akun agar pilihan email tersimpan di server.';return}
+ rs.disabled=true;msg.className='fx-msg';msg.textContent='Menyimpan pengingat ke server...';
+ try{
+  var res=await api('/auth/preferences',{method:'POST',body:payload});
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'server');
+  msg.className='fx-msg ok';
+  msg.textContent=payload.reminderOptIn?'Pengingat email aktif. Kami kirim pengingat belajar ke email akunmu.':'Pengingat email mati. Target tanggal ujian tetap tersimpan.';
+ }catch(e){msg.className='fx-msg err';msg.textContent='Pilihan tersimpan di perangkat, server belum terhubung. Coba simpan lagi sebentar.'}
+ rs.disabled=false;
+};
+var np=$('notif-permission');
+if(np)np.onclick=async function(){
+ var msg=$('reminder-msg');
+ if(!('Notification' in window)){msg.className='fx-msg err';msg.textContent='Browser ini tidak mendukung notifikasi. Pengingat email tetap bisa dipakai.';return}
+ try{
+  var perm=await Notification.requestPermission();
+  paintReminder();
+  if(perm==='granted'){
+   msg.className='fx-msg ok';msg.textContent='Notifikasi aktif. Kamu dikabari saat simulasi selesai di browser ini.';
+   try{new Notification('Pengingat Cendekia.art aktif',{body:'Kabar selesai simulasi akan tampil di browser ini.',icon:'/assets/icon-192.png?v=4'})}catch(e){}
+  }else{msg.className='fx-msg err';msg.textContent='Izin notifikasi belum diberikan. Aktifkan dari pengaturan situs di browser bila berubah pikiran.'}
+ }catch(e){msg.className='fx-msg err';msg.textContent='Izin notifikasi belum bisa diminta di browser ini.'}
+};
+
+/* ---- Siapkan Offline ---- */
+var off=$('offline-prepare');
+if(off)off.onclick=async function(){
+ var msg=$('offline-msg'),level=accessLevel();
+ var maxPkg=level==='lengkap'?10:(level==='dasar'?5:1);
+ off.disabled=true;off.textContent='Mengunduh paket berhak...';
+ msg.className='fx-msg';msg.textContent='Mengunduh Paket 01 sampai '+String(maxPkg).padStart(2,'0')+' ke perangkat ini...';
+ var done=[],failed=[];
+ for(var n=1;n<=maxPkg;n++){
+  try{
+   var res=await api('/questions/package?n='+n);
+   if(res.ok&&res.d&&Array.isArray(res.d.questions)&&res.d.questions.length===110){
+    localStorage.setItem('skd45-qs-'+n,JSON.stringify(res.d.questions));done.push(n);
+   }else failed.push(n);
+  }catch(e){failed.push(n)}
+ }
+ try{
+  if('caches' in window){
+   var cache=await caches.open('cendekia-offline-v1');
+   await Promise.allSettled(['/', '/user', '/ebook', '/bayar', '/bantuan'].map(function(u){return cache.add(u)}));
+  }
+ }catch(e){}
+ off.disabled=false;off.textContent='Siapkan Offline Sekarang';
+ if(done.length){
+  msg.className='fx-msg ok';
+  msg.textContent='Siap offline: '+done.length+' paket tersimpan di perangkat ini (Paket '+done.map(function(n){return String(n).padStart(2,'0')}).join(', ')+').'
+   +(failed.length?' Paket '+failed.join(', ')+' belum terunduh, coba lagi saat koneksi stabil.':'')
+   +(maxPkg<10?' Paket di atas hakmu tidak diunduh.':'');
+ }else{
+  msg.className='fx-msg err';msg.textContent='Belum ada paket terunduh. Periksa koneksi lalu coba lagi.';
+ }
+};
+
+/* ---- Bank Salah dan Ragu + ulangan berjarak ---- */
+var SRS_INTERVALS=[1,3,7];
+function bankItems(){
+ var items=[],srs=read('skd45-srs',{});
+ for(var n=1;n<=10;n++){
+  var prog=read('skd45-progress-'+n,null),rev=read('skd45-review-'+n,null),qs=read('skd45-qs-'+n,null),res=read('skd45-result-'+n,null);
+  if(!prog||!prog.finished||!Array.isArray(rev)||!Array.isArray(qs))continue;
+  var flags={};(prog.flags||[]).forEach(function(i){flags[i]=1});
+  rev.forEach(function(rv,i){
+   var q=qs[i];if(!q||!rv)return;
+   var a=prog.answers?prog.answers[i]:undefined;
+   var type=null;
+   if(flags[i])type='ragu';
+   else if(q.sub==='TKP'&&a!==undefined&&rv.scores&&rv.scores[a]<=2)type='tkp-rendah';
+   else if(a!==undefined&&q.sub!=='TKP'&&a!==rv.answer)type='salah';
+   if(!type)return;
+   var key=n+'-'+i;
+   var st=srs[key]||{stage:0,due:res&&res.at?new Date(new Date(res.at).getTime()+864e5).toISOString():new Date().toISOString()};
+   items.push({key:key,pkg:n,idx:i,type:type,sub:q.sub,topic:q.topic,q:q.q,options:q.options,answer:rv.answer,scores:rv.scores||null,explain:rv.explain,stage:st.stage||0,due:st.due});
+  });
+ }
+ items.sort(function(a,b){return new Date(a.due)-new Date(b.due)});
+ return items;
+}
+function paintBank(){
+ var items=bankItems(),now=Date.now();
+ var due=items.filter(function(it){return new Date(it.due).getTime()<=now});
+ var salah=items.filter(function(it){return it.type==='salah'}).length;
+ var lain=items.length-salah;
+ if($('bank-total'))$('bank-total').textContent=items.length;
+ if($('bank-due'))$('bank-due').textContent=due.length;
+ if($('bank-salah-n'))$('bank-salah-n').textContent=salah;
+ if($('bank-ragu-n'))$('bank-ragu-n').textContent=lain;
+ var list=$('bank-list');
+ if(list){
+  if(!items.length){
+   list.innerHTML='<p class="fx-note">Bank masih kosong. Selesaikan satu paket, soal salah, ragu, dan TKP skor rendah otomatis terkumpul di sini.</p>';
+  }else{
+   list.innerHTML=items.slice(0,8).map(function(it){
+    var label=it.type==='salah'?'SALAH':(it.type==='ragu'?'RAGU':'TKP SKOR RENDAH');
+    var dueLabel=new Date(it.due).getTime()<=now?'jatuh tempo hari ini':'ulangan '+fmtDate(it.due);
+    return '<div class="fx-item"><span class="fx-badge '+(it.type==='salah'?'bad':'wait')+'">'+label+'</span> <b>Paket '+String(it.pkg).padStart(2,'0')+' soal '+(it.idx+1)+' · '+esc(it.sub)+' · '+esc(it.topic)+'</b><div class="fx-note" style="margin-top:6px">Tahap ulangan '+(it.stage+1)+' dari 3 · '+esc(dueLabel)+'</div></div>';
+   }).join('')+(items.length>8?'<p class="fx-note">Dan '+(items.length-8)+' soal lain di bank. Latihan mengambil yang paling jatuh tempo dulu.</p>':'');
+  }
+ }
+ var btn=$('bank-start');
+ if(btn)btn.disabled=!items.length;
+ return items;
+}
+paintBank();
+var quizItems=[],quizIdx=0,quizRight=0,quizAnswered=false;
+function saveSrs(item,correct){
+ var srs=read('skd45-srs',{});
+ var stage=item.stage||0;
+ if(correct){
+  if(stage>=2){srs[item.key]={stage:3,due:new Date(Date.now()+7*864e5).toISOString(),done:true}}
+  else{srs[item.key]={stage:stage+1,due:new Date(Date.now()+SRS_INTERVALS[stage+1]*864e5).toISOString()}}
+ }else{
+  srs[item.key]={stage:0,due:new Date(Date.now()+864e5).toISOString()};
+ }
+ try{localStorage.setItem('skd45-srs',JSON.stringify(srs))}catch(e){}
+ var practice=read('skd45-srs-practice',[]);if(!Array.isArray(practice))practice=[];
+ practice.push(new Date().toISOString());practice=practice.slice(-60);
+ try{localStorage.setItem('skd45-srs-practice',JSON.stringify(practice))}catch(e){}
+}
+function renderQuiz(){
+ var it=quizItems[quizIdx];if(!it)return;
+ quizAnswered=false;
+ $('bank-quiz').style.display='block';
+ $('bank-quiz-status').className='fx-msg';
+ $('bank-quiz-status').textContent='Ulangan '+(quizIdx+1)+' / '+quizItems.length+' · benar '+quizRight+' · '+it.sub+' · '+it.topic+(it.fresh?' · soal segar dari server':' · dari bank salahmu');
+ $('bank-quiz-q').textContent=it.q;
+ $('bank-quiz-explain').innerHTML='';
+ var box=$('bank-quiz-opts');box.innerHTML='';
+ it.options.forEach(function(o,i){
+  var b=document.createElement('button');b.type='button';b.textContent='ABCDE'[i]+'. '+o;
+  b.onclick=function(){
+   if(quizAnswered)return;quizAnswered=true;
+   var correct;
+   if(it.sub==='TKP'&&it.scores)correct=it.scores[i]>=4;
+   else correct=i===it.answer;
+   if(correct)quizRight++;
+   Array.prototype.forEach.call(box.children,function(c,j){c.disabled=true;if(j===it.answer)c.classList.add('good')});
+   if(!correct)b.classList.add('bad');
+   if(it.key)saveSrs(it,correct);
+   var last=quizIdx>=quizItems.length-1;
+   $('bank-quiz-status').textContent='Ulangan '+(quizIdx+1)+' / '+quizItems.length+' · benar '+quizRight+' / '+(quizIdx+1);
+   $('bank-quiz-explain').innerHTML='<b>'+(correct?'Benar.':'Belum tepat.')+' Pembahasan:</b> '+esc(it.explain||'')
+    +(it.key?(correct?'<br><span class="fx-note">Jadwal soal ini maju ke ulangan berikutnya.</span>':'<br><span class="fx-note">Soal ini kembali diulang besok, tahap jadwal mulai lagi dari 1 hari.</span>'):'')
+    +(last?'<br><b>Selesai: benar '+quizRight+' dari '+quizItems.length+'.</b> Bank dan jadwalmu sudah diperbarui.'
+          :' <button id="bank-quiz-next" class="fx-btn" type="button" style="margin-left:8px">Soal Berikutnya</button>');
+   var nx=$('bank-quiz-next');
+   if(nx)nx.onclick=function(){quizIdx++;renderQuiz()};
+   if(last){paintBank();paintReminder()}
+  };
+  box.appendChild(b);
+ });
+}
+var bankBtn=$('bank-start');
+if(bankBtn)bankBtn.onclick=async function(){
+ var msg=$('bank-msg'),items=bankItems(),now=Date.now();
+ var due=items.filter(function(it){return new Date(it.due).getTime()<=now});
+ var picked=(due.length?due:items).slice(0,10);
+ if(!picked.length){msg.className='fx-msg err';msg.textContent='Bank masih kosong. Selesaikan satu paket dulu.';return}
+ bankBtn.disabled=true;msg.className='fx-msg';msg.textContent='Menyiapkan ulangan dan soal segar sejenis dari pool server...';
+ quizItems=picked.slice();
+ if(quizItems.length<10){
+  try{
+   var seed='bank-'+new Date().toDateString()+'-'+Math.floor(Math.random()*100000);
+   var res=await api('/questions/pool?sub=ALL&seed='+encodeURIComponent(seed));
+   if(res.ok&&res.d&&Array.isArray(res.d.questions)){
+    var subs={};picked.forEach(function(it){subs[it.sub]=1});
+    var fresh=res.d.questions.filter(function(q){return subs[q.sub]&&!picked.some(function(it){return it.q===q.q})})
+     .slice(0,10-quizItems.length)
+     .map(function(q){return{key:null,fresh:true,sub:q.sub,topic:q.topic,q:q.q,options:q.options,answer:q.answer,scores:q.scores||null,explain:q.explain}});
+    quizItems=quizItems.concat(fresh);
+   }
+  }catch(e){}
+ }
+ quizIdx=0;quizRight=0;
+ msg.className='fx-msg ok';
+ msg.textContent=due.length?('Ada '+due.length+' soal jatuh tempo. Latihan dimulai dari yang paling lama menunggu.')
+  :'Belum ada soal jatuh tempo hari ini, latihan memakai bank terdekat jadwalnya.';
+ bankBtn.disabled=false;
+ renderQuiz();
+ document.getElementById('bank-quiz').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+/* ---- Kartu Skor Bagikan ---- */
+function latestScore(){
+ var best=null;
+ for(var n=1;n<=10;n++){
+  var prog=read('skd45-progress-'+n,null),r=read('skd45-result-'+n,null);
+  if(prog&&prog.finished&&r&&typeof r.total==='number'){
+   if(!best||new Date(r.at||0)>new Date(best.at||0))best={pkg:n,twk:r.twk,tiu:r.tiu,tkp:r.tkp,total:r.total,at:r.at};
+  }
+ }
+ return best;
+}
+function drawScoreCard(){
+ var cv=$('scorecard-canvas');if(!cv)return null;
+ var s=latestScore(),ctx=cv.getContext('2d');
+ ctx.fillStyle='#f3efe4';ctx.fillRect(0,0,1080,1350);
+ ctx.strokeStyle='#17130c';ctx.lineWidth=6;ctx.strokeRect(36,36,1008,1278);
+ ctx.fillStyle='#a61c14';ctx.fillRect(36,36,1008,18);
+ ctx.fillStyle='#17130c';ctx.textAlign='left';
+ ctx.font='700 34px Archivo, sans-serif';ctx.fillText('CENDEKIA.ART',84,140);
+ ctx.font='600 26px Archivo, sans-serif';ctx.fillStyle='#6d6350';
+ ctx.fillText('PROGRAM SKD CPNS 2026/2027 · SIMULASI CAT',84,186);
+ if(!s){
+  ctx.fillStyle='#17130c';ctx.font='700 64px Georgia, serif';
+  ctx.fillText('Selesaikan satu paket,',84,420);
+  ctx.fillText('kartu skormu tampil di sini.',84,500);
+  ctx.font='600 30px Archivo, sans-serif';ctx.fillStyle='#6d6350';
+  ctx.fillText('Paket 01 gratis, 110 soal, 100 menit.',84,580);
+  ctx.fillText('cendekia.art',84,1240);
+  return null;
+ }
+ var pass=s.twk>=65&&s.tiu>=80&&s.tkp>=166;
+ ctx.fillStyle='#a61c14';ctx.font='700 30px Archivo, sans-serif';
+ ctx.fillText('HASIL PAKET '+String(s.pkg).padStart(2,'0')+(pass?' · LULUS AMBANG':' · MENUJU AMBANG'),84,300);
+ ctx.fillStyle='#17130c';ctx.font='700 300px Georgia, serif';
+ ctx.fillText(String(s.total),76,620);
+ ctx.font='700 44px Archivo, sans-serif';ctx.fillStyle='#6d6350';
+ ctx.fillText('/ 550',84,700);
+ var rows=[['TWK',s.twk,150,65],['TIU',s.tiu,175,80],['TKP',s.tkp,225,166]],y=800;
+ rows.forEach(function(r){
+  ctx.fillStyle='#17130c';ctx.font='700 36px Archivo, sans-serif';
+  ctx.fillText(r[0],84,y);
+  ctx.textAlign='right';ctx.fillText(r[1]+' / '+r[2]+' · ambang '+r[3],996,y);ctx.textAlign='left';
+  ctx.strokeStyle='#17130c';ctx.lineWidth=3;ctx.strokeRect(84,y+22,912,30);
+  ctx.fillStyle=r[1]>=r[3]?'#1e6b45':'#a61c14';
+  ctx.fillRect(84,y+22,912*Math.min(1,r[1]/r[2]),30);
+  ctx.fillStyle='#17130c';ctx.fillRect(84+912*(r[3]/r[2])-3,y+14,6,46);
+  y+=130;
+ });
+ ctx.fillStyle='#6d6350';ctx.font='600 28px Archivo, sans-serif';
+ ctx.fillText('Ambang resmi 65 · 80 · 166. Siap, bukan nekat.',84,1210);
+ ctx.fillStyle='#17130c';ctx.font='700 32px Archivo, sans-serif';
+ ctx.fillText('cendekia.art',84,1262);
+ var note=$('scorecard-note');
+ if(note)note.textContent='Kartu dari skor Paket '+String(s.pkg).padStart(2,'0')+' terakhir: '+s.total+'/550. Unduh atau bagikan langsung.';
+ return s;
+}
+drawScoreCard();
+function scoreCardBlob(){
+ return new Promise(function(resolve){var cv=$('scorecard-canvas');if(!cv)return resolve(null);cv.toBlob(resolve,'image/png')});
+}
+var scd=$('scorecard-download');
+if(scd)scd.onclick=async function(){
+ var msg=$('scorecard-msg');
+ if(!latestScore()){msg.className='fx-msg err';msg.textContent='Belum ada skor. Selesaikan satu paket dulu, kartu dibuat dari hasil aslimu.';return}
+ var blob=await scoreCardBlob();if(!blob)return;
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kartu-skor-cendekia.png';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+ msg.className='fx-msg ok';msg.textContent='Kartu skor diunduh sebagai gambar PNG.';
+};
+var scs=$('scorecard-share');
+if(scs)scs.onclick=async function(){
+ var msg=$('scorecard-msg'),s=latestScore();
+ if(!s){msg.className='fx-msg err';msg.textContent='Belum ada skor. Selesaikan satu paket dulu.';return}
+ var text='Skor simulasi SKD saya di Cendekia.art: '+s.total+'/550 (TWK '+s.twk+', TIU '+s.tiu+', TKP '+s.tkp+'). Ambang resmi 65/80/166. Coba gratis: https://cendekia.art/';
+ try{
+  var blob=await scoreCardBlob();
+  var file=blob?new File([blob],'kartu-skor-cendekia.png',{type:'image/png'}):null;
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({title:'Kartu Skor Cendekia.art',text:text,files:[file]});
+  }else if(navigator.share){
+   await navigator.share({title:'Kartu Skor Cendekia.art',text:text,url:'https://cendekia.art/'});
+  }else{
+   await navigator.clipboard.writeText(text);
+   msg.className='fx-msg ok';msg.textContent='Teks skor disalin. Unduh gambar kartu lalu tempel bersama teksnya.';
+  }
+ }catch(e){}
+};
+
+/* ---- Testimoni ---- */
+function finishedCount(){
+ var c=0;
+ for(var n=1;n<=10;n++){var p=read('skd45-progress-'+n,null);if(p&&p.finished)c++}
+ return c;
+}
+function paintTestimonialForm(){
+ var form=$('testimonial-form'),note=$('testimonial-note');
+ if(!form)return;
+ if(finishedCount()>=1&&token()){
+  form.style.display='';if(note)note.textContent='Kamu sudah menyelesaikan paket. Tulis testimoni jujur, tampil setelah moderasi.';
+ }else if(finishedCount()>=1){
+  form.style.display='none';if(note)note.innerHTML='Masuk akun dulu untuk mengirim testimoni. <a href="/login"><b>Masuk akun</b></a>';
+ }else{
+  form.style.display='none';if(note)note.textContent='Selesaikan minimal satu paket, lalu kirim testimoni jujurmu. Testimoni tampil setelah moderasi.';
+ }
+}
+paintTestimonialForm();
+var tf=$('testimonial-form');
+if(tf)tf.onsubmit=async function(e){
+ e.preventDefault();
+ var msg=$('testimonial-msg'),text=$('testimonial-text').value.trim(),rating=Number($('testimonial-rating').value);
+ if(text.length<10){msg.className='fx-msg err';msg.textContent='Tulis testimoni minimal 10 karakter agar jelas.';return}
+ msg.className='fx-msg';msg.textContent='Mengirim testimoni...';
+ try{
+  var u=read('skd45-user',{});
+  var res=await api('/testimonials',{method:'POST',body:{rating:rating,text:text,name:u.name||undefined}});
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'Testimoni gagal terkirim. Coba lagi sebentar.');
+  msg.className='fx-msg ok';msg.textContent='Testimoni terkirim. Terima kasih, tampil setelah moderasi.';
+  $('testimonial-text').value='';
+  loadTestimonials();
+ }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Testimoni gagal terkirim.'}
+};
+async function loadTestimonials(){
+ var box=$('testimonial-list');if(!box)return;
+ try{
+  var res=await api('/testimonials');
+  if(!res.ok)throw new Error('server');
+  var list=Array.isArray(res.d.testimonials)?res.d.testimonials:(Array.isArray(res.d)?res.d:[]);
+  box.innerHTML=list.length?list.slice(0,6).map(function(t){
+   var stars='★★★★★'.slice(0,Math.max(0,Math.min(5,Number(t.rating)||0)));
+   return '<div class="fx-item"><b>'+esc(t.name||'Peserta Cendekia.art')+'</b> <span style="color:#9a6a08">'+stars+'</span><p class="fx-note" style="margin-top:6px">'+esc(t.text||t.message||'')+'</p></div>';
+  }).join(''):'<p class="fx-note">Belum ada testimoni tampil. Jadilah peserta pertama yang bercerita setelah menyelesaikan paket.</p>';
+ }catch(e){
+  box.innerHTML='<p class="fx-note">Testimoni peserta belum bisa dimuat. Panel kirim tetap bisa dipakai setelah menyelesaikan paket.</p>';
+ }
+}
+loadTestimonials();
+
+/* ---- Sesi dan keamanan ---- */
+async function loadSessions(){
+ var body=$('sessions-body');if(!body)return;
+ if(!token()){
+  body.innerHTML='<p class="fx-note" style="margin-top:12px">Masuk akun untuk melihat dan mencabut sesi perangkat lain.</p><div class="fx-row"><a class="fx-btn" href="/login">Masuk Akun</a></div>';
+  return;
+ }
+ try{
+  var res=await api('/auth/sessions');
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'server');
+  var list=Array.isArray(res.d.sessions)?res.d.sessions:(Array.isArray(res.d)?res.d:[]);
+  if(!list.length){body.innerHTML='<p class="fx-note" style="margin-top:12px">Tidak ada daftar sesi dari server. Sesi perangkat ini tetap aktif.</p>';return}
+  body.innerHTML='<div class="fx-list">'+list.map(function(s){
+   var id=s.id||s.sessionId||'';
+   var label=s.device||s.label||s.userAgent||s.ua||'Perangkat peserta';
+   var when=s.created||s.createdAt||s.lastSeen||s.last_seen||'';
+   var current=s.current||s.isCurrent;
+   return '<div class="fx-item"><b>'+esc(String(label).slice(0,90))+'</b>'
+    +(current?' <span class="fx-badge on">Perangkat ini</span>':'')
+    +'<div class="fx-note" style="margin-top:6px">'+(when?'Masuk '+esc(fmtDate(when)):'Sesi aktif')+'</div>'
+    +(current?'':'<div class="fx-row"><button class="fx-btn ghost" type="button" data-revoke="'+esc(id)+'">Cabut Sesi Ini</button></div>')
+    +'</div>';
+  }).join('')+'</div>';
+  body.querySelectorAll('[data-revoke]').forEach(function(b){
+   b.onclick=async function(){
+    var msg=$('sessions-msg');b.disabled=true;b.textContent='Mencabut...';
+    try{
+     var res2=await api('/auth/sessions/revoke',{method:'POST',body:{id:b.dataset.revoke,sessionId:b.dataset.revoke}});
+     if(!res2.ok)throw new Error((res2.d&&res2.d.error)||'Sesi gagal dicabut.');
+     msg.className='fx-msg ok';msg.textContent='Sesi dicabut. Perangkat itu harus masuk lagi.';
+     loadSessions();
+    }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Sesi gagal dicabut.';b.disabled=false;b.textContent='Cabut Sesi Ini'}
+   };
+  });
+ }catch(e){
+  body.innerHTML='<p class="fx-note" style="margin-top:12px">Daftar sesi belum bisa dimuat dari server. Sesi perangkat ini tetap aktif, coba muat ulang sebentar lagi.</p>';
+ }
+}
+loadSessions();
+var del=$('delete-account');
+if(del)del.onclick=async function(){
+ var msg=$('delete-msg'),pw=$('delete-password').value;
+ if(!token()){msg.className='fx-msg err';msg.textContent='Masuk akun dulu. Hapus akun hanya untuk akun server yang sedang masuk.';return}
+ if(!pw){msg.className='fx-msg err';msg.textContent='Masukkan kata sandi akun untuk konfirmasi hapus.';$('delete-password').focus();return}
+ if(!$('delete-confirm').checked){msg.className='fx-msg err';msg.textContent='Centang kotak paham dulu. Penghapusan bersifat permanen.';return}
+ if(del.dataset.arm!=='1'){
+  del.dataset.arm='1';del.textContent='Klik Sekali Lagi, Akun Dihapus Permanen';
+  msg.className='fx-msg err';msg.textContent='Peringatan terakhir: profil, progres server, dan akses tertaut hilang permanen.';
+  setTimeout(function(){del.dataset.arm='';del.textContent='Hapus Akun Permanen'},6000);
+  return;
+ }
+ del.disabled=true;del.textContent='Menghapus akun...';
+ try{
+  var res=await api('/auth/delete',{method:'POST',body:{password:pw}});
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'Akun gagal dihapus. Periksa kata sandi.');
+  ['skd45-session','skd45-user','skd45-access','skd45-access-code','skd45-access-expires'].forEach(function(k){localStorage.removeItem(k)});
+  msg.className='fx-msg ok';msg.textContent='Akun dihapus permanen. Progres lokal di perangkat ini tidak ikut terhapus. Mengalihkan ke beranda...';
+  setTimeout(function(){location.href='/'},1400);
+ }catch(err){
+  msg.className='fx-msg err';msg.textContent=err.message||'Akun gagal dihapus.';
+  del.disabled=false;del.dataset.arm='';del.textContent='Hapus Akun Permanen';
+ }
+};
+
+/* segarkan panel setelah sinkron akun selesai */
+setTimeout(function(){loadOrders();loadReferral();loadSessions();paintEbook();paintBank();drawScoreCard();paintTestimonialForm();paintReminder()},2500);
+})();
+</script>
 <script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=1" defer></script>
-</body></html>
+<script>/* tangkap kode mitra ?ref= sekali per sesi, simpan untuk daftar dan bayar */
+(function(){try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9_-]{3,40}$/.test(r)){localStorage.setItem('skd45-ref',r);localStorage.setItem('skd45-ref-at',new Date().toISOString());var k='skd45-ref-clicked-'+r;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');fetch('https://skd45-api.houseartbase.workers.dev/referral/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:r}),keepalive:true}).catch(function(){})}}}catch(e){}})();
+</script></body></html>
