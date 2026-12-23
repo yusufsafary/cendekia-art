@@ -596,17 +596,17 @@ button,a{touch-action:manipulation}
 <aside class="dash-side">
 <section class="card" aria-label="Akses paket">
 <div class="card-head"><div><div class="card-k">AKSES PAKET</div><h2>Paketmu</h2></div></div>
-<div class="plan" id="plan-gratis"><b>Mini Tryout</b><span class="badge on">AKTIF</span>
-<p>Paket 01 penuh 110 soal, timer, skor, pembahasan. Gratis tanpa daftar.</p>
+<div class="plan" id="plan-gratis"><b>Paket 01 · Diagnosis</b><span class="badge on">AKTIF</span>
+<p>Simulasi penuh 110 soal untuk melihat posisi awal dan subtes yang paling bocor. Gratis tanpa daftar.</p>
 <a class="btn ghost" href="/#simulasi">Mulai Simulasi</a></div>
 <div class="plan" id="plan-dasar"><b>Program SKD Dasar · Rp29rb</b><span class="badge" id="badge-dasar">BELUM AKTIF</span>
-<p>Paket 01–05, 475 soal unik, skor per subtes, analisis, Peta Belajar SKD enam tahap.</p>
+<p>Lima simulasi, 475 soal unik, pembahasan dua lapis, analisis, dan Peta Belajar enam tahap untuk membangun ritme.</p>
 <a class="btn ghost" href="/bayar?paket=dasar" id="cta-dasar">Bayar QRIS Dasar</a></div>
 <div class="plan" id="plan-lengkap"><b>Program SKD Lengkap · Rp49rb</b><span class="badge" id="badge-lengkap">BELUM AKTIF</span>
-<p>Paket 01–10, 680 soal unik, analisis penuh, ebook lengkap 311 halaman.</p>
+<p>Sepuluh simulasi, 680 soal unik, analisis penuh, dan ebook 311 halaman untuk gladi penuh sampai hari H.</p>
 <a class="btn" href="/bayar?paket=lengkap" id="cta-lengkap">Bayar QRIS Lengkap</a></div>
 <div class="msg" id="plan-msg" role="status"></div>
-<p class="note">Sekali bayar, bukan langganan. Pembayaran QRIS arthouse, akses dibuka manual setelah pembayaran cocok dengan riwayat transaksi.</p>
+<p class="note">Sekali bayar, bukan langganan, akses sampai 21 Februari 2027. Setelah pembayaran QRIS terverifikasi, akses aktif di akun ini.</p>
 </section>
 
 <section class="card" aria-label="Profil peserta">
@@ -960,7 +960,7 @@ if(answered>0)$('progress-note').textContent=done+' paket selesai, '+answered+' 
   }else if(firstLocked!==null){
     var naik=pkgTier(firstLocked)===1;
     t.textContent=naik?'Naik ke Program SKD Dasar':'Naik ke Program SKD Lengkap';
-    n.textContent=naik?'Paket gratis selesai. Dasar Rp29rb membuka Paket 02–05, total 475 soal unik.':'Paket Dasar tuntas. Lengkap Rp49rb membuka Paket 06–10 dan ebook 311 halaman.';
+    n.textContent=naik?'Diagnosis selesai. Dasar Rp29rb memberi lima simulasi dan 475 soal unik untuk menutup bocor dan membangun ritme.':'Lima simulasi tuntas. Naik ke Lengkap untuk lima simulasi berikutnya, bank soal penuh, dan ebook 311 halaman.';
     c.textContent=naik?'Bayar QRIS Rp29rb →':'Bayar QRIS Rp49rb →';
     c.href='/bayar?paket='+(naik?'dasar':'lengkap');
     alt.textContent='Lihat Peta Belajar';
