@@ -66,30 +66,59 @@ function recordRoadmapActivity(kind,data){
 const target=new Date('2027-02-02T00:00:00+07:00');
 const sisaHariSKD=()=>Math.max(0,Math.floor((target-Date.now())/864e5));
 /* ===== CAT engine 110 soal: soal dari server, tanpa kunci jawaban ===== */
-let QS=[],REVIEW=null,pkgLoaded=false,pkgLoading=false,pkgLoadPromise=null,pkgLoadError=false;
+let QS=[],REVIEW=null,pkgLoaded=false,pkgLoading=false,pkgLoadPromise=null,pkgLoadError=false,pkgLoadedFor=0,pkgLoadingFor=0;
 function cachedPackage(n){try{const c=JSON.parse(localStorage.getItem('skd45-qs-'+n)||'null');return Array.isArray(c)&&c.length===110?c:null}catch(e){return null}}
-async function loadPackage(n){
- if(lockedPkg(n)){QS=[];REVIEW=null;pkgLoaded=false;pkgLoadError=false;return false}
- if(pkgLoading&&pkgLoadPromise)return pkgLoadPromise;
- const cached=cachedPackage(n);
- if(cached){QS=cached;pkgLoaded=true;pkgLoadError=false}
- pkgLoading=true;
- pkgLoadPromise=(async()=>{
+function paintStart(){try{if(typeof showStart==='function')showStart()}catch(e){}}
+async function fetchPackageOnce(n){
+ /* Paket 01 gratis: soal tanpa kunci jawaban disajikan statis satu domain agar
+    tidak bergantung pada workers.dev. Paket berbayar tetap hanya dari server. */
+ if(n===1){
   try{
-   const{ok,status,d}=await apiFetch('/questions/package?n='+n,{timeout:10000});
-   if(ok&&d&&Array.isArray(d.questions)&&d.questions.length===110){
-    QS=d.questions;pkgLoaded=true;pkgLoadError=false;
-    try{localStorage.setItem('skd45-qs-'+n,JSON.stringify(QS))}catch(e){}
-   }else if(status===403){
-    QS=[];pkgLoaded=false;pkgLoadError=false;toast('Paket '+n+' terkunci di server. Bayar '+(n<=5?'Paket Dasar Rp29rb':'Paket Lengkap Rp49rb')+' untuk membuka.');
-   }else{throw new Error('server')}
-  }catch(e){
-   if(cached){QS=cached;pkgLoaded=true;pkgLoadError=false}
-   else{pkgLoaded=false;pkgLoadError=true;toast('Soal belum bisa dimuat. Periksa koneksi lalu klik Coba Muat Lagi.')}
+   const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),5000);
+   try{
+    const r=await fetch('assets/paket-01.json?v=1',{signal:ctrl.signal});
+    if(r.ok){const d=await r.json();if(d&&Array.isArray(d.questions)&&d.questions.length===110)return{ok:true,status:200,d}}
+   }finally{clearTimeout(timer)}
+  }catch(e){}
+ }
+ return apiFetch('/questions/package?n='+n,{timeout:6000});
+}
+async function loadPackage(n){
+ if(lockedPkg(n)){QS=[];REVIEW=null;pkgLoaded=false;pkgLoadedFor=0;pkgLoadError=false;return false}
+ if(pkgLoading&&pkgLoadPromise){
+  if(pkgLoadingFor===n)return pkgLoadPromise;
+  await pkgLoadPromise.catch(()=>false);
+  if(pkg!==n)return pkgLoadedFor===n;
+  return loadPackage(n);
+ }
+ const cached=cachedPackage(n);
+ if(cached){QS=cached;pkgLoaded=true;pkgLoadedFor=n;pkgLoadError=false;paintStart()}
+ pkgLoading=true;pkgLoadingFor=n;
+ pkgLoadPromise=(async()=>{
+  let lastStatus=0;
+  for(let attempt=0;attempt<2;attempt++){
+   try{
+    const{ok,status,d}=await fetchPackageOnce(n);lastStatus=status;
+    if(ok&&d&&Array.isArray(d.questions)&&d.questions.length===110){
+     if(pkg===n){QS=d.questions;pkgLoaded=true;pkgLoadedFor=n;pkgLoadError=false}
+     try{localStorage.setItem('skd45-qs-'+n,JSON.stringify(d.questions))}catch(e){}
+     break;
+    }
+    if(status===403){
+     if(pkg===n){QS=[];pkgLoaded=false;pkgLoadedFor=0;pkgLoadError=false}
+     toast('Paket '+n+' terkunci di server. Bayar '+(n<=5?'Paket Dasar Rp29rb':'Paket Lengkap Rp49rb')+' untuk membuka.');
+     break;
+    }
+    throw new Error('server '+status);
+   }catch(e){
+    if(attempt===0)await new Promise(r=>setTimeout(r,400));
+    else if(pkg===n&&!cached){pkgLoaded=false;pkgLoadedFor=0;pkgLoadError=true;toast('Soal belum bisa dimuat. Periksa koneksi lalu klik Coba Muat Lagi.')}
+   }
   }
-  pkgLoading=false;pkgLoadPromise=null;
+  pkgLoading=false;pkgLoadingFor=0;pkgLoadPromise=null;
   try{REVIEW=JSON.parse(localStorage.getItem('skd45-review-'+n)||'null')}catch(e){REVIEW=null}
-  return pkgLoaded;
+  if(pkg===n)paintStart();
+  return pkgLoadedFor===n;
  })();
  return pkgLoadPromise;
 }
@@ -220,7 +249,7 @@ const pkgSel=$('#pkg-select');
 if(pkgSel){[...pkgSel.options].forEach(o=>{const n=+o.value;o.textContent='Paket '+String(n).padStart(2,'0')+' · 110 soal'+(lockedPkg(n)?' · 🔒 '+(n<=5?'Dasar Rp29rb':'Lengkap Rp49rb'):' · terbuka')});
  pkgSel.value=String(pkg);
  pkgSel.onchange=async()=>{save();pkg=+pkgSel.value;localStorage.setItem('skd45-pkg',pkg);
-  QS=[];REVIEW=null;pkgLoaded=false;loadState(pkg);deadline=0;rankSent=false;
+  QS=[];REVIEW=null;pkgLoaded=false;pkgLoadedFor=0;pkgLoadError=false;loadState(pkg);deadline=0;rankSent=false;
   $('#console-title').textContent='CAT SKD · PAKET '+String(pkg).padStart(2,'0');
   $('#timer').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
   started=false;finishArm=false;showStart();

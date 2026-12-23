@@ -33,6 +33,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EducationalOrganization", "@id": "https://cendekia.art/#organisasi", "name": "Cendekia.art", "url": "https://cendekia.art/", "logo": "https://cendekia.art/assets/icon-512.png?v=4", "email": "houseartbase@gmail.com", "sameAs": ["https://x.com/cendekiaart", "https://www.tiktok.com/@cendekiaedu", "https://www.instagram.com/cendekiaapp/"], "description": "Platform belajar Indonesia dengan Program SKD CPNS 2026/2027: simulasi CAT, bank soal, ebook, analisis skor, dan Peta Belajar SKD."}, {"@type": "WebSite", "@id": "https://cendekia.art/#situs", "url": "https://cendekia.art/", "name": "Cendekia.art", "inLanguage": "id-ID", "publisher": {"@id": "https://cendekia.art/#organisasi"}}, {"@type": "WebPage", "@id": "https://cendekia.art/#halaman", "url": "https://cendekia.art/", "name": "Tryout SKD CPNS 2026/2027 Online Gratis | Cendekia.art", "description": "Tryout SKD CPNS 2026/2027 online format CAT: 110 soal TWK, TIU, TKP, timer 100 menit, 680 soal unik, pembahasan, dan Peta Belajar enam tahap.", "inLanguage": "id-ID", "isPartOf": {"@id": "https://cendekia.art/#situs"}, "primaryImageOfPage": "https://cendekia.art/assets/og-cendekia.png?v=3", "datePublished": "2026-12-22", "dateModified": "2026-12-23", "author": {"@id": "https://cendekia.art/#organisasi"}, "publisher": {"@id": "https://cendekia.art/#organisasi"}}, {"@type": "Course", "name": "Program SKD CPNS 2026/2027 Cendekia.art", "description": "Persiapan Seleksi Kompetensi Dasar CPNS dengan simulasi CAT 110 soal, bank 680 soal unik TWK TIU TKP, pembahasan tiap soal, analisis skor terhadap ambang, dan Peta Belajar enam tahap.", "provider": {"@id": "https://cendekia.art/#organisasi"}, "inLanguage": "id-ID", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}, "offers": [{"@type": "Offer", "name": "Paket 01 Gratis", "price": "0", "priceCurrency": "IDR", "availability": "https://schema.org/InStock", "url": "https://cendekia.art/#paket"}, {"@type": "Offer", "name": "Program SKD Dasar", "price": "29000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock", "url": "https://cendekia.art/bayar?paket=dasar", "validThrough": "2027-02-21"}, {"@type": "Offer", "name": "Program SKD Lengkap", "price": "49000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock", "url": "https://cendekia.art/bayar?paket=lengkap", "validThrough": "2027-02-21"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah soalnya bocoran soal asli?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Semua soal disusun mengikuti kisi-kisi resmi SKD (TWK 30, TIU 35, TKP 45) dengan tingkat kesulitan setara ujian. Kami tidak menjual bocoran dan tidak menjanjikan kelulusan."}}, {"@type": "Question", "name": "Saya bekerja. Apakah rencana belajarnya masih realistis?", "acceptedAnswer": {"@type": "Answer", "text": "Rencana dirancang bertahap selama 60–90 menit per hari sepulang kerja, dengan simulasi penuh pada akhir pekan. Kalkulator target membantu menyesuaikan beban belajar dengan waktu yang tersedia."}}, {"@type": "Question", "name": "Berapa lama akses paket berbayar?", "acceptedAnswer": {"@type": "Answer", "text": "Sekali bayar, akses aktif sampai SKD selesai pada 21 Februari 2027. Tidak ada langganan dan tidak ada perpanjangan otomatis."}}, {"@type": "Question", "name": "Pembayaran bisa lewat apa?", "acceptedAnswer": {"@type": "Answer", "text": "Klik paket yang dipilih, scan QRIS arthouse, bayar nominal persis, lalu kirim konfirmasi. Akses dibuka manual setelah pembayaran cocok dengan riwayat transaksi."}}]}]}</script>
 <!-- /seo-cendekia -->
 
+<link rel="preconnect" href="https://skd45-api.houseartbase.workers.dev" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,600;1,9..144,900&family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1581,7 +1582,33 @@ html.dark .lede,html.dark .sec-head p,html.dark .faq .a,html.dark .start-panel p
 <a href="#paket" data-nav="paket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg><span>Paket</span></a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/app.js?v=30"></script>
+<script src="assets/app.js?v=31"></script>
+<script>/* watchdog MEMUAT + service worker selalu diperbarui dari beranda */
+(function(){
+ if('serviceWorker' in navigator){
+  var hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('/sw.js').then(function(reg){reg.update().catch(function(){})}).catch(function(){});
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+   if(hadController&&!sessionStorage.getItem('cendekia-sw-reloaded')){
+    sessionStorage.setItem('cendekia-sw-reloaded','1');location.reload();
+   }
+  });
+ }
+ var sejak=Date.now();
+ var cek=setInterval(function(){
+  var b=document.getElementById('start-btn');if(!b){clearInterval(cek);return}
+  if(!/memuat/i.test(b.textContent)){clearInterval(cek);return}
+  if(Date.now()-sejak>14000){
+   clearInterval(cek);
+   var t=document.getElementById('start-title'),d=document.getElementById('start-desc');
+   if(t)t.textContent='Soal belum termuat';
+   if(d)d.textContent='Koneksi ke server soal terlalu lama. Jawaban dan progresmu aman. Klik tombol di bawah untuk memuat ulang halaman.';
+   b.textContent='Coba Muat Lagi \u2192';
+   b.onclick=function(){location.reload()};
+  }
+ },1000);
+})();
+</script>
 <script src="assets/traffic.js?v=1" defer></script>
 <script>/* tangkap kode mitra ?ref= sekali per sesi, simpan untuk daftar dan bayar */
 (function(){try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9_-]{3,40}$/.test(r)){localStorage.setItem('skd45-ref',r);localStorage.setItem('skd45-ref-at',new Date().toISOString());var k='skd45-ref-clicked-'+r;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');fetch('https://skd45-api.houseartbase.workers.dev/referral/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:r}),keepalive:true}).catch(function(){})}}}catch(e){}})();
