@@ -42,3 +42,9 @@ Tryout SKD CPNS 2026/2027 online dan platform simulasi CAT SKD CPNS 2026/2027 di
 - [Materi TKP CPNS 2026/2027 Lengkap](https://cendekia.art/materi-tkp-cpns): Materi TKP CPNS 2026/2027 lengkap: enam aspek penilaian, 45 soal skor 1 sampai 5, ambang 166 dari 225, cara memilih opsi skor tertinggi.
 - [Cara Menghitung Skor SKD CPNS](https://cendekia.art/cara-menghitung-skor-skd): Cara menghitung skor SKD CPNS: TWK dan TIU benar 5 poin, TKP bernilai 1 sampai 5, skor maksimal 550, ambang 65, 80, 166, target aman 415.
 - [Jadwal CPNS 2026/2027 dan Tahap Seleksi SKD](https://cendekia.art/jadwal-cpns-2026-2027): Jadwal CPNS 2026/2027: pendaftaran SSCASN diperpanjang sampai 27 Desember 2026 menurut BKN, tahapan seleksi, dan cara memantau pengumuman resmi SKD.
+
+## Fitur 23 Des 2026
+- [Pusat Materi SKD](https://cendekia.art/materi): materi TWK TIU TKP per topik, pencarian materi, pelajaran terarah, tanya mentor.
+- [Program Mitra Referral](https://cendekia.art/mitra): komisi referral 20 persen setelah pembayaran terverifikasi, pencairan manual berkala.
+- [Program Belajar](https://cendekia.art/program): SKD CPNS aktif, SKB PPPK dan sekolah kedinasan dalam penyiapan.
+- Pesanan QRIS memiliki ID pesanan, invoice, dan status verifikasi. Ebook Paket Lengkap diunduh dari dashboard akun setelah akses aktif.

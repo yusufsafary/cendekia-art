@@ -1258,7 +1258,8 @@ if(tickEl)new IntersectionObserver(es=>es.forEach(e=>tickEl.classList.toggle('pa
     const prog=JSON.parse(localStorage.getItem('skd45-progress-'+n)||'null');
     const rev=JSON.parse(localStorage.getItem('skd45-review-'+n)||'null');
     const qs=JSON.parse(localStorage.getItem('skd45-qs-'+n)||'null');
-    if(!prog||!prog.finished||!Array.isArray(rev))continue;
+    const res=JSON.parse(localStorage.getItem('skd45-result-'+n)||'null');
+    if(!prog||(!prog.finished&&!res)||!Array.isArray(rev))continue;
     const flags=new Set(prog.flags||[]);
     rev.forEach((rv,i)=>{
      const a=prog.answers?prog.answers[i]:undefined;

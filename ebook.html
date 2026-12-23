@@ -342,7 +342,7 @@ button,a{touch-action:manipulation}
 .fx-check input{width:20px;height:20px;flex:none;margin-top:2px}
 .fx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 @media(min-width:560px){.fx-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.fx-stat{border:1.5px solid #d8d0ba;background:#fff;padding:12px;min-width:0}
+.fx-stat{border:1.5px solid #d8d0ba;background:#fff;color:#17130c;padding:12px;min-width:0}
 .fx-stat b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
 .fx-stat span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6d6350;text-transform:uppercase}
 .fx-badge{display:inline-block;padding:4px 10px;border:1.5px solid #17130c;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#ece5d3;color:#17130c}
@@ -350,7 +350,7 @@ button,a{touch-action:manipulation}
 .fx-badge.wait{background:#fdf6e3;border-color:#9a6a08;color:#9a6a08}
 .fx-badge.bad{background:#f7e3e0;border-color:#a61c14;color:#a61c14}
 .fx-list{display:grid;gap:10px;margin-top:14px}
-.fx-item{border:1.5px solid #d8d0ba;background:#fff;padding:14px;min-width:0;overflow-wrap:anywhere}
+.fx-item{border:1.5px solid #d8d0ba;background:#fff;color:#17130c;padding:14px;min-width:0;overflow-wrap:anywhere}
 .fx-item dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:14px}
 .fx-item dt{color:#6d6350;font-weight:700}.fx-item dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .fx-msg{margin-top:14px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
@@ -408,7 +408,7 @@ button,a{touch-action:manipulation}
   </div>
 </div><div class="wrap">
 <div class="grid">
-  <div class="cover"><img fetchpriority="high" decoding="async" src="/assets/ebook-cover.webp?v=5" width="640" height="905" alt="Sampul Ebook SKD Edisi Lengkap"><div class="lock">AKSES TERKUNCI</div></div>
+  <div class="cover"><img fetchpriority="high" decoding="async" src="/assets/ebook-cover.webp?v=5" width="640" height="905" alt="Sampul Ebook SKD Edisi Lengkap"><div class="lock" id="ebook-lock">AKSES TERKUNCI</div></div>
   <main>
     <div class="kicker">EBOOK SKD CPNS 2026/2027 · EDISI LENGKAP</div>
     <h1>311 halaman.<br><em>Siap, bukan nekat.</em></h1>
@@ -422,10 +422,16 @@ button,a{touch-action:manipulation}
       <li>Materi TKP: enam aspek, profil jawaban bernilai lima, prinsip memilih jawaban.</li>
       <li>Rencana belajar harian, bank soal TWK 180, TIU 350, TKP 150, lampiran kerja dan daftar periksa hari ujian.</li>
     </ul>
-    <section class="panel" aria-label="Minta akses ebook">
+    <section class="panel" aria-label="Akses ebook peserta Lengkap">
       <h2>Akses peserta Paket Lengkap</h2>
-      <p>Ebook tidak dibuka untuk unduhan bebas. Bayar Paket Lengkap Rp49rb memakai QRIS arthouse, lalu kirim konfirmasi pembayaran. File ebook PDF dikirim manual ke kontak peserta Lengkap setelah pembayaran terverifikasi, umumnya hari yang sama dan paling lambat 1×24 jam. Isinya materi, strategi, rencana belajar, dan bank 680 soal yang sama dengan paket web, boleh disimpan untuk belajar pribadi, tidak untuk dibagikan ulang. setelah pembayaran terverifikasi.</p>
-      <a class="btn" href="/bayar?paket=lengkap" style="display:inline-block;text-decoration:none">Bayar QRIS Paket Lengkap Rp49.000</a><p class="note">Setelah bayar, isi konfirmasi di halaman pembayaran. Link akses dikirim ke kontakmu setelah verifikasi.</p>
+      <p>Ebook tidak dibuka untuk unduhan bebas. Bayar Paket Lengkap Rp49rb memakai QRIS arthouse, merchant pembayaran resmi Cendekia.art, lalu kirim konfirmasi pembayaran. Setelah akses Lengkap aktif, <b>ebook PDF diunduh langsung dari dashboard peserta</b>, bukan dikirim manual. Isinya materi, strategi, rencana belajar, dan bank 680 soal yang sama dengan paket web, boleh disimpan untuk belajar pribadi, tidak untuk dibagikan ulang.</p>
+      <div class="fx-row">
+        <button class="fx-btn red" type="button" id="ebook-download" style="display:none">Unduh Ebook PDF dari Dashboard</button>
+        <a class="btn" href="/bayar?paket=lengkap" id="ebook-buy" style="display:inline-block;text-decoration:none">Bayar QRIS Paket Lengkap Rp49.000</a>
+        <a class="fx-btn ghost" href="/user">Buka Dashboard</a>
+      </div>
+      <div class="fx-msg" id="ebook-msg" role="status"></div>
+      <p class="note" id="ebook-state">Sudah peserta Lengkap? Masuk akun yang sama, tombol unduh tampil di sini dan di dashboard. Peserta Dasar bisa upgrade Rp20.000 menuju Lengkap.</p>
     </section>
     <p class="note">Bukan bocoran soal, bukan janji lulus, bukan afiliasi BKN atau SSCASN. Seleksi CPNS resmi tidak dipungut biaya.</p>
   </main>
@@ -474,6 +480,51 @@ button,a{touch-action:manipulation}
 <nav aria-label="Panduan SKD" class="pb-foot-guides" style="position:static;z-index:auto;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-top:1px solid #3d3524;max-width:1120px;margin:22px auto 0;padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:2px 24px;box-sizing:border-box"><span style="grid-column:1/-1;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:#c9bfa3;margin-bottom:8px">PANDUAN SKD</span><a href="/tryout-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Tryout SKD CPNS</a><a href="/bank-soal-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Bank Soal SKD</a><a href="/soal-twk-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Soal TWK CPNS</a><a href="/soal-tiu-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Soal TIU CPNS</a><a href="/soal-tkp-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Soal TKP CPNS</a><a href="/passing-grade-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Passing Grade SKD</a><a href="/materi-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi SKD CPNS</a><a href="/latihan-soal-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Latihan Soal SKD</a><a href="/contoh-soal-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Contoh Soal SKD</a><a href="/cara-belajar-skd-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Cara Belajar SKD</a><a href="/simulasi-cat-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Simulasi CAT SKD</a><a href="/ebook" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Ebook SKD</a><a href="/link-resmi" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Link Resmi CPNS</a><a href="/materi-twk-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi TWK CPNS</a><a href="/materi-tiu-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi TIU CPNS</a><a href="/materi-tkp-cpns" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Materi TKP CPNS</a><a href="/cara-menghitung-skor-skd" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Cara Menghitung Skor SKD</a><a href="/jadwal-cpns-2026-2027" style="display:flex;align-items:center;min-height:42px;margin:0;padding:8px 2px;color:#e8e0c8;text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px solid #2c2517">Jadwal CPNS 2026/2027</a></nav></footer>
 </div>
 
+<script>
+/* ebook: tombol unduh dashboard untuk peserta Lengkap aktif */
+(function(){
+ var API='https://skd45-api.houseartbase.workers.dev';
+ function level(){try{var u=JSON.parse(localStorage.getItem('skd45-user')||'{}');return u.level||localStorage.getItem('skd45-access')||'gratis'}catch(e){return localStorage.getItem('skd45-access')||'gratis'}}
+ function paint(){
+  var lv=level(),btn=document.getElementById('ebook-download'),buy=document.getElementById('ebook-buy'),lock=document.getElementById('ebook-lock'),state=document.getElementById('ebook-state');
+  if(lv==='lengkap'){
+   if(btn)btn.style.display='';
+   if(buy)buy.style.display='none';
+   if(lock)lock.textContent='AKSES LENGKAP AKTIF';
+   if(state)state.textContent='Akses Lengkap aktif di perangkat ini. Klik tombol unduh, berkas PDF turun langsung dari server.';
+  }else if(lv==='dasar'){
+   if(buy){buy.href='/bayar?paket=upgrade';buy.textContent='Upgrade ke Lengkap Rp20.000'}
+   if(state)state.textContent='Kamu peserta Paket Dasar. Upgrade Rp20.000 membuka Paket 06-10 dan ebook yang diunduh dari dashboard setelah Lengkap aktif.';
+  }
+ }
+ paint();
+ var btn=document.getElementById('ebook-download');
+ if(btn)btn.onclick=async function(){
+  var msg=document.getElementById('ebook-msg');
+  btn.disabled=true;btn.textContent='Menyiapkan ebook...';
+  if(msg){msg.className='fx-msg';msg.textContent='Meminta berkas ebook ke server...'}
+  try{
+   var h={};var t=localStorage.getItem('skd45-session');if(t)h.Authorization='Bearer '+t;
+   var c=localStorage.getItem('skd45-access-code');if(c)h['X-Access-Code']=c;
+   var r=await fetch(API+'/ebook/download',{headers:h});
+   var ct=r.headers.get('content-type')||'';
+   if(ct.indexOf('application/json')>=0){
+    var d=await r.json().catch(function(){return null});
+    if(r.ok&&d&&(d.url||d.downloadUrl)){location.href=d.url||d.downloadUrl;if(msg){msg.className='fx-msg ok';msg.textContent='Unduhan ebook dimulai.'}return}
+    throw new Error((d&&d.error)||(r.status===403?'Ebook terkunci. Akses Paket Lengkap harus aktif dulu, lalu unduh dari dashboard.':'Ebook belum bisa diunduh. Coba lagi sebentar.'));
+   }
+   if(!r.ok)throw new Error(r.status===403?'Ebook terkunci. Akses Paket Lengkap harus aktif dulu, lalu unduh dari dashboard.':'Ebook belum bisa diunduh. Coba lagi sebentar.');
+   var blob=await r.blob();
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Cendekia-Ebook-Lengkap-311-Halaman.pdf';a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+   if(msg){msg.className='fx-msg ok';msg.textContent='Ebook PDF diunduh. Simpan untuk belajar pribadi, jangan dibagikan ulang.'}
+  }catch(err){
+   if(msg){msg.className='fx-msg err';msg.textContent=err.message||'Ebook belum bisa diunduh.'}
+  }
+  btn.disabled=false;btn.textContent='Unduh Ebook PDF dari Dashboard';
+ };
+})();
+</script>
 <script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=1" defer></script>
 <script>/* tangkap kode mitra ?ref= sekali per sesi, simpan untuk daftar dan bayar */
 (function(){try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9_-]{3,40}$/.test(r)){localStorage.setItem('skd45-ref',r);localStorage.setItem('skd45-ref-at',new Date().toISOString());var k='skd45-ref-clicked-'+r;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');fetch('https://skd45-api.houseartbase.workers.dev/referral/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:r}),keepalive:true}).catch(function(){})}}}catch(e){}})();

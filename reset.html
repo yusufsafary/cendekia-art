@@ -341,7 +341,7 @@ button,a{touch-action:manipulation}
 .fx-check input{width:20px;height:20px;flex:none;margin-top:2px}
 .fx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 @media(min-width:560px){.fx-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.fx-stat{border:1.5px solid #d8d0ba;background:#fff;padding:12px;min-width:0}
+.fx-stat{border:1.5px solid #d8d0ba;background:#fff;color:#17130c;padding:12px;min-width:0}
 .fx-stat b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
 .fx-stat span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6d6350;text-transform:uppercase}
 .fx-badge{display:inline-block;padding:4px 10px;border:1.5px solid #17130c;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#ece5d3;color:#17130c}
@@ -349,7 +349,7 @@ button,a{touch-action:manipulation}
 .fx-badge.wait{background:#fdf6e3;border-color:#9a6a08;color:#9a6a08}
 .fx-badge.bad{background:#f7e3e0;border-color:#a61c14;color:#a61c14}
 .fx-list{display:grid;gap:10px;margin-top:14px}
-.fx-item{border:1.5px solid #d8d0ba;background:#fff;padding:14px;min-width:0;overflow-wrap:anywhere}
+.fx-item{border:1.5px solid #d8d0ba;background:#fff;color:#17130c;padding:14px;min-width:0;overflow-wrap:anywhere}
 .fx-item dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:14px}
 .fx-item dt{color:#6d6350;font-weight:700}.fx-item dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .fx-msg{margin-top:14px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
@@ -408,13 +408,24 @@ button,a{touch-action:manipulation}
 </div><div class="wrap">
 <main><div class="kicker">LUPA KATA SANDI</div>
 <h1>Reset akses.<br><em>Tanpa panik.</em></h1>
-<p class="lead">Reset memakai kode pemulihan yang ditampilkan sekali saat daftar. Progres dan akses paket di akun server tidak hilang.</p>
+<p class="lead">Reset memakai kode pemulihan yang ditampilkan sekali saat daftar, atau kode yang dikirim ke email terdaftar. Progres dan akses paket di akun server tidak hilang. Kode reset WhatsApp belum tersedia.</p>
 <div class="grid">
 <section class="card" aria-label="Formulir reset"><h2>Buat kata sandi baru</h2>
 <form id="reset-form">
 <label for="contact">WhatsApp atau email terdaftar</label>
 <input id="contact" type="text" autocomplete="username" required placeholder="08xxxxxxxxxx atau email">
-<label>Kode pemulihan<input id="recovery" type="text" autocomplete="off" required placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label>
+<label for="reset-mode">Cara reset</label>
+<select id="reset-mode" class="fx-select" style="margin-bottom:6px">
+<option value="recovery" selected>Kode pemulihan saat daftar</option>
+<option value="email">Kode dari email terdaftar</option>
+</select>
+<div id="email-code-wrap" style="display:none">
+<p class="fx-note" style="margin-top:8px">Kami kirim kode reset ke email terdaftar. Kode reset WhatsApp belum tersedia, jadi cara ini hanya untuk akun email.</p>
+<div class="fx-row"><button class="fx-btn ghost" type="button" id="reset-request">Kirim Kode ke Email</button></div>
+<label>Kode dari email<input id="email-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Kode dari email" maxlength="10"></label>
+<div class="fx-msg" id="reset-request-msg" role="status"></div>
+</div>
+<label id="recovery-label">Kode pemulihan<input id="recovery" type="text" autocomplete="off" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label>
 <label for="password">Kata sandi baru</label>
 <input id="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Minimal 8 karakter">
 <label for="password2">Ulangi kata sandi baru</label>
@@ -486,16 +497,41 @@ var API='https://skd45-api.houseartbase.workers.dev';
 async function apiPost(path,body){var r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d:d}}
 function saveSession(d){localStorage.setItem('skd45-session',d.token);localStorage.setItem('skd45-user',JSON.stringify(d.user));localStorage.setItem('skd45-access',d.user.level||'gratis');if(d.user.expires)localStorage.setItem('skd45-access-expires',d.user.expires);localStorage.removeItem('skd45-cred')}
 try{var u=JSON.parse(localStorage.getItem('skd45-user')||'{}');if(u.contact)$('contact').value=u.contact}catch(e){}
+var resetModeEl=$('reset-mode');
+function paintResetMode(){
+ var emailMode=resetModeEl&&resetModeEl.value==='email';
+ var wrap=$('email-code-wrap'),lab=$('recovery-label');
+ if(wrap)wrap.style.display=emailMode?'block':'none';
+ if(lab)lab.style.display=emailMode?'none':'';
+}
+if(resetModeEl){resetModeEl.onchange=paintResetMode;paintResetMode()}
+if($('reset-request'))$('reset-request').onclick=async function(){
+ var contact=$('contact').value.trim(),msg=$('reset-request-msg');
+ if(contact.indexOf('@')<0){msg.className='fx-msg err';msg.textContent='Kode reset hanya dikirim ke email terdaftar. Kode reset WhatsApp belum tersedia.';$('contact').focus();return}
+ this.disabled=true;msg.className='fx-msg';msg.textContent='Mengirim kode reset ke email...';
+ try{
+  var res=await apiPost('/auth/reset/request',{contact:contact,email:contact});
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'Kode reset gagal dikirim. Coba lagi sebentar.');
+  msg.className='fx-msg ok';msg.textContent='Bila email itu terdaftar, kode reset terkirim ke '+contact+'. Periksa kotak masuk dan folder spam.';
+ }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Kode reset gagal dikirim.'}
+ this.disabled=false;
+};
 $('reset-form').onsubmit=async function(e){e.preventDefault();
  var contact=$('contact').value.trim(),recovery=$('recovery').value.trim(),pw=$('password').value,pw2=$('password2').value;
+ var emailMode=resetModeEl&&resetModeEl.value==='email';
+ var emailCode=$('email-code')?$('email-code').value.trim():'';
  if(pw.length<8){$('msg').textContent='Kata sandi minimal 8 karakter.';return}
  if(pw!==pw2){$('msg').textContent='Ulangi kata sandi belum sama.';return}
- $('msg').textContent='Memeriksa kode pemulihan...';
+ if(emailMode&&emailCode.length<4){$('msg').textContent='Masukkan kode dari email terdaftar, atau minta kode baru.';return}
+ if(!emailMode&&!recovery){$('msg').textContent='Masukkan kode pemulihan yang ditampilkan saat daftar.';return}
+ $('msg').textContent=emailMode?'Memeriksa kode dari email...':'Memeriksa kode pemulihan...';
  try{
-  var res=await apiPost('/auth/reset',{contact:contact,recovery:recovery,password:pw});
+  var res=emailMode
+   ?await apiPost('/auth/reset/confirm',{contact:contact,email:contact,code:emailCode,password:pw})
+   :await apiPost('/auth/reset',{contact:contact,recovery:recovery,password:pw});
   if(!res.ok){$('msg').textContent=(res.d&&res.d.error)||'Reset gagal. Coba lagi sebentar.';return}
   localStorage.removeItem('skd45-session');
-  $('msg').innerHTML='Kata sandi baru tersimpan di server. <b>Kode pemulihan barumu: '+res.d.recovery+'</b><br>Simpan kode baru ini, kode lama tidak berlaku lagi. <a href="/login"><b>Sudah saya simpan, masuk →</b></a>';
+  $('msg').innerHTML='Kata sandi baru tersimpan di server.'+(res.d&&res.d.recovery?' <b>Kode pemulihan barumu: '+res.d.recovery+'</b><br>Simpan kode baru ini, kode lama tidak berlaku lagi.':'')+' <a href="/login"><b>Masuk dengan kata sandi baru →</b></a>';
  }catch(err){$('msg').textContent='Koneksi ke server gagal. Periksa internet lalu coba lagi.'}
 };
 </script><script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=1" defer></script>

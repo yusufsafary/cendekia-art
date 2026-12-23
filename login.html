@@ -341,7 +341,7 @@ button,a{touch-action:manipulation}
 .fx-check input{width:20px;height:20px;flex:none;margin-top:2px}
 .fx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 @media(min-width:560px){.fx-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.fx-stat{border:1.5px solid #d8d0ba;background:#fff;padding:12px;min-width:0}
+.fx-stat{border:1.5px solid #d8d0ba;background:#fff;color:#17130c;padding:12px;min-width:0}
 .fx-stat b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
 .fx-stat span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6d6350;text-transform:uppercase}
 .fx-badge{display:inline-block;padding:4px 10px;border:1.5px solid #17130c;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#ece5d3;color:#17130c}
@@ -349,7 +349,7 @@ button,a{touch-action:manipulation}
 .fx-badge.wait{background:#fdf6e3;border-color:#9a6a08;color:#9a6a08}
 .fx-badge.bad{background:#f7e3e0;border-color:#a61c14;color:#a61c14}
 .fx-list{display:grid;gap:10px;margin-top:14px}
-.fx-item{border:1.5px solid #d8d0ba;background:#fff;padding:14px;min-width:0;overflow-wrap:anywhere}
+.fx-item{border:1.5px solid #d8d0ba;background:#fff;color:#17130c;padding:14px;min-width:0;overflow-wrap:anywhere}
 .fx-item dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:14px}
 .fx-item dt{color:#6d6350;font-weight:700}.fx-item dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .fx-msg{margin-top:14px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
@@ -420,11 +420,23 @@ button,a{touch-action:manipulation}
 <button class="btn" type="submit">Masuk</button>
 <div class="msg" id="msg" role="status"></div>
 </form>
+<div class="fx-card" style="margin-top:22px;box-shadow:none" aria-label="Verifikasi email">
+<div class="fx-k">Verifikasi Email</div>
+<h3>Belum verifikasi email?</h3>
+<p class="fx-note">Minta kode OTP ke email terdaftar, lalu masukkan kodenya di sini. <b>OTP WhatsApp belum tersedia</b>, verifikasi hanya lewat email untuk saat ini.</p>
+<label class="fx-label" for="otp-contact">Email terdaftar</label>
+<input class="fx-input" id="otp-contact" type="email" autocomplete="email" placeholder="nama@email.com">
+<div class="fx-row"><button class="fx-btn ghost" type="button" id="otp-request">Kirim Kode OTP</button></div>
+<label class="fx-label" for="otp-code">Kode OTP dari email</label>
+<input class="fx-input" id="otp-code" inputmode="numeric" autocomplete="one-time-code" placeholder="6 digit kode" maxlength="10">
+<div class="fx-row"><button class="fx-btn" type="button" id="otp-verify">Verifikasi Email</button></div>
+<div class="fx-msg" id="otp-msg" role="status"></div>
+</div>
 <div class="links"><a href="/daftar">Belum punya akun? Daftar</a><a href="/reset">Lupa kata sandi?</a></div>
 </section>
 <aside class="card dark"><h2>Aman dan jujur</h2>
 <p>Akun tersimpan di server Cendekia.art. Kata sandi disimpan sebagai hash PBKDF2, tidak pernah sebagai teks biasa.</p>
-<ul><li>Jangan memakai kata sandi SSCASN.</li><li>Progres simulasi tersinkron ke akun server.</li><li>Akun lama yang hanya ada di perangkat perlu daftar ulang gratis memakai kontak yang sama.</li><li>Akses paket berbayar dibuka setelah pembayaran terkonfirmasi.</li></ul>
+<ul><li>Jangan memakai kata sandi SSCASN.</li><li>Progres simulasi tersinkron ke akun server.</li><li>Akun lama yang hanya ada di perangkat perlu daftar ulang gratis memakai kontak yang sama.</li><li>Akses paket berbayar dibuka setelah pembayaran terkonfirmasi.</li><li>Verifikasi email memakai kode OTP. OTP WhatsApp belum tersedia.</li></ul>
 <p><a class="btn ghost" style="color:#f3efe4;border-color:#f3efe4" href="/bantuan">Butuh bantuan?</a></p>
 </aside></div></main>
 <footer class="pb-foot">
@@ -498,6 +510,31 @@ $('login-form').onsubmit=async function(e){e.preventDefault();
   $('msg').textContent='Berhasil masuk. Membuka halaman akun...';
   setTimeout(function(){location.href='/user'},500);
  }catch(err){$('msg').textContent='Koneksi ke server gagal. Periksa internet lalu coba lagi.'}
+};
+/* verifikasi email OTP, jujur OTP WhatsApp belum tersedia */
+function otpHeaders(){var h={'Content-Type':'application/json'};try{var t=localStorage.getItem('skd45-session');if(t)h.Authorization='Bearer '+t}catch(e){}return h}
+async function otpPost(path,body){var r=await fetch(API+path,{method:'POST',headers:otpHeaders(),body:JSON.stringify(body)});var d=null;try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,d:d}}
+if($('otp-request'))$('otp-request').onclick=async function(){
+ var contact=$('otp-contact').value.trim(),msg=$('otp-msg');
+ if(contact.indexOf('@')<0){msg.className='fx-msg err';msg.textContent='OTP hanya dikirim ke email. OTP WhatsApp belum tersedia, jadi isi alamat email terdaftar.';return}
+ this.disabled=true;msg.className='fx-msg';msg.textContent='Mengirim kode OTP ke email...';
+ try{
+  var res=await otpPost('/auth/otp/request',{contact:contact,email:contact});
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'Kode OTP gagal dikirim. Coba lagi sebentar.');
+  msg.className='fx-msg ok';msg.textContent='Kode OTP terkirim ke '+contact+'. Periksa kotak masuk dan folder spam, lalu masukkan kodenya.';
+ }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Kode OTP gagal dikirim.'}
+ this.disabled=false;
+};
+if($('otp-verify'))$('otp-verify').onclick=async function(){
+ var contact=$('otp-contact').value.trim(),code=$('otp-code').value.trim(),msg=$('otp-msg');
+ if(contact.indexOf('@')<0||code.length<4){msg.className='fx-msg err';msg.textContent='Isi email terdaftar dan kode OTP dari email itu.';return}
+ this.disabled=true;msg.className='fx-msg';msg.textContent='Memeriksa kode OTP...';
+ try{
+  var res=await otpPost('/auth/otp/verify',{contact:contact,email:contact,code:code});
+  if(!res.ok)throw new Error((res.d&&res.d.error)||'Kode OTP tidak cocok atau sudah kedaluwarsa. Minta kode baru.');
+  msg.className='fx-msg ok';msg.innerHTML='Email terverifikasi. Akunmu aman, lanjut ke <a href="/user"><b>dashboard peserta</b></a>.';
+ }catch(err){msg.className='fx-msg err';msg.textContent=err.message||'Verifikasi gagal.'}
+ this.disabled=false;
 };
 </script><script>(function(){var b=document.getElementById('menu-btn'),s=document.getElementById('menu-sheet'),bd=document.getElementById('menu-backdrop'),c=document.getElementById('menu-close');if(!b||!s)return;function close(f){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Buka menu');if(f)b.focus()}function open(){var n=document.querySelector('.site-nav');if(n)s.style.top=(n.getBoundingClientRect().bottom+8)+'px';document.body.classList.add('menu-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Tutup menu');}b.addEventListener('click',function(){document.body.classList.contains('menu-open')?close(false):open()});if(bd)bd.addEventListener('click',function(){close(true)});if(c)c.addEventListener('click',function(){close(true)});s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open'))close(true)});if(new URLSearchParams(location.search).get('menu')==='1')open()})();</script><script src="assets/traffic.js?v=1" defer></script>
 <script>/* tangkap kode mitra ?ref= sekali per sesi, simpan untuk daftar dan bayar */
